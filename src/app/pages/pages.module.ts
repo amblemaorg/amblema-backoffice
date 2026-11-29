@@ -35,6 +35,7 @@ import { WebHomeState } from "../store/web-content/web-home.action";
 import { WebAboutState } from "../store/web-content/web-about.action";
 import { WebSponsorState } from "../store/web-content/web-sponsor.action";
 import { WebCoordinatorState } from "../store/web-content/web-coordinator.action";
+import { WebBlogPageState } from "../store/web-content/web-blog-page.action";
 import { PostsState } from "../store/web-content/blog.action";
 import { AdminUserState } from "../store/user/admin-user.action";
 import { CoordinatorUserState } from "../store/user/coordinator-user.action";
@@ -70,6 +71,7 @@ import { SharedModule } from "./_components/shared/shared.module";
         WebAboutState,
         WebSponsorState,
         WebCoordinatorState,
+        WebBlogPageState,
         PostsState,
 
         /* Users */

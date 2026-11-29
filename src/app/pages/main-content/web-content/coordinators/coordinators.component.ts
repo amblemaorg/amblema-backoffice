@@ -29,10 +29,16 @@ export class CoordinatorsComponent implements OnInit, OnDestroy {
   testimonials: Testimonial[];
   submitted = false;
   showProgress = false;
+  heroHydrated = false;
 
   steps = new FormArray([]);
   form: FormGroup = new FormGroup({
     backgroundImage: new FormControl('', [Validators.required]),
+    title: new FormControl('', [Validators.required, Validators.maxLength(200)]),
+    description: new FormControl('', [
+      Validators.required,
+      Validators.maxLength(500),
+    ]),
   });
 
   constructor(
@@ -52,23 +58,14 @@ export class CoordinatorsComponent implements OnInit, OnDestroy {
 
       this.testimonials = response.coordinatorPage.testimonials;
 
-      /**
-       * This code is to void reset the input fields background
-       */
+      const page = response.coordinatorPage;
+      const hasHero = !!(page && (page.backgroundImage || page.title || page.description));
 
-      const imageBackUp = this.form.controls.backgroundImage.value ?
-        this.form.controls.backgroundImage.value : null;
-
-
-      const allEmpty = JSON.stringify(this.form.controls.steps.value);
-
-      if (allEmpty === '["","","","","","",""]') {
-
-        this.form.patchValue(response.coordinatorPage);
-
-      }
-      if (imageBackUp) {
-        this.form.controls.backgroundImage.setValue(imageBackUp);
+      // El selector emite el estado inicial vacío antes de que llegue el GET.
+      // Sólo se hidrata con datos reales y si el usuario no ha editado todavía.
+      if (!this.heroHydrated && hasHero && !this.form.dirty) {
+        this.heroHydrated = true;
+        this.form.patchValue(page);
       }
     });
   }
@@ -96,6 +93,11 @@ export class CoordinatorsComponent implements OnInit, OnDestroy {
   // Save
 
   onSave() {
+
+    this.submitted = true;
+    if (this.form.invalid) {
+      return;
+    }
 
     this.subscription = this.store.dispatch(new SetWebCoordinator({ coordinatorPage: this.form.value })).subscribe((response: any) => {
       this.showProgress = true;

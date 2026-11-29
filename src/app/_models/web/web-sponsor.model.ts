@@ -2,6 +2,8 @@ import { Testimonial } from './testimonial.model';
 
 export interface SponsorPage {
     backgroundImage: string;
+    title: string;
+    description: string;
     testimonials: Testimonial[];
     steps: string[];
     sponsors: SponsorList[];

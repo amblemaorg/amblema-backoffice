@@ -58,20 +58,14 @@ export class CoordinatorsComponent implements OnInit, OnDestroy {
 
       this.testimonials = response.coordinatorPage.testimonials;
 
-      if (!this.heroHydrated) {
+      const page = response.coordinatorPage;
+      const hasHero = !!(page && (page.backgroundImage || page.title || page.description));
+
+      // El selector emite el estado inicial vacío antes de que llegue el GET.
+      // Sólo se hidrata con datos reales y si el usuario no ha editado todavía.
+      if (!this.heroHydrated && hasHero && !this.form.dirty) {
         this.heroHydrated = true;
-
-        /**
-         * This code is to void reset the input fields background
-         */
-        const imageBackUp = this.form.controls.backgroundImage.value ?
-          this.form.controls.backgroundImage.value : null;
-
-        this.form.patchValue(response.coordinatorPage);
-
-        if (imageBackUp) {
-          this.form.controls.backgroundImage.setValue(imageBackUp);
-        }
+        this.form.patchValue(page);
       }
     });
   }

@@ -36,6 +36,7 @@ export class BlogComponent implements OnInit, OnDestroy {
   @Select(WebBlogPageState.blogPage) heroData$: Observable<WebBlogPage['blogPage']>;
   subscription: Subscription;
   heroSubscription: Subscription;
+  heroSaveSubscription: Subscription;
   heroHydrated = false;
   heroSubmitted = false;
   showProgress = false;
@@ -77,7 +78,13 @@ export class BlogComponent implements OnInit, OnDestroy {
 
     this.store.dispatch(new GetWebBlogPage());
     this.heroSubscription = this.heroData$.subscribe((response) => {
-      if (response && !this.heroHydrated) {
+      const hasHero = !!(
+        response &&
+        (response.backgroundImage || response.title || response.description)
+      );
+
+      // El selector emite el estado inicial vacío antes de que llegue el GET.
+      if (!this.heroHydrated && hasHero && !this.formBlogPage.dirty) {
         this.heroHydrated = true;
         this.formBlogPage.patchValue(response);
       }
@@ -91,6 +98,9 @@ export class BlogComponent implements OnInit, OnDestroy {
     if (this.heroSubscription) {
       this.heroSubscription.unsubscribe();
     }
+    if (this.heroSaveSubscription) {
+      this.heroSaveSubscription.unsubscribe();
+    }
   }
 
   // -- Hero actions --
@@ -101,12 +111,12 @@ export class BlogComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.heroSubscription = this.store
+    this.heroSaveSubscription = this.store
       .dispatch(new SetWebBlogPage({ blogPage: this.formBlogPage.value }))
       .subscribe((response: any) => {
         this.showProgress = true;
 
-        this.heroSubscription = this.webBlogService
+        this.heroSaveSubscription = this.webBlogService
           .setContentWebBlog(response.webblogpage)
           .subscribe(
             (event: HttpEvent<any>) => {

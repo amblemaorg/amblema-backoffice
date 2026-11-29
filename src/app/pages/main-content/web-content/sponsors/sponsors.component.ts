@@ -59,21 +59,14 @@ export class SponsorsComponent implements OnInit, OnDestroy {
     this.subscription = this.data$.subscribe((response) => {
       this.testimonials = response.sponsorPage.testimonials; // Get testimonials array
 
-      if (!this.heroHydrated) {
+      const page = response.sponsorPage;
+      const hasHero = !!(page && (page.backgroundImage || page.title || page.description));
+
+      // El selector emite el estado inicial vacío antes de que llegue el GET.
+      // Sólo se hidrata con datos reales y si el usuario no ha editado todavía.
+      if (!this.heroHydrated && hasHero && !this.formSponsor.dirty) {
         this.heroHydrated = true;
-
-        /**
-         * This code is to void reset the input fields background
-         */
-        const imageBackUp = this.formSponsor.controls.backgroundImage.value
-          ? this.formSponsor.controls.backgroundImage.value
-          : null;
-
-        this.formSponsor.patchValue(response.sponsorPage);
-
-        if (imageBackUp) {
-          this.formSponsor.controls.backgroundImage.setValue(imageBackUp);
-        }
+        this.formSponsor.patchValue(page);
       }
     });
   }

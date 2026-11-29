@@ -13,6 +13,16 @@ import { Observable, Subscription } from 'rxjs';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { DialogConfirmationComponent } from 'src/app/pages/_components/shared/dialog/dialog-confirmation/dialog-confirmation.component';
 import { BlogService } from 'src/app/services/web-content/blog.service';
+import { WebBlogService } from 'src/app/services/web-content/web-blog.service';
+import { WebBlogPage } from 'src/app/_models/web/web-blog-page.model';
+import {
+  WebBlogPageState,
+  GetWebBlogPage,
+  SetWebBlogPage
+} from 'src/app/store/web-content/web-blog-page.action';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { HttpEvent, HttpEventType } from '@angular/common/http';
+import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 declare var $: any;
 
 @Component({
@@ -23,7 +33,21 @@ declare var $: any;
 export class BlogComponent implements OnInit, OnDestroy {
   // -- State manager --
   @Select(PostsState.posts) data$: Observable<Post[]>;
+  @Select(WebBlogPageState.blogPage) heroData$: Observable<WebBlogPage['blogPage']>;
   subscription: Subscription;
+  heroSubscription: Subscription;
+  heroHydrated = false;
+  heroSubmitted = false;
+  showProgress = false;
+
+  formBlogPage: FormGroup = new FormGroup({
+    backgroundImage: new FormControl('', [Validators.required]),
+    title: new FormControl('', [Validators.required, Validators.maxLength(200)]),
+    description: new FormControl('', [
+      Validators.required,
+      Validators.maxLength(500),
+    ]),
+  });
 
   posts: Post[];
   query;
@@ -39,7 +63,9 @@ export class BlogComponent implements OnInit, OnDestroy {
 
   constructor(
     private blogService: BlogService,
+    private webBlogService: WebBlogService,
     private modalServicesBs: BsModalService,
+    private toastr: CustomToastrService,
     private store: Store
   ) { }
 
@@ -48,12 +74,60 @@ export class BlogComponent implements OnInit, OnDestroy {
     this.subscription = this.data$.subscribe((response) => {
       this.posts = response;
     });
+
+    this.store.dispatch(new GetWebBlogPage());
+    this.heroSubscription = this.heroData$.subscribe((response) => {
+      if (response && !this.heroHydrated) {
+        this.heroHydrated = true;
+        this.formBlogPage.patchValue(response);
+      }
+    });
   }
 
   ngOnDestroy(): void {
     if (this.subscription) {
       this.subscription.unsubscribe(); // <-- Destroy
     }
+    if (this.heroSubscription) {
+      this.heroSubscription.unsubscribe();
+    }
+  }
+
+  // -- Hero actions --
+
+  onSaveHero() {
+    this.heroSubmitted = true;
+    if (this.formBlogPage.invalid) {
+      return;
+    }
+
+    this.heroSubscription = this.store
+      .dispatch(new SetWebBlogPage({ blogPage: this.formBlogPage.value }))
+      .subscribe((response: any) => {
+        this.showProgress = true;
+
+        this.heroSubscription = this.webBlogService
+          .setContentWebBlog(response.webblogpage)
+          .subscribe(
+            (event: HttpEvent<any>) => {
+              switch (event.type) {
+                case HttpEventType.Response:
+                  setTimeout(() => {
+                    this.showProgress = false;
+                  }, 2500);
+                  this.toastr.updateSuccess(
+                    'Actualizacion',
+                    'Contenido de la página blog guardado.'
+                  );
+                  break;
+              }
+            },
+            (err: any) => {
+              this.showProgress = false;
+              this.toastr.error('Error', 'No se ha completado el registro.');
+            }
+          );
+      });
   }
 
   // -- Post actions --

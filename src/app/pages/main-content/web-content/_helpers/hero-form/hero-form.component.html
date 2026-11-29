@@ -1,0 +1,28 @@
+<div class="row form-group">
+    <div class="col-12 col-xl form-group mt-3">
+        <app-input-img
+            [id]="imageId"
+            [align]="'left'"
+            [control]="control.get('backgroundImage')"></app-input-img>
+    </div>
+    <div class="col-12 col-xl-9">
+        <div class="row">
+            <div class="col-12">
+                <app-input-custom
+                    [max]="titleMax"
+                    [label]="'título'"
+                    [placeholder]="'título'"
+                    [submitted]="submitted"
+                    [control]="control.get('title')"></app-input-custom>
+            </div>
+            <div class="col-12">
+                <app-text-area-custom
+                    [max]="descriptionMax"
+                    [label]="'descripción'"
+                    [placeholder]="'descripción'"
+                    [submitted]="submitted"
+                    [control]="control.get('description')"></app-text-area-custom>
+            </div>
+        </div>
+    </div>
+</div>

@@ -28,11 +28,17 @@ export class SponsorsComponent implements OnInit, OnDestroy {
   testimonials: Testimonial[];
   submitted = false;
   showProgress = false;
+  heroHydrated = false;
 
   steps = new FormArray([]);
 
   formSponsor: FormGroup = new FormGroup({
     backgroundImage: new FormControl('', [Validators.required]),
+    title: new FormControl('', [Validators.required, Validators.maxLength(200)]),
+    description: new FormControl('', [
+      Validators.required,
+      Validators.maxLength(500),
+    ]),
   });
 
   constructor(
@@ -53,23 +59,21 @@ export class SponsorsComponent implements OnInit, OnDestroy {
     this.subscription = this.data$.subscribe((response) => {
       this.testimonials = response.sponsorPage.testimonials; // Get testimonials array
 
-      /**
-       * This code is to void reset the input fields background
-       */
-      const imageBackUp = this.formSponsor.controls.backgroundImage.value
-        ? this.formSponsor.controls.backgroundImage.value
-        : null;
+      if (!this.heroHydrated) {
+        this.heroHydrated = true;
 
+        /**
+         * This code is to void reset the input fields background
+         */
+        const imageBackUp = this.formSponsor.controls.backgroundImage.value
+          ? this.formSponsor.controls.backgroundImage.value
+          : null;
 
-      const allEmpty = JSON.stringify(this.formSponsor.controls.steps.value);
-
-      if (allEmpty === '["","","","","","",""]') {
         this.formSponsor.patchValue(response.sponsorPage);
-      }
 
-
-      if (imageBackUp) {
-        this.formSponsor.controls.backgroundImage.setValue(imageBackUp);
+        if (imageBackUp) {
+          this.formSponsor.controls.backgroundImage.setValue(imageBackUp);
+        }
       }
     });
   }
@@ -99,6 +103,11 @@ export class SponsorsComponent implements OnInit, OnDestroy {
   // Save
 
   onSave() {
+    this.submitted = true;
+    if (this.formSponsor.invalid) {
+      return;
+    }
+
     this.subscription = this.store
       .dispatch(new SetWebSponsor({ sponsorPage: this.formSponsor.value }))
       .subscribe((response: any) => {

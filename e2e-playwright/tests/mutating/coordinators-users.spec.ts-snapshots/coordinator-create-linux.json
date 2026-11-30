@@ -1,0 +1,32 @@
+[
+  {
+    "method": "POST",
+    "path": "/users?userType=2",
+    "status": 201,
+    "body": {
+      "firstName": "Elena",
+      "name": null,
+      "email": "qa-e2e-coordinador@example.test",
+      "phone": "04140000001",
+      "password": "<masked>",
+      "status": "1",
+      "addressState": "<id:1>",
+      "addressMunicipality": "<id:2>",
+      "address": "Calle QA 1",
+      "lastName": "Pruebas",
+      "cardType": "1",
+      "cardId": "30000002",
+      "role": "<id:3>",
+      "addressCity": "Caracas",
+      "addressHome": "Casa QA",
+      "birthdate": "1990-03-15T16:00:00.000Z",
+      "homePhone": "02120000001",
+      "gender": "2",
+      "image": null,
+      "isReferred": false,
+      "profession": null,
+      "referredName": null,
+      "userType": "2"
+    }
+  }
+]

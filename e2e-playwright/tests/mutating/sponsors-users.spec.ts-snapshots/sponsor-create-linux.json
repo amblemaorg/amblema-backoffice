@@ -1,0 +1,29 @@
+[
+  {
+    "method": "POST",
+    "path": "/users?userType=3",
+    "status": 201,
+    "body": {
+      "name": "Padrino E2E C.A.",
+      "email": "qa-e2e-padrino@example.test",
+      "password": "<masked>",
+      "userType": "3",
+      "role": "<id:1>",
+      "status": "1",
+      "image": null,
+      "webSite": "",
+      "companyRif": "300000031",
+      "companyType": "2",
+      "companyOtherType": "",
+      "companyPhone": "02120000002",
+      "contactFirstName": "Luis",
+      "contactLastName": "Contacto",
+      "contactEmail": "qa-e2e-contacto@example.test",
+      "contactPhone": "04140000002",
+      "addressState": "<id:2>",
+      "addressMunicipality": "<id:3>",
+      "addressCity": "Valencia",
+      "address": "Av. QA 2"
+    }
+  }
+]

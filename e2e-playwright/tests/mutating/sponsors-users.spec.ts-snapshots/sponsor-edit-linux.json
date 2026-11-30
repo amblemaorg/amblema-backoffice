@@ -1,0 +1,28 @@
+[
+  {
+    "method": "PUT",
+    "path": "/users/<id:1>?userType=3",
+    "status": 200,
+    "body": {
+      "name": "Padrino E2E C.A.",
+      "email": "qa-e2e-padrino@example.test",
+      "userType": "3",
+      "role": "<id:2>",
+      "status": "1",
+      "image": null,
+      "webSite": "",
+      "companyRif": "300000031",
+      "companyType": "0",
+      "companyOtherType": "Cooperativa",
+      "companyPhone": "02120000002",
+      "contactFirstName": "Luis",
+      "contactLastName": "Contacto",
+      "contactEmail": "qa-e2e-contacto@example.test",
+      "contactPhone": "04140000002",
+      "addressState": "<id:3>",
+      "addressMunicipality": "<id:4>",
+      "addressCity": "Valencia",
+      "address": "Av. Qa 2"
+    }
+  }
+]

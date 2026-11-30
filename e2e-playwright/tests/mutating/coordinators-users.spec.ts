@@ -82,6 +82,7 @@ test.describe('coordinator users', () => {
     // The datepicker keeps the current time of day, so the ISO birthdate would change on
     // every run. Pin the time of day to noon in Caracas (16:00 UTC) on the real date; the
     // timezone itself stays unmasked.
+    // The pin applies to this page only (the other tests run with the real clock).
     const noon = new Date();
     noon.setUTCHours(16, 0, 0, 0);
     await page.clock.setFixedTime(noon);
@@ -123,8 +124,9 @@ test.describe('coordinator users', () => {
     await modal.getByPlaceholder('Profesión', { exact: true }).fill(UPDATED_PROFESSION);
     await modal.getByRole('button', { name: 'Editar' }).click();
 
-    await expectToast(page, 'Actualización', /actualizado/i);
+    await expectToast(page, 'Actualización', 'Usuario actualizado satisfactoriamente');
     await expectStatuses(log, [200]);
+    // The snapshot has address "Calle Qa 1": the backend normalises the stored capitalisation.
     expectWrites(log, 'coordinator-edit');
     await closeModal(page);
   });

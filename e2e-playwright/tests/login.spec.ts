@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures';
+import { test, expect, expectPageScreenshot } from './fixtures';
 import { SUPERADMIN } from './data';
 
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -10,7 +10,7 @@ test.describe('login', () => {
 
   test('renders the login form', async ({ page, apiServerErrors }) => {
     await expect(page.getByRole('heading', { name: 'Iniciar sesión' })).toBeVisible();
-    await expect(page).toHaveScreenshot('login.png');
+    await expectPageScreenshot(page, 'login.png');
     expect(apiServerErrors).toEqual([]);
   });
 
@@ -20,7 +20,7 @@ test.describe('login', () => {
     await page.getByRole('button', { name: /iniciar sesión/i }).click();
     await expect(page.getByText(/combinación de inicio de sesión/i)).toBeVisible();
     await expect(page).toHaveURL(/\/auth\/login/);
-    await expect(page).toHaveScreenshot('login-error.png');
+    await expectPageScreenshot(page, 'login-error.png');
   });
 
   test('password input is capped at 8 characters', async ({ page }) => {

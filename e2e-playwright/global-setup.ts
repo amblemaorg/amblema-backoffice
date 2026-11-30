@@ -1,13 +1,48 @@
-import { API_URL } from './playwright.config';
+import { API_URL, BASE_URL } from './playwright.config';
 import { SUPERADMIN } from './tests/data';
 
 /**
- * Abort the run unless the local backend answers with the QA seed.
- *
+ * Abort the run unless the frontend talks to the local API and the local backend
+ * answers with the QA seed.
+ */
+export default async function globalSetup(): Promise<void> {
+  await assertFrontendUsesLocalApi();
+  await assertBackendHasQaSeed();
+}
+
+/**
+ * The served bundle must embed the local API and never the production one
+ * (environment.prod.ts points to https://amblema.org/api/). Protects against
+ * serving a production build or an edited environment.ts.
+ */
+async function assertFrontendUsesLocalApi(): Promise<void> {
+  const index = await (await fetch(BASE_URL)).text();
+  const scripts = [...index.matchAll(/<script[^>]+src="([^"]+\.js)"/g)].map((m) => m[1]);
+  if (!scripts.length) {
+    throw new Error(`No scripts found in ${BASE_URL}: is the backoffice running?`);
+  }
+  const bundles = await Promise.all(
+    scripts.map(async (src) => (await fetch(new URL(src, BASE_URL))).text()),
+  );
+  // Dev bundles keep comments: environment.ts has a commented-out production `api` line.
+  const code = bundles
+    .join('\n')
+    .split('\n')
+    .filter((line) => !line.trim().startsWith('//'))
+    .join('\n');
+  if (code.includes('amblema.org/api')) {
+    throw new Error(`${BASE_URL} serves a bundle pointing to the production API. Aborting.`);
+  }
+  if (!code.includes(new URL(API_URL).host)) {
+    throw new Error(`${BASE_URL} does not use the local API ${API_URL}. Aborting.`);
+  }
+}
+
+/**
  * The QA superadmin only exists in amblema_qa (scripts/seed_qa.py in the backend),
  * so a successful login proves the backend is not pointing to another database.
  */
-export default async function globalSetup(): Promise<void> {
+async function assertBackendHasQaSeed(): Promise<void> {
   let response: Response;
   try {
     response = await fetch(`${API_URL}/auth/login`, {

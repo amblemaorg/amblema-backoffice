@@ -22,7 +22,6 @@ export function tableRows(page: Page): Locator {
 
 /** Wait until the list has rendered its seeded rows. */
 export async function waitForRows(page: Page): Promise<number> {
-  await page.waitForLoadState('networkidle');
   await expect(tableRows(page).first().locator('a.ng2-smart-action').first()).toBeVisible();
   return tableRows(page).count();
 }

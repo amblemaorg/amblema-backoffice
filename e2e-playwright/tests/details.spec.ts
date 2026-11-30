@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures';
+import { test, expect, expectElementScreenshot, expectPageScreenshot } from './fixtures';
 import {
   cancelDeleteDialog, clickRowAction, closeModal, hasRowAction, openModal, tableRows, waitForRows,
 } from './table';
@@ -31,7 +31,7 @@ for (const list of LISTS) {
       test('register form', async ({ page, apiServerErrors }) => {
         await page.getByRole('button', { name: 'REGISTRAR' }).click();
         await expect(openModal(page)).toBeVisible();
-        await expect(page).toHaveScreenshot(`${list.name}-register.png`);
+        await expectElementScreenshot(page, openModal(page), `${list.name}-register.png`);
         await closeModal(page);
         expect(apiServerErrors).toEqual([]);
       });
@@ -40,8 +40,7 @@ for (const list of LISTS) {
     test('view first row', async ({ page, apiServerErrors }) => {
       await clickRowAction(page, 'view');
       await expect(openModal(page)).toBeVisible();
-      await page.waitForLoadState('networkidle');
-      await expect(page).toHaveScreenshot(`${list.name}-view.png`);
+      await expectElementScreenshot(page, openModal(page), `${list.name}-view.png`);
       await closeModal(page);
       expect(apiServerErrors).toEqual([]);
     });
@@ -50,8 +49,7 @@ for (const list of LISTS) {
       test.skip(!(await hasRowAction(page, 'edit')), 'no edit action on this list');
       await clickRowAction(page, 'edit');
       await expect(openModal(page)).toBeVisible();
-      await page.waitForLoadState('networkidle');
-      await expect(page).toHaveScreenshot(`${list.name}-edit.png`);
+      await expectElementScreenshot(page, openModal(page), `${list.name}-edit.png`);
       await closeModal(page);
       expect(apiServerErrors).toEqual([]);
     });
@@ -61,22 +59,35 @@ for (const list of LISTS) {
       const rows = await tableRows(page).count();
       await clickRowAction(page, 'delete');
       await expect(openModal(page).getByRole('button', { name: 'Confirmar' })).toBeVisible();
-      await expect(page).toHaveScreenshot(`${list.name}-delete-dialog.png`);
+      await expectElementScreenshot(page, openModal(page), `${list.name}-delete-dialog.png`);
       await cancelDeleteDialog(page);
       await expect(tableRows(page)).toHaveCount(rows);
     });
   });
 }
 
-test.describe('project modules', () => {
-  test('modules of the first PECA project', async ({ page, apiServerErrors }) => {
+test.describe('project training modules', () => {
+  // Row 0: PECA project with an instructed coordinator. Row 2: project in steps whose
+  // coordinator has approved, failed and pending modules (see seed_qa.py).
+  for (const [row, name] of [[0, 'instructed'], [2, 'in-progress']] as const) {
+    test(`modules of the ${name} coordinator`, async ({ page, apiServerErrors }) => {
+      await page.goto('/pages/projects');
+      await waitForRows(page);
+      await clickRowAction(page, 'modules', row);
+      await expect(page).toHaveURL(/\/pages\/projects\/modules\//);
+      await expectPageScreenshot(page, `project-modules-${name}.png`);
+      expect(apiServerErrors).toEqual([]);
+    });
+  }
+
+  test('quiz answers of an approved module', async ({ page, apiServerErrors }) => {
     await page.goto('/pages/projects');
     await waitForRows(page);
-    await clickRowAction(page, 'modules');
-    await expect(page).toHaveURL(/\/pages\/projects\/modules\//);
-    await page.waitForLoadState('networkidle');
-    await expect(page.locator('nb-spinner')).toHaveCount(0);
-    await expect(page).toHaveScreenshot('project-modules.png', { fullPage: true });
+    await clickRowAction(page, 'modules', 2);
+    await page.getByRole('button', { name: /ver respuestas/i }).first().click();
+    await expect(openModal(page)).toBeVisible();
+    await expectElementScreenshot(page, openModal(page), 'project-modules-answers.png');
+    await closeModal(page);
     expect(apiServerErrors).toEqual([]);
   });
 });

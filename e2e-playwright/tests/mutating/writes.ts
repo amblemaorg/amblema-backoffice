@@ -1,10 +1,12 @@
-import { Page, expect } from '@playwright/test';
+import { Page, Request, expect } from '@playwright/test';
 import { API_URL } from '../../playwright.config';
 
-/** A backend write as captured from the browser. */
+/**
+ * A backend write as captured from the browser. `status` is 0 while the response is
+ * pending and -1 if the request failed without a response.
+ */
 export type RawWrite = { method: string; url: string; body: string | null; status: number };
 
-/** A write with volatile values (ids, dates, images) replaced by stable placeholders. */
 export type NormalizedWrite = { method: string; path: string; status: number; body: unknown };
 
 /** Writes recorded on a page, in response order. */
@@ -18,22 +20,38 @@ const MASKED_KEYS = new Set(['password', 'createdAt', 'updatedAt', 'coordinate']
  * Record every write the page sends to the backend (POST, PUT, PATCH, DELETE), except
  * the login.
  *
+ * Entries are added in send order (on 'request'), so concurrent writes finishing out of
+ * order keep a stable `<id:N>` numbering; the status is filled in when the request ends.
+ *
  * :param page: Page to observe; attach before triggering the flow.
- * :return: Live log, filled as responses arrive.
+ * :return: Live log, filled as requests are sent and answered.
  */
 export function recordWrites(page: Page): WriteLog {
   const log: WriteLog = { writes: [] };
-  page.on('response', (response) => {
-    const request = response.request();
-    const url = response.url();
+  const pending = new Map<Request, RawWrite>();
+  page.on('request', (request) => {
+    const url = request.url();
     if (!url.startsWith(API_URL) || !WRITE_METHODS.has(request.method())) {
       return;
     }
     if (new URL(url).pathname.endsWith('/auth/login')) {
       return;
     }
-    log.writes.push({ method: request.method(), url, body: request.postData(), status: response.status() });
+    const write: RawWrite = { method: request.method(), url, body: request.postData(), status: 0 };
+    pending.set(request, write);
+    log.writes.push(write);
   });
+  const settle = async (request: Request): Promise<void> => {
+    const write = pending.get(request);
+    if (!write) {
+      return;
+    }
+    pending.delete(request);
+    const response = await request.response();
+    write.status = response ? response.status() : -1;
+  };
+  page.on('requestfinished', settle);
+  page.on('requestfailed', settle);
   return log;
 }
 
@@ -119,17 +137,20 @@ function maskValues(value: unknown): unknown {
 }
 
 /**
- * Assert the HTTP statuses of the recorded writes, in order.
+ * Wait until the recorded writes have exactly the expected statuses, in order. Responses
+ * can arrive after the UI step that triggered them, so this polls (default expect
+ * timeout). Await it before `expectWrites`, which compares the log as it is.
  *
  * :param log: Log returned by `recordWrites`.
  * :param expected: Expected statuses, one per write.
  */
-export function expectStatuses(log: WriteLog, expected: number[]): void {
-  expect(log.writes.map((w) => w.status)).toEqual(expected);
+export async function expectStatuses(log: WriteLog, expected: number[]): Promise<void> {
+  await expect.poll(() => log.writes.map((w) => w.status)).toEqual(expected);
 }
 
 /**
- * Compare the normalized writes with the `<name>.json` snapshot.
+ * Compare the normalized writes with the `<name>.json` snapshot. Call it after awaiting
+ * `expectStatuses`, so the log is complete before a missing reference is written.
  *
  * :param log: Log returned by `recordWrites`.
  * :param name: Snapshot name, without extension.

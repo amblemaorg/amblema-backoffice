@@ -2,7 +2,7 @@ import { API_URL } from '../../playwright.config';
 import { expect, test } from '../fixtures';
 import { waitForRows } from '../table';
 import { reseedAndLogin } from './session';
-import { RawWrite, normalizeWrites } from './writes';
+import { RawWrite, expectStatuses, normalizeWrites, recordWrites } from './writes';
 
 /**
  * Self-checks of the mutating infrastructure: write normalization and the session
@@ -42,6 +42,30 @@ test('normalizeWrites masks volatile values', () => {
     image: '<image>',
     photo: '<image-url>',
   });
+});
+
+test('recordWrites keeps send order when responses arrive out of order', async ({ page }) => {
+  // Fake endpoint answered by the route: nothing reaches the backend.
+  const fake = `${API_URL}/__e2e-record-order`;
+  await page.route(`${fake}/**`, async (route) => {
+    if (route.request().url().endsWith('/slow')) {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+    await route.fulfill({ status: route.request().url().endsWith('/slow') ? 201 : 200, body: '{}' });
+  });
+  const log = recordWrites(page);
+  await page.evaluate(async (base) => {
+    const slow = fetch(`${base}/slow`, { method: 'POST', body: '{}', mode: 'no-cors' });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    await fetch(`${base}/fast`, { method: 'POST', body: '{}', mode: 'no-cors' });
+    await slow;
+  }, fake);
+  await expectStatuses(log, [201, 200]);
+  // Responses arrive fast-then-slow; the log keeps the send order.
+  expect(log.writes.map((w) => new URL(w.url).pathname)).toEqual([
+    '/__e2e-record-order/slow',
+    '/__e2e-record-order/fast',
+  ]);
 });
 
 test.describe('session', () => {

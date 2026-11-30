@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { MUTATING_STATE } from './tests/mutating/session';
 
 /**
  * E2E baseline for the backoffice stack upgrade.
@@ -82,11 +83,12 @@ export default defineConfig({
       testIgnore: [/auth\.setup\.ts/, /mutating\//],
     },
     {
-      // Phase 3 flows that write to amblema_qa: serial, after a fresh seed.
+      // Phase 3 flows that write to amblema_qa: serial, after a fresh seed. Each spec
+      // calls reseedAndLogin() in beforeAll, which writes MUTATING_STATE: the reseed
+      // invalidates the "setup" session, so the project does not depend on it.
       name: 'mutating',
       fullyParallel: false,
-      use: browser,
-      dependencies: ['setup'],
+      use: { ...browser, storageState: MUTATING_STATE },
       testMatch: /mutating\/.*\.spec\.ts/,
     },
   ],

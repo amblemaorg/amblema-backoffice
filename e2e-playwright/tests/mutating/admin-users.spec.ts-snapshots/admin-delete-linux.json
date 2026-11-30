@@ -1,0 +1,8 @@
+[
+  {
+    "method": "DELETE",
+    "path": "/users/<id:1>?userType=1",
+    "status": 200,
+    "body": null
+  }
+]

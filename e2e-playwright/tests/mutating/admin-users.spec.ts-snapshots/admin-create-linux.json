@@ -1,0 +1,23 @@
+[
+  {
+    "method": "POST",
+    "path": "/users?userType=1",
+    "status": 201,
+    "body": {
+      "firstName": "Elena",
+      "email": "qa-e2e-admin@example.test",
+      "phone": "04140000001",
+      "password": "<masked>",
+      "status": "1",
+      "addressState": "<id:1>",
+      "addressMunicipality": "<id:2>",
+      "address": "Calle QA 1",
+      "lastName": "Pruebas",
+      "cardType": "1",
+      "cardId": "30000001",
+      "function": "Analista",
+      "role": "<id:3>",
+      "userType": "1"
+    }
+  }
+]

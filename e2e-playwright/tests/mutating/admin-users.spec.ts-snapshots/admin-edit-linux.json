@@ -1,0 +1,22 @@
+[
+  {
+    "method": "PUT",
+    "path": "/users/<id:1>?userType=1",
+    "status": 200,
+    "body": {
+      "firstName": "Elena",
+      "email": "qa-e2e-admin@example.test",
+      "phone": "04140000001",
+      "status": "1",
+      "addressState": "<id:2>",
+      "addressMunicipality": "<id:3>",
+      "address": "Calle Qa 1",
+      "lastName": "Pruebas",
+      "cardType": "1",
+      "cardId": "30000001",
+      "function": "Coordinadora",
+      "role": "<id:4>",
+      "userType": "1"
+    }
+  }
+]

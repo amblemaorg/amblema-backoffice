@@ -1,6 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { ChartDataSets, ChartOptions } from 'chart.js';
-import { Label, Color } from 'ng2-charts';
+import { ChartConfiguration, ChartDataset, ChartType } from 'chart.js';
 import { ChartAverage } from '../../_model/average-graph.model';
 
 @Component({
@@ -16,14 +15,14 @@ export class QuarterlyGraphComponent implements OnInit {
 
   constructor() {}
   /**
-   * Data
+   * Data. Each series carries its own colours (chart.js 3 has no separate colours input).
    */
-  public lineChartData: ChartDataSets[] = [];
+  public lineChartData: ChartDataset<'line'>[] = [];
 
   /**
    * Labels
    */
-  public lineChartLabels: Label[] = [
+  public lineChartLabels: string[][] = [
     ['Septiembre', 'Octubre', 'Noviembre'],
     ['Diciembre', 'Enero', 'Febrero'],
     ['Marzo', 'Abril', 'Mayo'],
@@ -31,73 +30,49 @@ export class QuarterlyGraphComponent implements OnInit {
   ];
 
   /**
-   * General options
+   * General options (chart.js 3 equivalents of the chart.js 2 ones used before).
    */
-
-  public lineChartOptions: ChartOptions & { annotation: any } = {
+  public lineChartOptions: ChartConfiguration<'line'>['options'] = {
     responsive: true,
-    title: {
-      display: true,
-      fontSize: 20,
-      fontColor: 'rgb(44, 129, 154)',
-      padding: 30
-    },
-    tooltips: {
-      mode: 'nearest',
+    // chart.js 2 printed ticks as "2.0" whatever the browser locale; chart.js 3 uses Intl.
+    locale: 'en-US',
+    plugins: {
+      title: {
+        display: true,
+        font: { size: 20 },
+        color: 'rgb(44, 129, 154)',
+        padding: 30,
+      },
+      tooltip: {
+        mode: 'nearest',
+      },
     },
     elements: {
       line: {
-        tension: 0.000,
+        tension: 0,
       },
     },
     scales: {
-      yAxes: [
-        {
-          stacked: false,
-          scaleLabel: {
-            display: true,
-            labelString: this.legendy,
-            fontStyle: 'bold',
-          },
+      y: {
+        stacked: false,
+        ticks: { format: { useGrouping: false } },
+        title: {
+          display: true,
+          text: this.legendy,
+          font: { weight: 'bold' },
         },
-      ],
-      xAxes: [
-        {
-          gridLines: {
-            display: false,
-            drawTicks: false,
-          },
+      },
+      x: {
+        grid: {
+          display: false,
+          drawTicks: false,
         },
-      ],
-    },
-    annotation: {
-      annotations: [
-        {
-          type: 'line',
-          mode: 'vertical',
-          scaleID: 'x-axis-0',
-          value: 'March',
-          borderColor: 'orange',
-          borderWidth: 2,
-          label: {
-            enabled: true,
-            fontColor: 'orange',
-            content: 'LineAnno',
-          },
-        },
-      ],
+      },
     },
   };
 
-  /**
-   * Styles charts
-   */
-  public lineChartColors: Color[] = [
-
-  ];
-
   public lineChartLegend = true;
-  public lineChartType = 'line';
+  public lineChartType: ChartType = 'line';
 
   async ngOnInit() {
 
@@ -105,14 +80,14 @@ export class QuarterlyGraphComponent implements OnInit {
     /**
      * Set legends and title
      */
-    this.lineChartOptions.scales.yAxes[0].scaleLabel.labelString = this.legendy;
-    this.lineChartOptions.title.text = this.title;
+    this.lineChartOptions.scales.y.title.text = this.legendy;
+    this.lineChartOptions.plugins.title.text = this.title;
 
     // -- Set data --
 
     this.data.forEach( (value, key) => {
 
-      // -- Random color --
+      // -- Random color (one Math.random call per series, as before) --
       const color: any = '#' + (0x1000000 + (Math.random()) * 0xffffff).toString(16).substr(1, 6);
 
       this.lineChartData.push({
@@ -120,11 +95,11 @@ export class QuarterlyGraphComponent implements OnInit {
         label: `${value.academicPeriod[0]}-${value.academicPeriod[1]}`,
         fill: false,
         borderWidth: 2,
-      });
-
-      this.lineChartColors.push({
         backgroundColor: color,
-        borderColor: color
+        borderColor: color,
+        // ng2-charts 2 painted the points with the series colour too.
+        pointBackgroundColor: color,
+        pointBorderColor: color,
       });
 
     });

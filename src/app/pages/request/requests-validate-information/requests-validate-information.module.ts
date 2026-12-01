@@ -29,7 +29,7 @@ import { SpanPlanningComponent } from './span-planning/span-planning.component';
 import { PhotosSchoolDetailsComponent } from './photos-school-details/photos-school-details.component';
 
 import { GraphicBarComponent } from './_shared/graphic-bar/graphic-bar.component';
-import { ChartsModule } from 'ng2-charts';
+import { NgChartsModule } from 'ng2-charts';
 
 @NgModule({
   entryComponents: [
@@ -71,7 +71,7 @@ import { ChartsModule } from 'ng2-charts';
     RequestsValidateInformationRoutingModule,
     NbDialogModule.forChild(),
 
-    ChartsModule,
+    NgChartsModule,
   ],
 })
 export class RequestsValidateInformationModule {}

@@ -2,8 +2,7 @@ import { Component, ElementRef } from '@angular/core';
 import { InformationDetailsComponent } from '../information-details/information-details.component';
 import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
-import { ChartDataSets } from 'chart.js';
-import { Label } from 'ng2-charts';
+import { ChartDataset } from 'chart.js';
 import { InformationRequestService } from 'src/app/services/request/information-request.service';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Store } from '@ngxs/store';
@@ -20,58 +19,58 @@ export class YearbookDetailsComponent extends InformationDetailsComponent {
   );
 
   // -- For the chart --
-  dataLogicLapseOne: ChartDataSets[] = [
+  dataLogicLapseOne: ChartDataset<'bar'>[] = [
     {
       data: [],
       label: 'Diagnóstico - Lógica',
     },
   ];
-  dataMathLapseOne: ChartDataSets[] = [
+  dataMathLapseOne: ChartDataset<'bar'>[] = [
     {
       data: [],
       label: 'Diagnóstico - Matemáticas',
     },
   ];
-  dataReadingLapseOne: ChartDataSets[] = [
+  dataReadingLapseOne: ChartDataset<'bar'>[] = [
     {
       data: [],
       label: 'Diagnóstico - Lectura',
     },
   ];
-  labelLapseOne: Label[] = [];
+  labelLapseOne: string[] = [];
 
-  dataLogicLapseTwo: ChartDataSets[] = [
+  dataLogicLapseTwo: ChartDataset<'bar'>[] = [
     {
       data: [],
       label: 'Diagnóstico - Lógica',
     },
   ];
-  dataMathLapseTwo: ChartDataSets[] = [
+  dataMathLapseTwo: ChartDataset<'bar'>[] = [
     {
       data: [],
       label: 'Diagnóstico - Matemáticas',
     },
   ];
-  dataReadingLapseTwo: ChartDataSets[] = [
+  dataReadingLapseTwo: ChartDataset<'bar'>[] = [
     {
       data: [],
       label: 'Diagnóstico - Lectura',
     },
   ];
 
-  dataLogicLapseThree: ChartDataSets[] = [
+  dataLogicLapseThree: ChartDataset<'bar'>[] = [
     {
       data: [],
       label: 'Diagnóstico - Lógica',
     },
   ];
-  dataMathLapseThree: ChartDataSets[] = [
+  dataMathLapseThree: ChartDataset<'bar'>[] = [
     {
       data: [],
       label: 'Diagnóstico - Matemáticas',
     },
   ];
-  dataReadingLapseThree: ChartDataSets[] = [
+  dataReadingLapseThree: ChartDataset<'bar'>[] = [
     {
       data: [],
       label: 'Diagnóstico - Lectura',

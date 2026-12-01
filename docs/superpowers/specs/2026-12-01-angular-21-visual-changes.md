@@ -22,4 +22,20 @@ Un cambio en un **payload de escritura** (`mutating`) no entra aquí: se para y 
 
 ## Entradas
 
-Ninguna todavía (referencia tomada en Angular 11.2 al cerrar las fases 0 y 0b).
+Referencia inicial tomada en Angular 11.2 al cerrar las fases 0 y 0b. El salto a Angular 12.2
++ Nebular 8 (fase 1) no cambió ninguna captura.
+
+### Fase 2 — gráficas (`ng2-charts` 2 + `chart.js` 2 → `ng2-charts` 3.1.2 + `chart.js` 3.9.1)
+
+- **Referencias:** `e2e-playwright/tests/exports.spec.ts-snapshots/{enrolled-schools,sponsor-status}-chart-linux.png`
+  y `e2e-playwright/tests/yearbook.spec.ts-snapshots/yearbook-{lectura,matemáticas,lógica}-lapse1-chart-linux.png`.
+- **Antes / después:** `2026-12-01-angular-21-visual-changes/fase2-chartjs3-<gráfica>-{antes,despues}.png`.
+- **Causa:** motor de layout de chart.js 3: las etiquetas de los ejes y el trazado de las
+  fuentes se desplazan uno o dos píxeles. Mismos datos, título, etiqueta del eje, leyenda,
+  colores, puntos y formato de las marcas.
+- **Changelog:** guía de migración de Chart.js 3 (https://www.chartjs.org/docs/3.9.1/getting-started/v3-migration.html).
+- **Decisión:** aceptado como cambio legítimo. Dos diferencias que no eran de estilo se
+  corrigieron para conservar el aspecto: los puntos de las líneas vuelven a usar el color
+  de la serie (en chart.js 3 ya no lo hereda) y las marcas del eje Y vuelven a escribirse
+  sin separador de miles y con punto decimal («2.0», «5000»; chart.js 3 formatea con la
+  configuración regional del navegador y daba «2,0» y «5.000»).

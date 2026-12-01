@@ -59,3 +59,17 @@ export const SEED_MAP = {
     position: { lat: 10.1, lng: -69.4 },
   },
 };
+
+/**
+ * Yearbook approval request and custom PECA activity seeded by scripts/seed_qa.py
+ * (`request_yearbook` and `create_custom_activity`), both on «U.E. Los Samanes».
+ */
+export const SEED_YEARBOOK = {
+  /** Type label of the request in "Validar información". */
+  type: 'Anuario',
+  /** Lapse 1 areas with a diagnostic analysis, so each shows its bar chart. */
+  areas: ['Lectura', 'Matemáticas', 'Lógica'],
+};
+
+/** Lapse 1 custom activity: 1 of 2 checklist items ticked (50 %) in Los Samanes. */
+export const SEED_CUSTOM_ACTIVITY = 'Huerto escolar';

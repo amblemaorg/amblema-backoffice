@@ -33,7 +33,15 @@
           "cells": [
             {
               "ref": "A3",
-              "value": "Lapso 2"
+              "value": "Huerto escolar"
+            },
+            {
+              "ref": "B3",
+              "value": "50%"
+            },
+            {
+              "ref": "C3",
+              "value": "0%"
             }
           ]
         },
@@ -41,6 +49,14 @@
           "cells": [
             {
               "ref": "A4",
+              "value": "Lapso 2"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A5",
               "value": "Lapso 3"
             }
           ]

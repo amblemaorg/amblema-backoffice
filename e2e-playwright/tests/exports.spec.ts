@@ -1,5 +1,6 @@
 import { Page } from '@playwright/test';
 import { test, expect, expectElementScreenshot } from './fixtures';
+import { SEED_CUSTOM_ACTIVITY } from './data';
 import { DownloadedFile, downloadOf, maskVolatile, pdfToText, popupPdfOf, spreadsheetToSnapshot } from './exports';
 
 /**
@@ -101,17 +102,16 @@ test.describe('peca report', () => {
     await expect(page.getByRole('button', { name: /Generar reporte Excel/ })).toBeVisible();
   });
 
-  // Known gap: the seed has no custom PECA activities, so the export only holds the school
-  // columns and the lapse rows (no activity percentages). Deferred to plan 2.
+  // The seed's custom lapse 1 activity gives the export an activity row (50 % in Los Samanes).
   test('excel', async ({ page, apiServerErrors }) => {
     const file = await downloadFromButton(page, /Generar reporte Excel/);
-    await expectExport(file, 'Samanes', 'peca-report-xlsx');
+    await expectExport(file, SEED_CUSTOM_ACTIVITY, 'peca-report-xlsx');
     expect(apiServerErrors).toEqual([]);
   });
 
   test('pdf', async ({ page, apiServerErrors }) => {
     const buffer = await popupPdfOf(page, () => page.getByRole('button', { name: /Generar reporte PDF/ }).click());
-    await expectExport({ name: 'peca-report.pdf', buffer }, 'Samanes', 'peca-report-pdf');
+    await expectExport({ name: 'peca-report.pdf', buffer }, SEED_CUSTOM_ACTIVITY, 'peca-report-pdf');
     expect(apiServerErrors).toEqual([]);
   });
 });

@@ -42,3 +42,20 @@ export const MENU_ROUTES: { name: string; path: string }[] = [
   { name: 'report-enrolled-schools', path: '/pages/report/enrolled-schools-report' },
   { name: 'report-sponsor-status', path: '/pages/report/sponsor-status' },
 ];
+
+/**
+ * Map positions seeded by scripts/seed_qa.py (`school_coordinate` and `request_coordinate`).
+ * The backend returns them as `{latitude, longitude}` and the frontend passes them to
+ * Google Maps unchanged.
+ */
+export const SEED_MAP = {
+  /** First school, «U.E. Los Samanes»: school_coordinate(1). */
+  school: { name: 'U.E. Los Samanes', position: { lat: 10.07, lng: -69.34 } },
+  /** School contact request and find-school request: request_coordinate. */
+  requests: {
+    projectSchool: 'U.E. Contacto Escuela',
+    /** The creation-requests list shows the requested type, not the school name. */
+    creationSchool: 'Escuela',
+    position: { lat: 10.1, lng: -69.4 },
+  },
+};

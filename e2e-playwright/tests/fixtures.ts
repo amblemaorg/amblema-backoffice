@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Locator, Page, Route, test as base, expect } from '@playwright/test';
 import { API_URL, BASE_URL } from '../playwright.config';
+import { serveMapsStub } from './maps-stub';
 
 /** Hosts the backoffice may request during the E2E run. */
 const ALLOWED_HOSTS = new Set([
@@ -11,8 +12,9 @@ const ALLOWED_HOSTS = new Set([
   // Served from the local cache below after the first download.
   'fonts.googleapis.com',
   'fonts.gstatic.com',
-  // Google Maps (agm, school forms) is requested but aborted locally: it delays
-  // networkidle and spends quota of the real project key.
+  // Google Maps (school forms, request details) never reaches Google: the API script is
+  // replaced by a local stub (tests/maps-stub.ts) and tiles are aborted, so no quota of
+  // the real project key is spent and networkidle is not delayed.
   'maps.googleapis.com',
   'maps.gstatic.com',
 ]);
@@ -66,7 +68,7 @@ const SERVER_ERRORS = new WeakMap<Page, string[]>();
  * - reports backend 5xx responses as `api-5xx` annotations (4xx answers are legitimate in
  *   some mutating flows and are not reported); `apiServerErrors` exposes them so a test
  *   can require none;
- * - serves Google Fonts from the local cache and blocks Google Maps.
+ * - serves Google Fonts from the local cache and a recording stub of Google Maps.
  *
  * The guard lives in the `page` fixture rather than in an `{ auto: true }` fixture: an
  * automatic fixture would need a browser context, and tests without a page (the
@@ -89,7 +91,7 @@ export const test = base.extend<Fixtures>({
       }
     });
     await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, serveFontsFromCache);
-    await page.route(/^https:\/\/maps\.(googleapis|gstatic)\.com\//, (route) => route.abort());
+    await page.route(/^https:\/\/maps\.(googleapis|gstatic)\.com\//, serveMapsStub);
     await use(page);
     for (const error of serverErrors) {
       testInfo.annotations.push({ type: 'api-5xx', description: error });

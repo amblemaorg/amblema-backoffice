@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readdirSync } from 'node:fs';
+import { readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { Locator, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
@@ -19,36 +19,44 @@ const WEBCONTENT_DIR = path.join(BACKEND_DIR, 'resources', 'images', 'webcontent
 test.describe.configure({ mode: 'serial' });
 
 test.describe('content', () => {
-  /** Files of the backend webcontent image directory before the run. */
-  let imagesBefore = new Set<string>();
+  /** Files of the backend webcontent image directory before the run; null until listed. */
+  let imagesBefore: Set<string> | null = null;
 
   /**
    * List the files of the backend webcontent image directory.
    *
-   * :return: File names, empty if the directory does not exist.
+   * :return: File names; empty only if the directory does not exist (other errors are thrown).
    */
   function listWebcontentImages(): string[] {
     try {
       return readdirSync(WEBCONTENT_DIR);
-    } catch {
-      return [];
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+        return [];
+      }
+      throw error;
     }
   }
 
   test.beforeAll(async ({ browser }) => {
-    await reseedAndLogin(browser);
+    // Listed before the reseed so a failing reseed cannot make pre-existing files look new.
     imagesBefore = new Set(listWebcontentImages());
+    await reseedAndLogin(browser);
   });
 
   test.afterAll(() => {
     // The save writes the uploaded images to the backend working tree. The directory is
     // ignored by git for *.png; remove only the files created by this run and that are
     // not versioned (`git ls-files` is empty for them), never anything pre-existing.
-    for (const file of listWebcontentImages().filter((name) => !imagesBefore.has(name))) {
+    if (imagesBefore === null) {
+      return;
+    }
+    const before = imagesBefore;
+    for (const file of listWebcontentImages().filter((name) => !before.has(name))) {
       const relative = path.posix.join('resources/images/webcontent', file);
       const tracked = execFileSync('git', ['-C', BACKEND_DIR, 'ls-files', '--', relative], { encoding: 'utf8' });
       if (tracked.trim() === '') {
-        execFileSync('rm', ['-f', path.join(WEBCONTENT_DIR, file)]);
+        rmSync(path.join(WEBCONTENT_DIR, file), { force: true });
       }
     }
   });
@@ -66,7 +74,7 @@ test.describe('content', () => {
     await expect(editRow.locator('input[disabled]')).toHaveValue('Cuarto grado');
     // The reading goal is the "Meta de Lectura" column; its cell becomes an input.
     const headers = await page.locator('ng2-smart-table thead th').allInnerTexts();
-    const column = headers.findIndex((text) => /Meta de Lectura/.test(text));
+    const column = headers.findIndex((text) => exactText('Meta de Lectura').test(text));
     expect(column).toBeGreaterThanOrEqual(0);
     const input = editRow.locator('td').nth(column).locator('input');
     await input.fill('45');
@@ -131,7 +139,7 @@ test.describe('content', () => {
     await fillHome(page);
 
     const log = recordWrites(page);
-    await page.getByRole('button', { name: 'Guardar cambios' }).click();
+    await page.getByRole('button', { name: 'Guardar cambios', exact: true }).click();
 
     await expectToast(page, 'Actualizacion', 'Contenido de la página de inicio guardado.');
     // The seed has no WebContent, so the first save creates it (201, not 200).

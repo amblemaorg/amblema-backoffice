@@ -1,0 +1,40 @@
+[
+  {
+    "method": "PUT",
+    "path": "/users/<id:1>?userType=4",
+    "status": 200,
+    "body": {
+      "firstName": null,
+      "name": "U.E. E2E Prueba",
+      "email": "qa-e2e-escuela@example.test",
+      "phone": "02120000003",
+      "status": "1",
+      "addressState": "<id:2>",
+      "addressMunicipality": "<id:3>",
+      "address": "Calle QA 3",
+      "image": null,
+      "code": "QAE01",
+      "role": "<id:4>",
+      "addressCity": "Maracay",
+      "addressZoneType": "1",
+      "addressZone": "Centro",
+      "principalFirstName": "Rosa",
+      "principalLastName": "Directora",
+      "principalEmail": "qa-e2e-director@example.test",
+      "principalPhone": "04140000003",
+      "subPrincipalFirstName": null,
+      "subPrincipalLastName": null,
+      "subPrincipalEmail": null,
+      "subPrincipalPhone": null,
+      "nTeachers": null,
+      "nAdministrativeStaff": null,
+      "nLaborStaff": null,
+      "nStudents": "150",
+      "nGrades": null,
+      "nSections": null,
+      "schoolShift": null,
+      "schoolType": null,
+      "coordinate": "<masked>"
+    }
+  }
+]

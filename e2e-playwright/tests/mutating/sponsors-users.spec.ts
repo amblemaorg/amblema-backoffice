@@ -2,7 +2,7 @@ import { Locator, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
 import { closeModal, openModal, tableRows, waitForRows } from '../table';
 import { reseedAndLogin } from './session';
-import { confirmDeleteDialog, expectToast } from './ui';
+import { confirmDeleteDialog, expectToast, pickNgSelect } from './ui';
 import { expectStatuses, expectWrites, recordWrites } from './writes';
 
 /**
@@ -53,18 +53,6 @@ test.describe('sponsor users', () => {
     return row.locator(selector).first();
   }
 
-  /** Pick the first option of the ng-select under the given label (state and municipality). */
-  async function pickFirstNgSelectOption(modal: Locator, page: Page, label: string): Promise<void> {
-    const select = modal
-      .locator('label')
-      .filter({ hasText: new RegExp(`^\\s*${label}\\s*$`) })
-      .first()
-      .locator('xpath=ancestor::*[.//ng-select][1]//ng-select')
-      .first();
-    await select.locator('.ng-select-container').click();
-    await page.locator('ng-dropdown-panel .ng-option').first().click();
-  }
-
   test('create', async ({ page }) => {
     const log = recordWrites(page);
     await page.getByRole('button', { name: 'Registrar', exact: true }).click();
@@ -88,8 +76,8 @@ test.describe('sponsor users', () => {
       .getByPlaceholder('Correo de la persona de contacto', { exact: true })
       .fill(SPONSOR.contactEmail);
     // First real option of each select; the municipality list loads after the state.
-    await pickFirstNgSelectOption(modal, page, 'Estado');
-    await pickFirstNgSelectOption(modal, page, 'Municipio');
+    await pickNgSelect(modal, 'Estado');
+    await pickNgSelect(modal, 'Municipio');
     await modal.getByPlaceholder('Ciudad', { exact: true }).fill(SPONSOR.addressCity);
     await modal.getByPlaceholder('Calles / carreras', { exact: true }).fill(SPONSOR.address);
     const save = modal.getByRole('button', { name: 'Guardar', exact: true });

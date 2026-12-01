@@ -36,9 +36,10 @@ function exactText(text: string): RegExp {
  * :param scope: Container of the label (form, modal...).
  * :param label: Label text (exact when a string).
  * :param option: Option text (exact when a string; typed to filter the list when the
- *   ng-select is searchable).
+ *   ng-select is searchable). When omitted, the first option of the list is picked (for
+ *   lists whose content does not matter to the flow, e.g. state and municipality).
  */
-export async function pickNgSelect(scope: Locator, label: string | RegExp, option: string | RegExp): Promise<void> {
+export async function pickNgSelect(scope: Locator, label: string | RegExp, option?: string | RegExp): Promise<void> {
   const labelText = typeof label === 'string' ? exactText(label) : label;
   const select = scope
     .locator('label')
@@ -47,14 +48,19 @@ export async function pickNgSelect(scope: Locator, label: string | RegExp, optio
     .locator('xpath=ancestor::*[.//ng-select][1]//ng-select')
     .first();
   await select.locator('.ng-select-container').click();
+  // The dropdown panel may be appended to <body>, outside the scope.
+  const options = scope.page().locator('ng-dropdown-panel .ng-option');
+  if (option === undefined) {
+    await options.first().click();
+    return;
+  }
   const input = select.locator('input').first();
   // Non-searchable ng-selects render a readonly input.
   if (typeof option === 'string' && (await input.getAttribute('readonly')) === null) {
     await input.fill(option);
   }
-  // The dropdown panel may be appended to <body>, outside the scope.
   const optionText = typeof option === 'string' ? exactText(option) : option;
-  await scope.page().locator('ng-dropdown-panel .ng-option').filter({ hasText: optionText }).first().click();
+  await options.filter({ hasText: optionText }).first().click();
 }
 
 /**

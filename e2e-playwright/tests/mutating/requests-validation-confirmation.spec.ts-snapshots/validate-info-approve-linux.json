@@ -1,0 +1,10 @@
+[
+  {
+    "method": "PUT",
+    "path": "/requestscontentapproval/<id:1>",
+    "status": 200,
+    "body": {
+      "status": "2"
+    }
+  }
+]

@@ -1,5 +1,4 @@
 import { defineConfig, devices } from '@playwright/test';
-import { MUTATING_STATE } from './tests/mutating/session';
 
 /**
  * E2E baseline for the backoffice stack upgrade.
@@ -20,6 +19,8 @@ const DIST_PORT = 2006;
 export const BASE_URL =
   process.env.E2E_BASE_URL ?? (FRONTEND === 'dist' ? `http://localhost:${DIST_PORT}` : 'http://localhost:2004');
 export const API_URL = process.env.E2E_API_URL ?? 'http://localhost:10505';
+/** Storage state of the "mutating" project, rewritten by `reseedAndLogin` (tests/mutating/session.ts). */
+export const MUTATING_STATE = '.auth/mutating.json';
 
 for (const url of [BASE_URL, API_URL]) {
   const { hostname } = new URL(url);
@@ -41,10 +42,12 @@ const browser = {
 export default defineConfig({
   testDir: './tests',
   // Read-only tests run in parallel. Mutating flows must run alone: `npm test` runs the
-  // "mutating" project in a second invocation with --workers=1 (see package.json).
+  // "mutating" project in a second invocation (see package.json); the project is limited
+  // to one worker and reseedAndLogin refuses a run shared with other projects (run guard).
   workers: Number(process.env.E2E_WORKERS ?? 4),
   retries: 0,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  // The run guard prints nothing; it must stay registered (see tests/mutating/run-guard.ts).
+  reporter: [['list'], ['html', { open: 'never' }], ['./tests/mutating/run-guard.ts']],
   globalSetup: './global-setup.ts',
   webServer: FRONTEND === 'dist'
     ? {
@@ -85,9 +88,11 @@ export default defineConfig({
     {
       // Phase 3 flows that write to amblema_qa: serial, after a fresh seed. Each spec
       // calls reseedAndLogin() in beforeAll, which writes MUTATING_STATE: the reseed
-      // invalidates the "setup" session, so the project does not depend on it.
+      // invalidates the "setup" session, so the project does not depend on it. One worker
+      // even if the run is started without --workers=1: the specs share amblema_qa.
       name: 'mutating',
       fullyParallel: false,
+      workers: 1,
       use: { ...browser, storageState: MUTATING_STATE },
       testMatch: /mutating\/.*\.spec\.ts/,
     },

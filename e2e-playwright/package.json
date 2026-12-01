@@ -3,9 +3,9 @@
   "private": true,
   "description": "Playwright E2E baseline for the backoffice stack upgrade (independent from the Angular toolchain)",
   "scripts": {
-    "test": "npm run test:readonly && npm run test:mutating",
+    "test": "npm run test:readonly && npm run verify:mutating",
     "test:readonly": "playwright test --project=readonly",
-    "test:mutating": "playwright test --project=mutating --workers=1 --pass-with-no-tests",
+    "test:mutating": "playwright test --project=mutating --workers=1",
     "test:mutating:dist": "E2E_FRONTEND=dist playwright test --project=mutating --workers=1",
     "test:update-baseline": "playwright test --project=readonly --update-snapshots",
     "build:dist": "bash tools/build-dist.sh",

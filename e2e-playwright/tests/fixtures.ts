@@ -57,21 +57,26 @@ async function serveFontsFromCache(route: Route): Promise<void> {
   await route.fulfill({ response });
 }
 
+/** Backend 5xx responses of each page, filled by the `page` fixture. */
+const SERVER_ERRORS = new WeakMap<Page, string[]>();
+
 /**
- * Base test:
+ * Base test. Every test that opens a page (readonly and mutating alike):
  * - fails if the page requests any host outside the local stack (e.g. the production API);
- * - records backend 5xx responses;
+ * - reports backend 5xx responses as `api-5xx` annotations (4xx answers are legitimate in
+ *   some mutating flows and are not reported); `apiServerErrors` exposes them so a test
+ *   can require none;
  * - serves Google Fonts from the local cache and blocks Google Maps.
+ *
+ * The guard lives in the `page` fixture rather than in an `{ auto: true }` fixture: an
+ * automatic fixture would need a browser context, and tests without a page (the
+ * normalizer self-tests) would then open one with a storage state that may not exist yet.
  */
 export const test = base.extend<Fixtures>({
-  page: async ({ page }, use) => {
-    await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, serveFontsFromCache);
-    await page.route(/^https:\/\/maps\.(googleapis|gstatic)\.com\//, (route) => route.abort());
-    await use(page);
-  },
-  apiServerErrors: async ({ page }, use) => {
+  page: async ({ page }, use, testInfo) => {
     const foreign: string[] = [];
     const serverErrors: string[] = [];
+    SERVER_ERRORS.set(page, serverErrors);
     page.on('request', (request) => {
       const url = new URL(request.url());
       if (url.protocol.startsWith('http') && !ALLOWED_HOSTS.has(url.host)) {
@@ -83,8 +88,16 @@ export const test = base.extend<Fixtures>({
         serverErrors.push(`${response.status()} ${response.request().method()} ${response.url()}`);
       }
     });
-    await use(serverErrors);
+    await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, serveFontsFromCache);
+    await page.route(/^https:\/\/maps\.(googleapis|gstatic)\.com\//, (route) => route.abort());
+    await use(page);
+    for (const error of serverErrors) {
+      testInfo.annotations.push({ type: 'api-5xx', description: error });
+    }
     expect(foreign, 'requests outside the local stack').toEqual([]);
+  },
+  apiServerErrors: async ({ page }, use) => {
+    await use(SERVER_ERRORS.get(page) ?? []);
   },
 });
 

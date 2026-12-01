@@ -31,9 +31,12 @@ antes de actualizarlo. Es un proyecto independiente de Angular (con su propio
   - el bundle servido contiene la API de producción o no usa `localhost:10505`;
   - el login del superadmin de QA falla, lo que significa que el backend no está usando
     `amblema_qa`.
-- Cada prueba falla si la página llama a un host fuera de la lista permitida
-  (`tests/fixtures.ts`). Google Maps se aborta localmente: retrasaba `networkidle` y
-  gastaba cuota de la clave real. El mapa sale oculto en las capturas.
+- Cada prueba que abre una página (de los dos proyectos) falla si esta llama a un host
+  fuera de la lista permitida (fixture `page` de `tests/fixtures.ts`). Las respuestas 5xx
+  del backend quedan anotadas como `api-5xx`, y las pruebas que piden `apiServerErrors`
+  exigen que no haya ninguna (los 4xx no se anotan: algunos flujos de `mutating` los
+  esperan). Google Maps se aborta localmente: retrasaba `networkidle` y gastaba cuota de la
+  clave real. El mapa sale oculto en las capturas.
 - `tools/build-dist.sh` borra la build si contiene la API de producción.
 - `tools/verify.sh` compara el recuento de documentos de `amblema_qa` antes y después de la
   suite de solo lectura, y falla si cambia.
@@ -43,7 +46,12 @@ antes de actualizarlo. Es un proyecto independiente de Angular (con su propio
 - **`readonly`:** navegación, modales que se cierran sin guardar y borrado siempre
   cancelado. Se ejecuta en paralelo (`E2E_WORKERS`, 4 por defecto).
 - **`mutating`:** flujos de la Fase 3 que escriben en la BD (`tests/mutating/`). Se ejecuta
-  en serie (`--workers=1`). Cada spec resiembra `amblema_qa` y vuelve a iniciar sesión en su
+  en serie (`workers: 1` en el proyecto, aunque no se pase `--workers=1`) y **solo**: si la
+  ejecución incluye otro proyecto (por ejemplo, `npx playwright test` sin `--project`), el
+  `beforeAll` de cada spec falla antes de resembrar y `readonly` sigue sin tocarse. Lo
+  detecta el reporter `tests/mutating/run-guard.ts`; si se cambia el reporter con
+  `--reporter`, hay que añadirlo (`--reporter=list,./tests/mutating/run-guard.ts`) o las
+  pruebas de `mutating` fallan sin resembrar. Cada spec resiembra `amblema_qa` y vuelve a iniciar sesión en su
   `beforeAll` (unos 21 s por fichero): el seed recrea al superadmin con otro id, y el token
   anterior daría 403 al escribir. El oráculo no son capturas, sino el JSON de las
   escrituras (POST, PUT, PATCH, DELETE) que el navegador envía a la API, normalizadas así:
@@ -56,9 +64,10 @@ antes de actualizarlo. Es un proyecto independiente de Angular (con su propio
 
   **Aviso: correo.** Las aprobaciones de solicitudes y las altas de usuarios **intentan
   enviar correo**. Ejecuta este proyecto solo con `docker-compose.e2e.yml` (sin credenciales
-  Gmail ni SMTP). Comprobación previa, que debe responder «SMTP credenciales no configuradas»:
-  `curl -s -X POST localhost:10505/test-email -H 'Content-Type: application/json' -d '{"to":"nobody@example.invalid"}'`.
-  Nunca llames a `/cron/*`.
+  Gmail ni SMTP). La comprobación es automática: `tools/verify-mutating.sh` (antes de
+  empezar) y `reseedAndLogin` (antes de cada reseed) abortan si
+  `curl -s -X POST localhost:10505/test-email -H 'Content-Type: application/json' -d '{"to":"nobody@example.invalid"}'`
+  no responde «SMTP credenciales no configuradas». Nunca llames a `/cron/*`.
 
 ## Uso
 
@@ -91,20 +100,24 @@ E2E_FRONTEND=dist npm run test:update-baseline -- -g "<pantallas afectadas>"
 npm run verify:dist && npm run verify:dist   # antes de cada commit de capturas
 ```
 
-**Verificar los flujos que escriben** (resiembra al empezar cada spec y otra vez al
-terminar, pase o falle, para dejar `amblema_qa` en el seed):
+**Verificar los flujos que escriben** (comprueba el bloqueo del correo, resiembra al
+empezar cada spec y otra vez al terminar, pase o falle, para dejar `amblema_qa` en el
+seed). `npm test` ejecuta `readonly` y después `verify:mutating`:
 
 ```bash
 npm run verify:mutating:dist      # o `npm run verify:mutating` con ng serve
 ```
 
-**Regenerar una referencia JSON** (solo si cambia a propósito lo que se escribe). Revisa el
-JSON resultante con `git diff` (sin ids reales, sin fechas, con los estados esperados)
-antes de commitear, y repite la verificación doble:
+**Regenerar una referencia JSON** (solo si cambia a propósito lo que se escribe). Regenera
+el **spec entero** (su ruta o `-g "<describe>"`), nunca una sola prueba: dentro de un spec
+las pruebas están encadenadas (`edit` y `delete` actúan sobre lo que crea `create`), así
+que `-g "<prueba>"` falla o graba un estado incompleto. Revisa el JSON resultante con
+`git diff` (sin ids reales, sin fechas, con los estados esperados) antes de commitear, y
+repite la verificación doble:
 
 ```bash
-E2E_FRONTEND=dist npx playwright test --project=mutating --workers=1 \
-  --update-snapshots -g "<prueba>"
+E2E_FRONTEND=dist npx playwright test --project=mutating \
+  --update-snapshots tests/mutating/<spec>.spec.ts
 npm run verify:mutating:dist && npm run verify:mutating:dist
 ```
 
@@ -165,7 +178,8 @@ editar o borrar.
 - `tests/details.spec.ts`: modales de registro, vista, edición y borrado (cancelado) de las
   listas, y los módulos de formación de los proyectos.
 - `tests/lapses.spec.ts`: las actividades activas de cada lapso, navegando por el menú.
-- `tests/table.ts`: los selectores de `ng2-smart-table` y de los modales, en un solo sitio.
+- `tests/table.ts`: los selectores de `ng2-smart-table` (acciones de fila con `rowAction`,
+  cabeceras) y de los modales, en un solo sitio; los specs de `mutating` también los usan.
 - `tests/*-snapshots/`: la referencia tomada en Angular 11.
 - `tests/mutating/`: ver su [README](tests/mutating/README.md) (flujos, referencias y
   bugs conocidos). Una línea por spec:

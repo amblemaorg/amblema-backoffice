@@ -1,0 +1,70 @@
+# Inventario de dependencias para la subida a Angular 21
+
+Datos tomados el 2026-12-01 del registro de npm (`peerDependencies` de cada versión publicada)
+y del uso real en `src/` y `angular.json`, después de retirar las dependencias muertas
+(fase 0, tarea 1). Es la entrada de los planes de las fases 1 a 6.
+
+Nota: Angular 22 ya existe y varias librerías tienen su `latest` en 22. El objetivo sigue
+siendo **Angular 21** (Nebular 17, la última, exige `^21`): en cada salto se instala la
+versión indicada en la tabla, nunca `@latest`.
+
+## Librerías con dependencia de Angular
+
+Versión máxima cuya `peerDependencies['@angular/core']` acepta cada Angular (comprobado
+contra la última minor de cada major). `—` = ninguna.
+
+| Paquete | Actual | Uso | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | Acción |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `@angular/cdk` | 11.2.13 | dependencia de Nebular | 12.2 | 13.3 | 14.2 | 15.2 | 16.2 | 17.3 | 18.2 | 19.2 | 20.2 | 21.2 | actualizar con Angular (`ng update`) |
+| `@nebular/theme`, `auth`, `eva-icons` | 7.0.5 | 69 ficheros + estilos prebuilt | 8.0.0 | 9.0.3 | 10.0.0 | 11.0.1 | 12.0.0 | 13.0.0 (≥17.1) | 14.0.2 (≥18.1.2) | 15.0.0 (≥19.1.6) | 16.0.0 | 17.0.0 | actualizar en cada salto (`ng update @nebular/theme`); en 17, 18 y 19 hay que estar en la minor de Angular que exige |
+| `@ngxs/store` + plugins | 3.7.3 | 95 ficheros | 3.8.2 | 3.8.2 | 3.8.2 | 3.8.2 | 18.1.6 | 18.1.6 | 18.1.6 | 19.0.0 | 20.1.0 | 21.0.0 | 3.8 hasta Angular 15; salto a 18.x en Angular 16 (riesgo: API de selectores y `@Select` deprecado) |
+| `ngx-bootstrap` | 7.1.2 | 35 ficheros (datepicker, modal…) | 7.1.2 | 8.0.0 | 10.0.0 | 10.3.0 | 11.0.2 | 12.0.0 | 19.0.0 | 19.0.2 | 20.0.2 | 21.2.2 | actualizar en cada salto |
+| `@ng-select/ng-select` | 6.1.0 | 12 ficheros | 10.0.4 | 10.0.4 | 10.0.4 | 10.0.4 | 11.2.0 | 12.0.7 | 13.9.1 | 15.0.0 | 20.7.0 | 23.0.0 | actualizar en cada salto |
+| `ngx-mask` | 12.0.0 | 1 fichero | 14.2.4 | 14.2.4 | 21.0.0 | 21.0.0 | 21.0.0 | 21.0.0 | 21.0.0 | 21.0.0 | 21.0.0 | 21.1.0 | 14 en Angular 12; 21 desde 14 (riesgo: `NgxMaskModule.forRoot` → `provideNgxMask`) |
+| `ngx-quill` + `quill` | 13.2.0 / 1.3.7 | editor de blog y contenidos | 15.0.0 | 17.0.0 | 20.0.1 | 21.0.2 | 23.0.3 | 25.3.3 | 26.0.10 | 27.1.2 | 28.0.2 | 30.1.3 | hasta 24.x usa Quill 1; **25+ exige Quill 2** (Angular 17): diff de payload previsto en el HTML guardado |
+| `ngx-owl-carousel-o` | 5.1.1 | 5 ficheros (sliders, testimonios) | 6.0.3 | 7.0.5 | 14.0.2 | 15.0.2 | 16.0.1 | 17.0.1 | 18.0.1 | 20.0.0 | 20.1.1 | 21.0.3 | actualizar en cada salto; llega a 21 (no se sustituye) |
+| `ngx-image-compress` | 11.0.3 | 1 fichero | 18.1.7 (peer `x.x.x`) | … | | | | | | | | 18.1.7 | actualizar una vez, en el salto en que deje de compilar |
+| `ng-multiselect-dropdown` | 0.3.9 | `peca-report` | — | — | — | — | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 es Ivy parcial (esm2022, sin peers): se queda en 0.3.9 vía `ngcc` hasta 15 y pasa a 1.0.0 en 16. Si 1.0.0 no compila, sustituir por `ng-select` múltiple |
+| `ng2-charts` + `chart.js` | 2.4.3 / 2.9.4 | 5 + 3 ficheros | 3.1.2 | 3.1.2 | 4.1.1 | 4.1.1 | 5.0.4 | 6.0.1 | 7.0.0 | 8.0.0 | 9.0.0 | 10.0.0 | **sustituir en fase 2** por `ng2-charts` 3 + `chart.js` 3 (opciones nuevas: `scales.x/y`, `plugins.legend`), luego actualizar en cada salto; chart.js 4 desde ng2-charts 4 |
+| `ng2-smart-table` | 1.7.2 | 30 TS + 39 HTML/SCSS | → `angular2-smart-table` 2.0.8 | 2.10.1 | 2.10.1 | 2.10.1 | 3.8.0 | 3.8.0 | 4.2.0 | 4.2.0 | 4.2.0 | 4.2.0 | **sustituir en fase 2** (Angular 12) por `angular2-smart-table`; retirar a la vez `ng2-completer` 9.0.1, que solo está como peer de `ng2-smart-table` |
+| `@agm/core` | 1.1.0 | 5 ficheros + `geocode.service.ts` | → `@angular/google-maps` 12.2 | 13.3 | … | | | | | | | 21.2 | **sustituir en fase 2**; versión igual a la de Angular |
+| `ng2-search-filter` | 0.5.1 | `Ng2SearchPipeModule` importado en `learning.module.ts`, **pipe sin uso en plantillas** | | | | | | | | | | | **retirar en fase 2** (quitar el import); no hace falta pipe propio |
+
+## Librerías sin dependencia de Angular
+
+| Paquete | Actual | Uso | Acción |
+|---|---|---|---|
+| `rxjs` | 6.6.7 | 130 ficheros | a 7.x en el salto que lo pida (Angular 14 lo admite; 16+ lo exige para NGXS 18). Migración automática de `ng update` + revisar `toPromise` |
+| `zone.js`, `tslib`, `typescript` | 0.11.6 / 2.4 / 4.0.8 | — | con cada salto, las que pida `ng update` |
+| `bootstrap` (CSS + JS) + `jquery` | 4.6.2 / 3.6.0 | 42 ficheros; modales Bootstrap por `data-toggle` y `$('#…').modal('show')` | se mantienen en Bootstrap 4 + jQuery: no dependen de Angular y pasar a Bootstrap 5 cambia plantillas y aspecto (ver «Pendiente de decidir») |
+| `@fortawesome/fontawesome-free`, `eva-icons`, `nebular-icons` | — | `angular.json` y `@nebular/eva-icons` | se mantienen |
+| `katex` | 0.15.6 | script global (fórmulas de Quill) | revisar con Quill 2 |
+| `pdfmake`, `pdfmake-wrapper`, `html-to-pdfmake`, `jspdf`, `html2canvas`, `file-saver` | — | informes | sin cambio salvo que rompa el build; siempre con el E2E de exportaciones delante |
+| `xlsx`, `xlsx-js-style` | 0.17.5 / 1.2.0 | informes | ídem; `xlsx` 0.17 tiene avisos de seguridad conocidos, se valora al final |
+| `crypto-js`, `jwt-decode`, `jw-paginate` | — | 1 fichero cada uno | `jwt-decode` 4 cambia a export con nombre; actualizar solo si hace falta |
+
+## Toolchain
+
+| Pieza | Hoy | Acción |
+|---|---|---|
+| `postinstall` con `ngcc` | apunta a `./src/tsconfig.app.json`, que no existe | se retira al llegar a Angular 16 |
+| `tslint` + `codelyzer` | 6.1.3 / 5.2.2 | a ESLint (`@angular-eslint`) en la fase 3 |
+| builder `browser` (webpack) | `@angular-devkit/build-angular:browser` | a `application` (esbuild) en Angular 17; `outputPath: "dist"` para conservar `dist/browser` |
+| `@types/node` | 8.10.66 | con el cambio de Node |
+| `patch-package` | sin carpeta `patches/` | retirar en la fase 3 |
+| Node del contenedor | 14.15.3 | 14 hasta Angular 13; 16 en 14–15; 18 en 16–17; 20 en 18–19; 22 LTS en 20–21 |
+
+## Acoplamientos a vigilar
+
+- `angular.json > styles` carga CSS de `ngx-owl-carousel-o`, `ng-multiselect-dropdown`,
+  Nebular prebuilt, Quill y el datepicker de `ngx-bootstrap`; cada actualización de esas
+  librerías puede mover la ruta del CSS.
+- `angular.json > scripts` carga jQuery, Bootstrap JS, KaTeX, Quill (global), Font Awesome
+  y html2canvas fuera del bundle; con el builder `application` siguen soportados.
+- `@types/googlemaps` (global) se sustituye por `@types/google.maps` con `@angular/google-maps`.
+
+## Pendiente para después de esta actualización
+
+- **Bootstrap 4 → 5** (Fidel, 2026-12-01: fuera de esta actualización, se retoma después).
+  Bootstrap 4 no tiene mantenimiento desde 2023. Pasar a la 5 cambia los atributos
+  `data-toggle`/`data-target`, quita la dependencia de jQuery y altera el aspecto.

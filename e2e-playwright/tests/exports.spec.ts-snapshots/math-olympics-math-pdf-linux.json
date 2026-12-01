@@ -1,0 +1,36 @@
+{
+  "name": "reporte-matematica-<HOY>-<HORA>.pdf",
+  "contents": [
+    [
+      "Reporte de las olimpíadas de matemáticas",
+      "Período académico: 2026 - 2027",
+      "Escuela: U.E. Los Samanes Coordinador: Carla Rojas Padrino: Alimentos del Valle C.A.",
+      "Grado Sección Inscritos Participantes Olimpiadas Regionales Olimpiadas Nacionales",
+      "Participantes Oro Plata Bronce Participantes Oro Plata Bronce",
+      "1 A 3 3 3 1 1 0 0 0 0 0",
+      "Fase Preliminar Fase regional Fase nacional",
+      "Inscritos Participantes Participantes Oro Plata Bronce Participantes Oro Plata Bronce",
+      "Total: 3 3 3 1 1 0 0 0 0 0",
+      "Escuela: U.E. Simón Rodríguez Coordinador: Pedro Silva Padrino: Tecnología Andina S.A.",
+      "Grado Sección Inscritos Participantes Olimpiadas Regionales Olimpiadas Nacionales",
+      "Participantes Oro Plata Bronce Participantes Oro Plata Bronce",
+      "1 A 3 3 3 1 1 0 0 0 0 0",
+      "Fase Preliminar Fase regional Fase nacional",
+      "Inscritos Participantes Participantes Oro Plata Bronce Participantes Oro Plata Bronce",
+      "Total: 3 3 3 1 1 0 0 0 0 0"
+    ],
+    [
+      "Resultados de todas las escuelas",
+      "Estudiantes inscritos: 6",
+      "Estudiantes participantes: 6",
+      "Estudiantes participantes (Reg): 6",
+      "Estudiantes medalla de oro (Reg): 2",
+      "Estudiantes medalla de plata (Reg): 2",
+      "Estudiantes medalla de bronce (Reg): 0",
+      "Estudiantes participantes (Nac): 0",
+      "Estudiantes medalla de oro (Nac): 0",
+      "Estudiantes medalla de plata (Nac): 0",
+      "Estudiantes medalla de bronce (Nac): 0"
+    ]
+  ]
+}

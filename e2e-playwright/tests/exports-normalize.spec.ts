@@ -39,6 +39,8 @@ test('maskVolatile masks only the date of the day', () => {
   expect(maskVolatile('Generado el 1/12/2026', now)).toBe('Generado el <HOY>');
   expect(maskVolatile('informe-2026-12-01.xlsx', now)).toBe('informe-<HOY>.xlsx');
   expect(maskVolatile('1 de diciembre de 2026', now)).toBe('<HOY>');
+  expect(maskVolatile('Fecha: 1 diciembre 2026', now)).toBe('Fecha: <HOY>');
+  expect(maskVolatile('2026-01-12', now)).toBe('<HOY>'); // day/month swapped by table_to_book
   // Another day, and numbers that merely contain the digits, stay as they are.
   expect(maskVolatile('Generado el 01/12/2026', new Date('2026-12-02T15:00:00Z'))).toBe('Generado el 01/12/2026');
   expect(maskVolatile('Año escolar 2026-2027, 11/12/2026', now)).toBe('Año escolar 2026-2027, 11/12/2026');

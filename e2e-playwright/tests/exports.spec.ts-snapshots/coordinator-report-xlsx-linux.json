@@ -1,0 +1,283 @@
+{
+  "name": "Reporte de coordinadores.xls",
+  "contents": [
+    {
+      "name": "Reporte de coordinadores",
+      "merges": [],
+      "rows": [
+        {
+          "cells": [
+            {
+              "ref": "A1",
+              "value": "Reporte de coordinadores"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A2",
+              "value": "Nombre"
+            },
+            {
+              "ref": "B2",
+              "value": "Apellido"
+            },
+            {
+              "ref": "C2",
+              "value": "Correo"
+            },
+            {
+              "ref": "D2",
+              "value": "Identidad"
+            },
+            {
+              "ref": "E2",
+              "value": "Teléfono móvil"
+            },
+            {
+              "ref": "F2",
+              "value": "Teléfono de habitación"
+            },
+            {
+              "ref": "G2",
+              "value": "Estado"
+            },
+            {
+              "ref": "H2",
+              "value": "Municipio"
+            },
+            {
+              "ref": "I2",
+              "value": "Calles / carreras"
+            },
+            {
+              "ref": "J2",
+              "value": "Casa / Edificio"
+            },
+            {
+              "ref": "K2",
+              "value": "AmblePensum"
+            },
+            {
+              "ref": "L2",
+              "value": "Profesión"
+            },
+            {
+              "ref": "M2",
+              "value": "Escuelas"
+            },
+            {
+              "ref": "N2",
+              "value": "Estatus"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A3",
+              "value": "Carla"
+            },
+            {
+              "ref": "B3",
+              "value": "Rojas"
+            },
+            {
+              "ref": "C3",
+              "value": "qa-coordinador1@example.invalid"
+            },
+            {
+              "ref": "D3",
+              "value": "20000001"
+            },
+            {
+              "ref": "E3",
+              "value": "04140000001"
+            },
+            {
+              "ref": "F3",
+              "value": "02510000001"
+            },
+            {
+              "ref": "G3",
+              "value": "Lara"
+            },
+            {
+              "ref": "H3",
+              "value": "Iribarren"
+            },
+            {
+              "ref": "J3",
+              "value": "Calle 1"
+            },
+            {
+              "ref": "K3",
+              "value": "Completado"
+            },
+            {
+              "ref": "M3",
+              "value": "U.E. Los Samanes"
+            },
+            {
+              "ref": "N3",
+              "value": "Activo"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A4",
+              "value": "Pedro"
+            },
+            {
+              "ref": "B4",
+              "value": "Silva"
+            },
+            {
+              "ref": "C4",
+              "value": "qa-coordinador2@example.invalid"
+            },
+            {
+              "ref": "D4",
+              "value": "20000002"
+            },
+            {
+              "ref": "E4",
+              "value": "04140000002"
+            },
+            {
+              "ref": "F4",
+              "value": "02510000002"
+            },
+            {
+              "ref": "G4",
+              "value": "Zulia"
+            },
+            {
+              "ref": "H4",
+              "value": "Maracaibo"
+            },
+            {
+              "ref": "J4",
+              "value": "Calle 2"
+            },
+            {
+              "ref": "K4",
+              "value": "Completado"
+            },
+            {
+              "ref": "M4",
+              "value": "U.E. Simón Rodríguez"
+            },
+            {
+              "ref": "N4",
+              "value": "Activo"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A5",
+              "value": "María"
+            },
+            {
+              "ref": "B5",
+              "value": "Torres"
+            },
+            {
+              "ref": "C5",
+              "value": "qa-coordinador3@example.invalid"
+            },
+            {
+              "ref": "D5",
+              "value": "20000003"
+            },
+            {
+              "ref": "E5",
+              "value": "04140000003"
+            },
+            {
+              "ref": "F5",
+              "value": "02510000003"
+            },
+            {
+              "ref": "G5",
+              "value": "Miranda"
+            },
+            {
+              "ref": "H5",
+              "value": "Sucre"
+            },
+            {
+              "ref": "J5",
+              "value": "Calle 3"
+            },
+            {
+              "ref": "K5",
+              "value": "No completado"
+            },
+            {
+              "ref": "M5",
+              "value": "E.B. La Esperanza"
+            },
+            {
+              "ref": "N5",
+              "value": "Activo"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A6",
+              "value": "Jesús"
+            },
+            {
+              "ref": "B6",
+              "value": "Mora"
+            },
+            {
+              "ref": "C6",
+              "value": "qa-coordinador4@example.invalid"
+            },
+            {
+              "ref": "D6",
+              "value": "20000004"
+            },
+            {
+              "ref": "E6",
+              "value": "04140000004"
+            },
+            {
+              "ref": "F6",
+              "value": "02510000004"
+            },
+            {
+              "ref": "G6",
+              "value": "Lara"
+            },
+            {
+              "ref": "H6",
+              "value": "Iribarren"
+            },
+            {
+              "ref": "J6",
+              "value": "Calle 4"
+            },
+            {
+              "ref": "K6",
+              "value": "No completado"
+            },
+            {
+              "ref": "N6",
+              "value": "Activo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

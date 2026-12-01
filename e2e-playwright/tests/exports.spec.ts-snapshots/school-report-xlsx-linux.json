@@ -1,0 +1,443 @@
+{
+  "name": "Reporte de escuelas.xls",
+  "contents": [
+    {
+      "name": "Reporte de escuelas",
+      "merges": [],
+      "rows": [
+        {
+          "cells": [
+            {
+              "ref": "A1",
+              "value": "Reporte de escuelas"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A2",
+              "value": "Nombre"
+            },
+            {
+              "ref": "B2",
+              "value": "Código"
+            },
+            {
+              "ref": "C2",
+              "value": "Correo"
+            },
+            {
+              "ref": "D2",
+              "value": "Teléfono"
+            },
+            {
+              "ref": "E2",
+              "value": "Estado"
+            },
+            {
+              "ref": "F2",
+              "value": "Municipio"
+            },
+            {
+              "ref": "G2",
+              "value": "Ciudad"
+            },
+            {
+              "ref": "H2",
+              "value": "Calles / carreras"
+            },
+            {
+              "ref": "I2",
+              "value": "Zona"
+            },
+            {
+              "ref": "J2",
+              "value": "Dirección de la zona"
+            },
+            {
+              "ref": "K2",
+              "value": "N° de grados"
+            },
+            {
+              "ref": "L2",
+              "value": "N° de secciones"
+            },
+            {
+              "ref": "M2",
+              "value": "Personal Admin."
+            },
+            {
+              "ref": "N2",
+              "value": "Personal Obrero"
+            },
+            {
+              "ref": "O2",
+              "value": "Personal docente"
+            },
+            {
+              "ref": "P2",
+              "value": "Matrícula"
+            },
+            {
+              "ref": "Q2",
+              "value": "Padrino"
+            },
+            {
+              "ref": "R2",
+              "value": "Coordinador"
+            },
+            {
+              "ref": "S2",
+              "value": "Estatus"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A3",
+              "value": "U.E. Los Samanes"
+            },
+            {
+              "ref": "B3",
+              "value": "QA001"
+            },
+            {
+              "ref": "C3",
+              "value": "qa-escuela1@example.invalid"
+            },
+            {
+              "ref": "D3",
+              "value": "02511000001"
+            },
+            {
+              "ref": "E3",
+              "value": "Lara"
+            },
+            {
+              "ref": "F3",
+              "value": "Iribarren"
+            },
+            {
+              "ref": "G3",
+              "value": "Iribarren"
+            },
+            {
+              "ref": "H3",
+              "value": "Calle 1 con Av. Principal"
+            },
+            {
+              "ref": "K3",
+              "value": "3"
+            },
+            {
+              "ref": "L3",
+              "value": "3"
+            },
+            {
+              "ref": "M3",
+              "value": "2"
+            },
+            {
+              "ref": "N3",
+              "value": "3"
+            },
+            {
+              "ref": "O3",
+              "value": "3"
+            },
+            {
+              "ref": "P3",
+              "value": "15"
+            },
+            {
+              "ref": "Q3",
+              "value": "Alimentos del Valle C.A."
+            },
+            {
+              "ref": "R3",
+              "value": "Carla Rojas"
+            },
+            {
+              "ref": "S3",
+              "value": "Activo"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A4",
+              "value": "U.E. Simón Rodríguez"
+            },
+            {
+              "ref": "B4",
+              "value": "QA002"
+            },
+            {
+              "ref": "C4",
+              "value": "qa-escuela2@example.invalid"
+            },
+            {
+              "ref": "D4",
+              "value": "02511000002"
+            },
+            {
+              "ref": "E4",
+              "value": "Zulia"
+            },
+            {
+              "ref": "F4",
+              "value": "Maracaibo"
+            },
+            {
+              "ref": "G4",
+              "value": "Maracaibo"
+            },
+            {
+              "ref": "H4",
+              "value": "Calle 2 con Av. Principal"
+            },
+            {
+              "ref": "K4",
+              "value": "1"
+            },
+            {
+              "ref": "L4",
+              "value": "1"
+            },
+            {
+              "ref": "M4",
+              "value": "2"
+            },
+            {
+              "ref": "N4",
+              "value": "3"
+            },
+            {
+              "ref": "O4",
+              "value": "1"
+            },
+            {
+              "ref": "P4",
+              "value": "3"
+            },
+            {
+              "ref": "Q4",
+              "value": "Tecnología Andina S.A."
+            },
+            {
+              "ref": "R4",
+              "value": "Pedro Silva"
+            },
+            {
+              "ref": "S4",
+              "value": "Activo"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A5",
+              "value": "E.B. La Esperanza"
+            },
+            {
+              "ref": "B5",
+              "value": "QA003"
+            },
+            {
+              "ref": "C5",
+              "value": "qa-escuela3@example.invalid"
+            },
+            {
+              "ref": "D5",
+              "value": "02511000003"
+            },
+            {
+              "ref": "E5",
+              "value": "Miranda"
+            },
+            {
+              "ref": "F5",
+              "value": "Sucre"
+            },
+            {
+              "ref": "G5",
+              "value": "Sucre"
+            },
+            {
+              "ref": "H5",
+              "value": "Calle 3 con Av. Principal"
+            },
+            {
+              "ref": "K5",
+              "value": "6"
+            },
+            {
+              "ref": "L5",
+              "value": "9"
+            },
+            {
+              "ref": "M5",
+              "value": "2"
+            },
+            {
+              "ref": "N5",
+              "value": "3"
+            },
+            {
+              "ref": "O5",
+              "value": "13"
+            },
+            {
+              "ref": "P5",
+              "value": "180"
+            },
+            {
+              "ref": "Q5",
+              "value": "Fundación Horizonte"
+            },
+            {
+              "ref": "R5",
+              "value": "María Torres"
+            },
+            {
+              "ref": "S5",
+              "value": "Activo"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A6",
+              "value": "U.E. Andrés Bello"
+            },
+            {
+              "ref": "B6",
+              "value": "QA004"
+            },
+            {
+              "ref": "C6",
+              "value": "qa-escuela4@example.invalid"
+            },
+            {
+              "ref": "D6",
+              "value": "02511000004"
+            },
+            {
+              "ref": "E6",
+              "value": "Lara"
+            },
+            {
+              "ref": "F6",
+              "value": "Iribarren"
+            },
+            {
+              "ref": "G6",
+              "value": "Iribarren"
+            },
+            {
+              "ref": "H6",
+              "value": "Calle 4 con Av. Principal"
+            },
+            {
+              "ref": "K6",
+              "value": "6"
+            },
+            {
+              "ref": "L6",
+              "value": "10"
+            },
+            {
+              "ref": "M6",
+              "value": "2"
+            },
+            {
+              "ref": "N6",
+              "value": "3"
+            },
+            {
+              "ref": "O6",
+              "value": "14"
+            },
+            {
+              "ref": "P6",
+              "value": "190"
+            },
+            {
+              "ref": "S6",
+              "value": "Activo"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A7",
+              "value": "E.B. Rafael Urdaneta"
+            },
+            {
+              "ref": "B7",
+              "value": "QA005"
+            },
+            {
+              "ref": "C7",
+              "value": "qa-escuela5@example.invalid"
+            },
+            {
+              "ref": "D7",
+              "value": "02511000005"
+            },
+            {
+              "ref": "E7",
+              "value": "Zulia"
+            },
+            {
+              "ref": "F7",
+              "value": "Maracaibo"
+            },
+            {
+              "ref": "G7",
+              "value": "Maracaibo"
+            },
+            {
+              "ref": "H7",
+              "value": "Calle 5 con Av. Principal"
+            },
+            {
+              "ref": "K7",
+              "value": "6"
+            },
+            {
+              "ref": "L7",
+              "value": "11"
+            },
+            {
+              "ref": "M7",
+              "value": "2"
+            },
+            {
+              "ref": "N7",
+              "value": "3"
+            },
+            {
+              "ref": "O7",
+              "value": "15"
+            },
+            {
+              "ref": "P7",
+              "value": "200"
+            },
+            {
+              "ref": "S7",
+              "value": "Activo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

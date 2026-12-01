@@ -1,0 +1,51 @@
+{
+  "name": "Data de reporte.xls",
+  "contents": [
+    {
+      "name": "Reporte de actividades",
+      "merges": [],
+      "rows": [
+        {
+          "cells": [
+            {
+              "ref": "A1",
+              "value": "Actividades"
+            },
+            {
+              "ref": "B1",
+              "value": "U.E. Los Samanes"
+            },
+            {
+              "ref": "C1",
+              "value": "U.E. Simón Rodríguez"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A2",
+              "value": "Lapso 1"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A3",
+              "value": "Lapso 2"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A4",
+              "value": "Lapso 3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "name": "Reporte de padrinos.xls",
+  "contents": [
+    {
+      "name": "Reporte de Padrinos",
+      "merges": [],
+      "rows": [
+        {
+          "cells": [
+            {
+              "ref": "A1",
+              "value": "Reporte de Padrinos"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A2",
+              "value": "Nombre de la empresa"
+            },
+            {
+              "ref": "B2",
+              "value": "RIF"
+            },
+            {
+              "ref": "C2",
+              "value": "Correo"
+            },
+            {
+              "ref": "D2",
+              "value": "Teléfono"
+            },
+            {
+              "ref": "E2",
+              "value": "Estado"
+            },
+            {
+              "ref": "F2",
+              "value": "Municipio"
+            },
+            {
+              "ref": "G2",
+              "value": "Ciudad"
+            },
+            {
+              "ref": "H2",
+              "value": "Escuela(s) que apadrinan"
+            },
+            {
+              "ref": "I2",
+              "value": "Estatus"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A3",
+              "value": "Alimentos del Valle C.A."
+            },
+            {
+              "ref": "B3",
+              "value": "300000001"
+            },
+            {
+              "ref": "C3",
+              "value": "qa-padrino1@example.invalid"
+            },
+            {
+              "ref": "D3",
+              "value": "02120000001"
+            },
+            {
+              "ref": "E3",
+              "value": "Lara"
+            },
+            {
+              "ref": "F3",
+              "value": "Iribarren"
+            },
+            {
+              "ref": "H3",
+              "value": "U.E. Los Samanes"
+            },
+            {
+              "ref": "I3",
+              "value": "Activo"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A4",
+              "value": "Tecnología Andina S.A."
+            },
+            {
+              "ref": "B4",
+              "value": "300000002"
+            },
+            {
+              "ref": "C4",
+              "value": "qa-padrino2@example.invalid"
+            },
+            {
+              "ref": "D4",
+              "value": "02120000002"
+            },
+            {
+              "ref": "E4",
+              "value": "Zulia"
+            },
+            {
+              "ref": "F4",
+              "value": "Maracaibo"
+            },
+            {
+              "ref": "H4",
+              "value": "U.E. Simón Rodríguez"
+            },
+            {
+              "ref": "I4",
+              "value": "Activo"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "ref": "A5",
+              "value": "Fundación Horizonte"
+            },
+            {
+              "ref": "B5",
+              "value": "300000003"
+            },
+            {
+              "ref": "C5",
+              "value": "qa-padrino3@example.invalid"
+            },
+            {
+              "ref": "D5",
+              "value": "02120000003"
+            },
+            {
+              "ref": "E5",
+              "value": "Miranda"
+            },
+            {
+              "ref": "F5",
+              "value": "Sucre"
+            },
+            {
+              "ref": "H5",
+              "value": "E.B. La Esperanza"
+            },
+            {
+              "ref": "I5",
+              "value": "Activo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

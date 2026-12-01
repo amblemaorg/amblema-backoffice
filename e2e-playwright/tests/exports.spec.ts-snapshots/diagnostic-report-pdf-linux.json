@@ -1,0 +1,42 @@
+{
+  "name": "Reporte-diagnosticos_UE_Los_Samanes_Año Escolar 2026 - 2027_<HOY>-<HORA>.pdf",
+  "contents": [
+    [
+      "Reporte de diagnósticos",
+      "Escuela: U.E. Los Samanes Fecha: <HOY>",
+      "Coordinador: Carla Rojas Período académico: Año Escolar 2026 - 2027",
+      "Grado: 1 Sección: A Docente: Docente1 Escuela1 Matrícula de la sección: 5",
+      "Nombre y Apellido",
+      "Fecha del diagnóstico",
+      "Meta",
+      "Estudiantes participantes",
+      "Promedio del resultado",
+      "Porcentaje sobre la meta",
+      "Promedio del índice"
+    ],
+    [
+      "Grado: 2 Sección: A Docente: Docente2 Escuela1 Matrícula de la sección: 5",
+      "Nombre y Apellido",
+      "Fecha del diagnóstico",
+      "Meta",
+      "Estudiantes participantes",
+      "Promedio del resultado",
+      "Porcentaje sobre la meta",
+      "Promedio del índice"
+    ],
+    [
+      "Grado: 3 Sección: A Docente: Docente3 Escuela1 Matrícula de la sección: 5",
+      "Nombre y Apellido",
+      "Fecha del diagnóstico",
+      "Meta",
+      "Estudiantes participantes",
+      "Promedio del resultado",
+      "Porcentaje sobre la meta",
+      "Promedio del índice",
+      "Estudiantes sobre la meta Diagnóstico de lectura Diagnóstico de matemática Diagnóstico de logica matemática",
+      "Lapso 1 0 0 0",
+      "Lapso 2 0 0 0",
+      "Lapso 3 0 0 0"
+    ]
+  ]
+}

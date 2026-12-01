@@ -1,8 +1,8 @@
 import { Locator, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
-import { closeModal, openModal, tableRows, waitForRows } from '../table';
+import { closeModal, openModal, rowAction, tableRows, waitForRows } from '../table';
 import { reseedAndLogin } from './session';
-import { expectToast } from './ui';
+import { collectPageErrors, exactText, expectNoPageErrors, expectToast } from './ui';
 import { expectStatuses, expectWrites, recordWrites } from './writes';
 
 /**
@@ -81,16 +81,6 @@ const CREATION_COORDINATOR: RequestTarget = {
 };
 
 /**
- * Pattern matching the whole text of an element (ignoring surrounding whitespace). Only
- * used with labels that contain no regex metacharacters.
- *
- * :param text: Literal text.
- */
-function exactText(text: string): RegExp {
-  return new RegExp(`^\\s*${text}\\s*$`);
-}
-
-/**
  * Cell of a located row whose whole text is the given label.
  *
  * :param row: Located table row.
@@ -122,7 +112,7 @@ function requestRow(page: Page, target: RequestTarget): Locator {
 async function decideRequest(page: Page, target: RequestTarget, decision: Decision): Promise<void> {
   const row = requestRow(page, target);
   await expect(exactCell(row, 'Pendiente')).toHaveCount(1);
-  await row.locator('a.ng2-smart-action:has(svg[data-icon="eye"])').first().click();
+  await rowAction(row, 'view').click();
   const modal = openModal(page);
   await expect(modal).toContainText(target.modalText);
   await modal
@@ -145,35 +135,11 @@ async function expectRowStatus(page: Page, target: RequestTarget, decision: Deci
 }
 
 /**
- * Collect the console errors and uncaught page errors raised from now on.
- *
- * :param page: Page to observe.
- * :return: Live list of error texts.
- */
-function collectPageErrors(page: Page): string[] {
-  const errors: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error') {
-      errors.push(message.text());
-    }
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
-  return errors;
-}
-
-/**
  * Known bug: the creation-request coordinator approval dispatches
  * `SetCoordinatorUser(resq.body)`, which is undefined, and the state handler logs
- * "TypeError: Cannot read properties of undefined (reading 'cardType')". Record any such
- * error as an annotation instead of failing the test.
- *
- * :param errors: Errors collected during the approval.
+ * "TypeError: Cannot read properties of undefined (reading 'cardType')".
  */
-function annotatePageErrors(errors: string[]): void {
-  for (const error of errors) {
-    test.info().annotations.push({ type: 'known-console-error', description: error.slice(0, 500) });
-  }
-}
+const CARD_TYPE_BUG = /reading 'cardType'/;
 
 test.describe('project requests', () => {
   test.beforeEach(async ({ page }) => {
@@ -222,7 +188,7 @@ test.describe('project requests', () => {
     await page.reload();
     await waitForRows(page);
     await expectRowStatus(page, PROJECT_COORDINATOR, 'approve');
-    annotatePageErrors(errors);
+    expectNoPageErrors(errors);
   });
 });
 
@@ -269,6 +235,6 @@ test.describe('creation requests', () => {
     expectWrites(log, 'creation-request-approve-coordinator');
     await closeModal(page);
     await expectRowStatus(page, CREATION_COORDINATOR, 'approve');
-    annotatePageErrors(errors);
+    expectNoPageErrors(errors, CARD_TYPE_BUG);
   });
 });

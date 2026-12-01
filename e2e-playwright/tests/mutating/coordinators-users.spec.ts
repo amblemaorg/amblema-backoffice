@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
-import { cancelDeleteDialog, clickRowAction, closeModal, openModal, tableRows, waitForRows } from '../table';
+import { cancelDeleteDialog, closeModal, openModal, rowAction, tableRows, waitForRows } from '../table';
 import { reseedAndLogin } from './session';
 import { confirmDeleteDialog, expectToast, pickNgSelect } from './ui';
 import { expectStatuses, expectWrites, recordWrites } from './writes';
@@ -51,11 +51,6 @@ test.describe('coordinator users', () => {
     return tableRows(page).filter({ hasText: firstName }).filter({ hasText: lastName });
   }
 
-  /** Click an action icon on a located row (`clickRowAction` works by index; this acts on the row itself). */
-  function rowAction(row: Locator, action: 'edit' | 'delete'): Locator {
-    const selector = action === 'edit' ? 'a.ng2-smart-action:has(i.nb-edit)' : 'a.ng2-smart-action:has(i.nb-trash)';
-    return row.locator(selector).first();
-  }
 
   /**
    * Pick the birthdate in the ngx-bootstrap calendar by navigating it (the input is
@@ -128,6 +123,15 @@ test.describe('coordinator users', () => {
     await expectStatuses(log, [200]);
     // The snapshot has address "Calle Qa 1": the backend normalises the stored capitalisation.
     expectWrites(log, 'coordinator-edit');
+    await closeModal(page);
+
+    // The list shows no profession: reload and reopen the form to check the stored value.
+    await page.reload();
+    await waitForRows(page);
+    await rowAction(coordinatorRow(page, COORDINATOR.firstName, COORDINATOR.lastName), 'edit').click();
+    const reopened = openModal(page);
+    await reopened.getByText('Información adicional', { exact: true }).click();
+    await expect(reopened.getByPlaceholder('Profesión', { exact: true })).toHaveValue(UPDATED_PROFESSION);
     await closeModal(page);
   });
 

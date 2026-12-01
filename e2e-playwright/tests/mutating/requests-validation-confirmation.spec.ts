@@ -1,8 +1,8 @@
 import { Locator, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
-import { closeModal, openModal, tableRows, waitForRows } from '../table';
+import { closeModal, openModal, rowAction, tableRows, waitForRows } from '../table';
 import { reseedAndLogin } from './session';
-import { expectToast } from './ui';
+import { collectPageErrors, exactText, expectNoPageErrors, expectToast } from './ui';
 import { expectStatuses, expectWrites, recordWrites } from './writes';
 
 /**
@@ -41,7 +41,7 @@ test.beforeAll(async ({ browser }) => {
  * :param text: Exact cell text.
  */
 function exactCell(row: Locator, text: string): Locator {
-  return row.locator('td').filter({ hasText: new RegExp(`^\\s*${text}\\s*$`) });
+  return row.locator('td').filter({ hasText: exactText(text) });
 }
 
 /**
@@ -83,34 +83,6 @@ async function chooseDecision(view: Locator, decision: Decision): Promise<void> 
 }
 
 /**
- * Collect the console errors and uncaught page errors raised from now on.
- *
- * :param page: Page to observe.
- * :return: Live list of error texts.
- */
-function collectPageErrors(page: Page): string[] {
-  const errors: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error') {
-      errors.push(message.text());
-    }
-  });
-  page.on('pageerror', (error) => errors.push(error.message));
-  return errors;
-}
-
-/**
- * Record the console errors raised during a flow as annotations instead of failing.
- *
- * :param errors: Errors collected during the flow.
- */
-function annotatePageErrors(errors: string[]): void {
-  for (const error of errors) {
-    test.info().annotations.push({ type: 'known-console-error', description: error.slice(0, 500) });
-  }
-}
-
-/**
  * Open a validation request (ngx-bootstrap modal) with the eye icon of its row, check it
  * is the expected one and take the decision through «Proceder».
  *
@@ -129,7 +101,7 @@ async function decideValidation(
 ): Promise<void> {
   const row = await uniqueRow(page, requester);
   await expect(exactCell(row, 'Pendiente')).toHaveCount(1);
-  await row.locator('a.ng2-smart-action:has(svg[data-icon="eye"])').click();
+  await rowAction(row, 'view').click();
   const modal = openModal(page);
   await expect(modal).toContainText(requester);
   await expect(modal).toContainText(attachment);
@@ -151,7 +123,7 @@ async function decideValidation(
 async function decideConfirmation(page: Page, school: string, decision: Decision): Promise<void> {
   const row = await uniqueRow(page, school);
   await expect(exactCell(row, 'Pendiente')).toHaveCount(1);
-  await row.locator('a.ng2-smart-action:has(svg[data-icon="eye"])').click();
+  await rowAction(row, 'view').click();
   const dialog = openModal(page);
   await expect(dialog).toContainText(school);
   await chooseDecision(dialog, decision);
@@ -203,7 +175,7 @@ test.describe('AmbLeMa confirmation', () => {
     expectWrites(log, 'amblema-confirmation-approve');
     await closeModal(page);
     await expectRowStatus(page, 'U.E. Los Samanes', 'approve');
-    annotatePageErrors(errors);
+    expectNoPageErrors(errors);
   });
 
   test('reject U.E. Simón Rodríguez', async ({ page }) => {
@@ -216,6 +188,6 @@ test.describe('AmbLeMa confirmation', () => {
     expectWrites(log, 'amblema-confirmation-reject');
     await closeModal(page);
     await expectRowStatus(page, 'U.E. Simón Rodríguez', 'reject');
-    annotatePageErrors(errors);
+    expectNoPageErrors(errors);
   });
 });

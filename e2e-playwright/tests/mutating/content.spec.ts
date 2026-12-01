@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { readdirSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { Locator, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
-import { tableRows, waitForRows } from '../table';
+import { columnIndex, rowAction, rowsWithAction, tableRows, waitForRows } from '../table';
 import { reseedAndLogin } from './session';
 import { exactText, expectToast } from './ui';
 import { expectStatuses, expectWrites, recordWrites } from './writes';
@@ -13,8 +13,11 @@ import { expectStatuses, expectWrites, recordWrites } from './writes';
  * slide and one testimonial), on the reseeded amblema_qa.
  */
 const SLIDE_IMAGE = path.resolve(__dirname, 'assets', 'slide.png');
+/** Backend checkout next to this repository (fixed layout of the local stack). */
 const BACKEND_DIR = path.resolve(__dirname, '..', '..', '..', '..', 'amblema---backend');
 const WEBCONTENT_DIR = path.join(BACKEND_DIR, 'resources', 'images', 'webcontent');
+/** Reading goal saved for fourth grade. */
+const GOAL = '45';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -39,6 +42,13 @@ test.describe('content', () => {
   }
 
   test.beforeAll(async ({ browser }) => {
+    if (!existsSync(BACKEND_DIR)) {
+      // The web home save still runs, but its images cannot be cleaned up afterwards.
+      test.info().annotations.push({
+        type: 'warning',
+        description: `Backend checkout not found at ${BACKEND_DIR}: web content images will not be cleaned up.`,
+      });
+    }
     // Listed before the reseed so a failing reseed cannot make pre-existing files look new.
     imagesBefore = new Set(listWebcontentImages());
     await reseedAndLogin(browser);
@@ -66,24 +76,27 @@ test.describe('content', () => {
     await waitForRows(page);
     const row = tableRows(page).filter({ has: page.locator('td', { hasText: exactText('Cuarto grado') }) });
     await expect(row).toHaveCount(1);
-    await row.locator('a.ng2-smart-action:has(i.nb-edit)').first().click();
+    // The reading goal is the "Meta de Lectura" column; in edit mode its cell becomes an input.
+    const column = await columnIndex(page, 'Meta de Lectura');
+    expect(column).toBeGreaterThanOrEqual(0);
+    await rowAction(row, 'edit').click();
     // In edit mode the grade is the value of a disabled input, not cell text: relocate
     // the row by its save icon and check it is the fourth grade one.
-    const editRow = tableRows(page).filter({ has: page.locator('a.ng2-smart-action:has(i.nb-checkmark)') });
+    const editRow = rowsWithAction(page, 'save');
     await expect(editRow).toHaveCount(1);
     await expect(editRow.locator('input[disabled]')).toHaveValue('Cuarto grado');
-    // The reading goal is the "Meta de Lectura" column; its cell becomes an input.
-    const headers = await page.locator('ng2-smart-table thead th').allInnerTexts();
-    const column = headers.findIndex((text) => exactText('Meta de Lectura').test(text));
-    expect(column).toBeGreaterThanOrEqual(0);
-    const input = editRow.locator('td').nth(column).locator('input');
-    await input.fill('45');
+    await editRow.locator('td').nth(column).locator('input').fill(GOAL);
     const log = recordWrites(page);
-    await editRow.locator('a.ng2-smart-action:has(i.nb-checkmark)').first().click();
+    await rowAction(editRow, 'save').click();
 
     await expectToast(page, 'Actualización', 'Metas configuradas');
     await expectStatuses(log, [200]);
     expectWrites(log, 'goals-save');
+
+    // The goal is persisted: after a reload the row shows it as cell text.
+    await page.reload();
+    await waitForRows(page);
+    await expect(row.locator('td').nth(column)).toHaveText(exactText(GOAL));
   });
 
   /**

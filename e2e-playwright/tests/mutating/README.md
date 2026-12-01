@@ -1,14 +1,17 @@
 # Flujos de la Fase 3 que escriben en amblema_qa (proyecto `mutating`, en serie)
 
 Cada spec resiembra `amblema_qa` y vuelve a iniciar sesión en su `beforeAll`
-(`session.ts`), así que no depende del orden de los ficheros. Dentro de un spec, las
+(`session.ts`), así que no depende del orden de los ficheros. Antes de resembrar,
+`reseedAndLogin` falla si la ejecución incluye otro proyecto (`run-guard.ts`) o si el
+backend puede enviar correo (ver «Aviso: correo»). Dentro de un spec, las
 pruebas se ejecutan en serie y cada una parte del estado que dejó la anterior (por ejemplo,
 `edit` y `delete` actúan sobre el registro que crea `create`).
 
 **Oráculo:** no hay capturas. Cada flujo registra las escrituras que el navegador envía al
 backend (POST, PUT, PATCH, DELETE, salvo el login), las normaliza (`writes.ts`) y las
 compara con un JSON de referencia. Además se comprueban el toast y el estado final de la
-pantalla.
+pantalla; en las ediciones cuyo valor no sale en la lista (profesión, alumnos, tipo de
+empresa, meta de lectura), se recarga y se comprueba el valor guardado.
 
 ## Specs
 
@@ -23,8 +26,10 @@ pantalla.
 | `requests-validation-confirmation.spec.ts` | validación de información (aprobar coordinador, rechazar padrino) y confirmación de AmbLeMa (aprobar, rechazar) | `validate-info-{approve,reject}`, `amblema-confirmation-{approve,reject}` |
 | `content.spec.ts` | meta de lectura de cuarto grado (PECA); guardado de la home web (textos, diapositiva con imagen y testimonio) | `goals-save`, `web-home-save` |
 
-Soporte: `session.ts` (resiembra e inicio de sesión), `writes.ts` (registro y
-normalización), `ui.ts` (toasts), `writes.spec.ts` (autoprueba del normalizador, sin
+Soporte: `session.ts` (comprobaciones previas, resiembra e inicio de sesión),
+`run-guard.ts` (reporter que detecta si el proyecto comparte la ejecución con otros),
+`writes.ts` (registro y normalización), `ui.ts` (toasts, ng-select, errores de consola),
+`../table.ts` (selectores de `ng2-smart-table`), `writes.spec.ts` (autoprueba del normalizador, sin
 tocar la BD) y `assets/slide.png` (imagen que sube la home web).
 
 ## Normalización de las escrituras
@@ -51,7 +56,9 @@ tocar la BD) y `assets/slide.png` (imagen que sube la home web).
 ## Bugs conocidos del frontend
 
 Las pruebas los esquivan (comprueban el estado persistido tras recargar) y los dejan
-documentados, sin fijarlos como comportamiento correcto:
+documentados, sin fijarlos como comportamiento correcto. Los flujos que vigilan la consola
+(aprobar coordinador en las dos pantallas de solicitudes y la confirmación de AmbLeMa)
+fallan ante cualquier error de consola que no sea el bug conocido de su caso:
 
 - **Solicitud de proyecto, aprobar coordinador:** el store sustituye la fila por
   `response.record`, que no trae `name` ni `type`; la fila queda «Aceptada» con el
@@ -60,14 +67,21 @@ documentados, sin fijarlos como comportamiento correcto:
   antes de que responda el PUT, así que la fila sigue «Pendiente» hasta recargar.
 - **Solicitud de creación, aprobar coordinador:** el componente despacha
   `SetCoordinatorUser(resq.body)` con `undefined` y NGXS registra
-  «TypeError: Cannot read properties of undefined (reading 'cardType')». La prueba lo anota
-  como `known-console-error` en lugar de fallar.
+  «TypeError: Cannot read properties of undefined (reading 'cardType')». La prueba anota
+  como `known-console-error` solo los errores que contienen `reading 'cardType'`; cualquier
+  otro la hace fallar.
+- **Alta de padrino:** en el formulario recién abierto, el RIF conserva un `maxlength` de 8
+  hasta el primer envío, así que con un RIF válido de 9 dígitos el primer «Guardar» no
+  envía nada. La prueba solo pulsa otra vez si no se ha registrado ninguna escritura en
+  1,5 s (y lo anota como `known-bug`): cuando la actualización lo corrija, el segundo clic
+  desaparece solo.
 
 ## Aviso: correo
 
 Las aprobaciones de solicitudes y las altas de usuarios **intentan enviar correo**. Ejecuta
 la suite solo con el backend levantado con `docker-compose.e2e.yml` (sin credenciales Gmail
-ni SMTP). Comprobación previa:
+ni SMTP). `tools/verify-mutating.sh` y `reseedAndLogin` hacen esta comprobación solos y
+abortan, sin resembrar, si la respuesta no es la esperada:
 
 ```bash
 curl -s -X POST localhost:10505/test-email -H 'Content-Type: application/json' \

@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
-import { closeModal, openModal, tableRows, waitForRows } from '../table';
+import { closeModal, openModal, rowAction, tableRows, waitForRows } from '../table';
 import { reseedAndLogin } from './session';
 import { confirmDeleteDialog, expectToast, pickNgSelect } from './ui';
 import { expectStatuses, expectWrites, recordWrites } from './writes';
@@ -47,11 +47,6 @@ test.describe('sponsor users', () => {
     return tableRows(page).filter({ hasText: SPONSOR.email });
   }
 
-  /** Click an action icon on a located row (`clickRowAction` works by index; this acts on the row itself). */
-  function rowAction(row: Locator, action: 'edit' | 'delete'): Locator {
-    const selector = action === 'edit' ? 'a.ng2-smart-action:has(i.nb-edit)' : 'a.ng2-smart-action:has(i.nb-trash)';
-    return row.locator(selector).first();
-  }
 
   test('create', async ({ page }) => {
     const log = recordWrites(page);
@@ -82,12 +77,18 @@ test.describe('sponsor users', () => {
     await modal.getByPlaceholder('Calles / carreras', { exact: true }).fill(SPONSOR.address);
     const save = modal.getByRole('button', { name: 'Guardar', exact: true });
     await save.click();
-    // App quirk: on a fresh create form the RIF keeps a stale maxlength of 8 until the
-    // first submit re-runs the document validators, so a valid 9-digit RIF makes the
-    // first click a no-op (form invalid, nothing sent). The second click goes through; it
-    // is only issued while the button is still "Guardar" (never during "Guardando...").
-    await expect(modal.getByText('Guardando...')).toHaveCount(0);
-    await save.click();
+    // App quirk (Angular 11): on a fresh create form the RIF keeps a stale maxlength of 8
+    // until the first submit re-runs the document validators, so a valid 9-digit RIF makes
+    // the first click a no-op (form invalid, nothing sent). Click again only if nothing was
+    // sent: once the upgrade fixes the quirk, the first click goes through and the second
+    // is skipped (a second create would break the reference).
+    await expect
+      .poll(() => log.writes.length, { timeout: 1_500 })
+      .toBeGreaterThan(0)
+      .catch(async () => {
+        test.info().annotations.push({ type: 'known-bug', description: 'sponsor create: stale RIF maxlength, second click' });
+        await save.click();
+      });
 
     await expectToast(page, 'Registro', 'Padrino registrado satisfactoriamente');
     await expectStatuses(log, [201]);
@@ -109,6 +110,15 @@ test.describe('sponsor users', () => {
     await expectToast(page, 'Actualización', 'Usuario actualizado satisfactoriamente');
     await expectStatuses(log, [200]);
     expectWrites(log, 'sponsor-edit');
+    await closeModal(page);
+
+    // The list shows no company type: reload and reopen the form to check the stored value.
+    await page.reload();
+    await waitForRows(page);
+    await rowAction(sponsorRow(page), 'edit').click();
+    const reopened = openModal(page);
+    await expect(reopened.locator('select#type-company')).toHaveValue(TYPE_OTHER);
+    await expect(reopened.getByPlaceholder('Otra empresa', { exact: true })).toHaveValue(OTHER_TYPE_TEXT);
     await closeModal(page);
   });
 

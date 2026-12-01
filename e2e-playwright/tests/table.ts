@@ -6,13 +6,15 @@ import { Locator, Page, expect } from '@playwright/test';
  * Selectors are kept here on purpose: if the upgrade replaces ng2-smart-table or the
  * modals, only this file has to change, not the expectations of the specs.
  */
-export type RowAction = 'view' | 'edit' | 'delete' | 'modules';
+export type RowAction = 'view' | 'edit' | 'delete' | 'modules' | 'save';
 
 const ACTION_SELECTOR: Record<RowAction, string> = {
   view: 'a.ng2-smart-action:has(svg[data-icon="eye"])',
   edit: 'a.ng2-smart-action:has(i.nb-edit)',
   delete: 'a.ng2-smart-action:has(i.nb-trash)',
   modules: 'a.ng2-smart-action:has(svg[data-icon="book-open"])',
+  // Shown instead of "edit" while a row is edited inline.
+  save: 'a.ng2-smart-action:has(i.nb-checkmark)',
 };
 
 /** Rows of the first smart table on the page. */
@@ -26,9 +28,42 @@ export async function waitForRows(page: Page): Promise<number> {
   return tableRows(page).count();
 }
 
+/**
+ * Action icon of a located row (e.g. a row filtered by its text).
+ *
+ * :param row: Located table row.
+ * :param action: Row action.
+ * :return: The first icon of that action in the row.
+ */
+export function rowAction(row: Locator, action: RowAction): Locator {
+  return row.locator(ACTION_SELECTOR[action]).first();
+}
+
+/**
+ * Rows that offer an action, e.g. the row being edited inline (the only one with "save").
+ *
+ * :param page: Page that shows the table.
+ * :param action: Row action.
+ */
+export function rowsWithAction(page: Page, action: RowAction): Locator {
+  return tableRows(page).filter({ has: page.locator(ACTION_SELECTOR[action]) });
+}
+
+/**
+ * 0-based index of the column whose header is exactly the given text (ignoring
+ * surrounding whitespace); -1 if there is none.
+ *
+ * :param page: Page that shows the table.
+ * :param header: Header text.
+ */
+export async function columnIndex(page: Page, header: string): Promise<number> {
+  const headers = await page.locator('ng2-smart-table thead th').allInnerTexts();
+  return headers.findIndex((text) => text.trim() === header);
+}
+
 /** Click an action icon on the given row (0-based). */
 export async function clickRowAction(page: Page, action: RowAction, row = 0): Promise<void> {
-  await tableRows(page).nth(row).locator(ACTION_SELECTOR[action]).first().click();
+  await rowAction(tableRows(page).nth(row), action).click();
 }
 
 /** Whether the row offers the action (depends on the screen and permissions). */

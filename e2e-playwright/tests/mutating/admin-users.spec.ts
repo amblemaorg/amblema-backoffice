@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
-import { clickRowAction, closeModal, openModal, tableRows, waitForRows } from '../table';
+import { closeModal, openModal, rowAction, tableRows, waitForRows } from '../table';
 import { reseedAndLogin } from './session';
 import { confirmDeleteDialog, expectToast, pickNgSelect } from './ui';
 import { expectStatuses, expectWrites, recordWrites } from './writes';
@@ -43,14 +43,6 @@ test.describe('admin users', () => {
     return tableRows(page).filter({ hasText: ADMIN.firstName }).filter({ hasText: ADMIN.lastName });
   }
 
-  /** 0-based position of the created admin in the list, as `clickRowAction` expects. */
-  async function adminRowIndex(page: Page): Promise<number> {
-    const texts = await tableRows(page).allInnerTexts();
-    const index = texts.findIndex((text) => text.includes(ADMIN.firstName) && text.includes(ADMIN.lastName));
-    expect(index, 'created admin is listed').toBeGreaterThanOrEqual(0);
-    return index;
-  }
-
   test('create', async ({ page }) => {
     const log = recordWrites(page);
     await page.getByRole('button', { name: 'REGISTRAR' }).click();
@@ -78,7 +70,9 @@ test.describe('admin users', () => {
 
   test('edit', async ({ page }) => {
     const log = recordWrites(page);
-    await clickRowAction(page, 'edit', await adminRowIndex(page));
+    const row = adminRow(page);
+    await expect(row).toHaveCount(1);
+    await rowAction(row, 'edit').click();
     const modal = openModal(page);
     await modal.getByPlaceholder('Cargo', { exact: true }).fill(UPDATED_FUNCTION);
     await modal.getByRole('button', { name: 'Editar' }).click();
@@ -92,7 +86,9 @@ test.describe('admin users', () => {
 
   test('delete', async ({ page }) => {
     const log = recordWrites(page);
-    await clickRowAction(page, 'delete', await adminRowIndex(page));
+    const row = adminRow(page);
+    await expect(row).toHaveCount(1);
+    await rowAction(row, 'delete').click();
     await confirmDeleteDialog(page);
 
     await expectToast(page, 'Eliminación', 'Usuario administrador eliminado');

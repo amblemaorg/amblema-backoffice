@@ -9,7 +9,7 @@ export type RawWrite = { method: string; url: string; body: string | null; statu
 
 export type NormalizedWrite = { method: string; path: string; status: number; body: unknown };
 
-/** Writes recorded on a page, in response order. */
+/** Writes recorded on a page, in send order. */
 export type WriteLog = { readonly writes: RawWrite[] };
 
 const WRITE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);

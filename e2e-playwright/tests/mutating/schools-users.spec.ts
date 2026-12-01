@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
-import { closeModal, openModal, tableRows, waitForRows } from '../table';
+import { closeModal, openModal, rowAction, tableRows, waitForRows } from '../table';
 import { reseedAndLogin } from './session';
 import { confirmDeleteDialog, expectToast, pickNgSelect } from './ui';
 import { expectStatuses, expectWrites, recordWrites } from './writes';
@@ -66,16 +66,6 @@ test.describe('school users', () => {
     return tableRows(page).filter({ hasText: email });
   }
 
-  /**
-   * Action icon of a located row (`clickRowAction` works by index; this acts on the row).
-   *
-   * :param row: Located table row.
-   * :param action: Row action.
-   */
-  function rowAction(row: Locator, action: 'edit' | 'delete'): Locator {
-    const selector = action === 'edit' ? 'a.ng2-smart-action:has(i.nb-edit)' : 'a.ng2-smart-action:has(i.nb-trash)';
-    return row.locator(selector).first();
-  }
 
   /**
    * Open the "Información adicional" accordion and fill the number of students.
@@ -169,6 +159,16 @@ test.describe('school users', () => {
     await expectToast(page, 'Actualización', 'Usuario actualizado satisfactoriamente');
     await expectStatuses(log, [200]);
     expectWrites(log, 'school-edit');
+    await closeModal(page);
+
+    // The list shows no number of students: reload and reopen the form to check the stored value.
+    await page.reload();
+    await waitForRows(page);
+    await rowAction(schoolRow(page), 'edit').click();
+    const reopened = openModal(page);
+    await expect(reopened.getByPlaceholder('Código del plantel', { exact: true })).toHaveValue(SCHOOL.code);
+    await reopened.getByText('Información adicional', { exact: true }).click();
+    await expect(reopened.getByPlaceholder('Cantidad de estudiantes', { exact: true })).toHaveValue(UPDATED_STUDENTS);
     await closeModal(page);
   });
 

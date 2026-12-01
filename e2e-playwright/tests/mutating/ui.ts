@@ -1,4 +1,4 @@
-import { Locator, Page, expect } from '@playwright/test';
+import { Locator, Page, expect, test } from '@playwright/test';
 import { openModal } from '../table';
 
 /**
@@ -72,4 +72,36 @@ export async function confirmDeleteDialog(page: Page): Promise<void> {
   await openModal(page).getByRole('button', { name: 'Confirmar', exact: true }).click();
   // openModal() matches the last visible modal: none left means count 0.
   await expect(openModal(page)).toHaveCount(0);
+}
+
+/**
+ * Collect the console errors and uncaught page errors raised from now on.
+ *
+ * :param page: Page to observe.
+ * :return: Live list of error texts.
+ */
+export function collectPageErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') {
+      errors.push(message.text());
+    }
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+  return errors;
+}
+
+/**
+ * Fail on any collected page error, except those matching a documented known bug, which
+ * are recorded as `known-console-error` annotations instead.
+ *
+ * :param errors: Errors returned by `collectPageErrors`.
+ * :param knownBug: Pattern of the only tolerated error (see README, "Bugs conocidos").
+ */
+export function expectNoPageErrors(errors: string[], knownBug?: RegExp): void {
+  const known = knownBug ? errors.filter((error) => knownBug.test(error)) : [];
+  for (const error of known) {
+    test.info().annotations.push({ type: 'known-console-error', description: error.slice(0, 500) });
+  }
+  expect(errors.filter((error) => !known.includes(error)), 'unexpected page errors').toEqual([]);
 }

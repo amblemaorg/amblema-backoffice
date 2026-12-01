@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
-import { closeModal, openModal, tableRows, waitForRows } from '../table';
+import { closeModal, openModal, rowAction, tableRows, waitForRows } from '../table';
 import { reseedAndLogin } from './session';
 import { confirmDeleteDialog, expectToast, pickNgSelect } from './ui';
 import { expectStatuses, expectWrites, recordWrites } from './writes';
@@ -37,16 +37,6 @@ test.describe('projects', () => {
     return tableRows(page).filter({ hasText: school });
   }
 
-  /**
-   * Action icon of a located row (`clickRowAction` works by index; this acts on the row).
-   *
-   * :param row: Located table row.
-   * :param action: Row action.
-   */
-  function rowAction(row: Locator, action: 'edit' | 'delete'): Locator {
-    const selector = action === 'edit' ? 'a.ng2-smart-action:has(i.nb-edit)' : 'a.ng2-smart-action:has(i.nb-trash)';
-    return row.locator(selector).first();
-  }
 
   /**
    * Open the create form.

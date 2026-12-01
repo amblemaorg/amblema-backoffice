@@ -1,0 +1,39 @@
+[
+  {
+    "method": "POST",
+    "path": "/pecasetting/goalsetting",
+    "status": 200,
+    "body": {
+      "grade1": {
+        "multiplicationsPerMin": 1,
+        "operationsPerMin": 1,
+        "wordsPerMin": 1
+      },
+      "grade2": {
+        "multiplicationsPerMin": 1,
+        "operationsPerMin": 1,
+        "wordsPerMin": 1
+      },
+      "grade3": {
+        "multiplicationsPerMin": 1,
+        "operationsPerMin": 1,
+        "wordsPerMin": 1
+      },
+      "grade4": {
+        "multiplicationsPerMin": 1,
+        "operationsPerMin": 1,
+        "wordsPerMin": "45"
+      },
+      "grade5": {
+        "multiplicationsPerMin": 1,
+        "operationsPerMin": 1,
+        "wordsPerMin": 1
+      },
+      "grade6": {
+        "multiplicationsPerMin": 1,
+        "operationsPerMin": 1,
+        "wordsPerMin": 1
+      }
+    }
+  }
+]

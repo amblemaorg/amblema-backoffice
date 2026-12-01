@@ -1,0 +1,31 @@
+[
+  {
+    "method": "POST",
+    "path": "/webcontent?page=homePage",
+    "status": 201,
+    "body": {
+      "homePage": {
+        "slider": [
+          {
+            "image": "<image>",
+            "description": "Diapositiva QA"
+          }
+        ],
+        "aboutUsText": "Sobre nosotros QA",
+        "environmentText": "Ambiente QA",
+        "readingText": "Lectura QA",
+        "mathText": "Matemáticas QA",
+        "aulaActivaText": "Aula Activa QA",
+        "testimonials": [
+          {
+            "image": "<image>",
+            "firstName": "Ana",
+            "lastName": "Fundadora",
+            "function": "Directora",
+            "description": "Testimonio QA"
+          }
+        ]
+      }
+    }
+  }
+]

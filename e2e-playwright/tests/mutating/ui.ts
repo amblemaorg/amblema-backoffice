@@ -24,7 +24,7 @@ export async function expectToast(page: Page, title: string, message: string | R
  *
  * :param text: Literal text.
  */
-function exactText(text: string): RegExp {
+export function exactText(text: string): RegExp {
   return new RegExp(`^\\s*${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`);
 }
 

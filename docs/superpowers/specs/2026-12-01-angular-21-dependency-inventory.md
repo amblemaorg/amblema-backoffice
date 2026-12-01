@@ -13,6 +13,15 @@ versión indicada en la tabla, nunca `@latest`.
 Versión máxima cuya `peerDependencies['@angular/core']` acepta cada Angular (comprobado
 contra la última minor de cada major). `—` = ninguna.
 
+**Ojo con los peers abiertos** (`>=14`, `x.x.x` o sin peer): no garantizan nada. Para
+esos paquetes manda el `minVersion` de la declaración parcial Ivy del paquete publicado
+(`ɵɵngDeclare…({ minVersion: "…" })`), comprobado descargando cada versión: el linker de
+Angular rechaza un paquete cuyo `minVersion` sea mayor que la versión instalada. Ya
+corregidos con ese dato: `ngx-mask`, `ngx-image-compress`, `ng-multiselect-dropdown`.
+`ng2-charts` también tiene peers abiertos, pero sus `minVersion` (12 en 3.1.2, 14 desde
+4.x) no cambian la tabla. Antes de cada salto, el plan de la fase comprueba el
+`minVersion` de la versión elegida de cada paquete.
+
 | Paquete | Actual | Uso | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | Acción |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `@angular/cdk` | 11.2.13 | dependencia de Nebular | 12.2 | 13.3 | 14.2 | 15.2 | 16.2 | 17.3 | 18.2 | 19.2 | 20.2 | 21.2 | actualizar con Angular (`ng update`) |
@@ -20,11 +29,11 @@ contra la última minor de cada major). `—` = ninguna.
 | `@ngxs/store` + plugins | 3.7.3 | 95 ficheros | 3.8.2 | 3.8.2 | 3.8.2 | 3.8.2 | 18.1.6 | 18.1.6 | 18.1.6 | 19.0.0 | 20.1.0 | 21.0.0 | 3.8 hasta Angular 15; salto a 18.x en Angular 16 (riesgo: API de selectores y `@Select` deprecado) |
 | `ngx-bootstrap` | 7.1.2 | 35 ficheros (datepicker, modal…) | 7.1.2 | 8.0.0 | 10.0.0 | 10.3.0 | 11.0.2 | 12.0.0 | 19.0.0 | 19.0.2 | 20.0.2 | 21.2.2 | actualizar en cada salto |
 | `@ng-select/ng-select` | 6.1.0 | 12 ficheros | 10.0.4 | 10.0.4 | 10.0.4 | 10.0.4 | 11.2.0 | 12.0.7 | 13.9.1 | 15.0.0 | 20.7.0 | 23.0.0 | actualizar en cada salto |
-| `ngx-mask` | 12.0.0 | 1 fichero | 14.2.4 | 14.2.4 | 21.0.0 | 21.0.0 | 21.0.0 | 21.0.0 | 21.0.0 | 21.0.0 | 21.0.0 | 21.1.0 | 14 en Angular 12; 21 desde 14 (riesgo: `NgxMaskModule.forRoot` → `provideNgxMask`) |
+| `ngx-mask` | 12.0.0 | 1 fichero | 13.2.2 | 13.2.2 | 19.0.0 | 19.0.0 | 19.0.0 | 19.0.0 (17.0) / 21.0.0 (≥17.1) | 21.0.0 | 21.0.0 | 21.0.0 | 21.1.0 | 13.2.2 en Angular 12–13; 19.0.0 de 14 a 17.0 (última con `minVersion` 14); 21.x desde 17.1 (`minVersion` 17.1.0, aunque el peer diga `>=14`). Riesgo: `NgxMaskModule.forRoot` → `provideNgxMask` |
 | `ngx-quill` + `quill` | 13.2.0 / 1.3.7 | editor de blog y contenidos | 15.0.0 | 17.0.0 | 20.0.1 | 21.0.2 | 23.0.3 | 25.3.3 | 26.0.10 | 27.1.2 | 28.0.2 | 30.1.3 | hasta 24.x usa Quill 1; **25+ exige Quill 2** (Angular 17): diff de payload previsto en el HTML guardado |
 | `ngx-owl-carousel-o` | 5.1.1 | 5 ficheros (sliders, testimonios) | 6.0.3 | 7.0.5 | 14.0.2 | 15.0.2 | 16.0.1 | 17.0.1 | 18.0.1 | 20.0.0 | 20.1.1 | 21.0.3 | actualizar en cada salto; llega a 21 (no se sustituye) |
-| `ngx-image-compress` | 11.0.3 | 1 fichero | 18.1.7 (peer `x.x.x`) | … | | | | | | | | 18.1.7 | actualizar una vez, en el salto en que deje de compilar |
-| `ng-multiselect-dropdown` | 0.3.9 | `peca-report` | — | — | — | — | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 es Ivy parcial (esm2022, sin peers): se queda en 0.3.9 vía `ngcc` hasta 15 y pasa a 1.0.0 en 16. Si 1.0.0 no compila, sustituir por `ng-select` múltiple |
+| `ngx-image-compress` | 11.0.3 | 1 fichero | 15.1.5 | 15.1.5 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | peer `x.x.x`: decide el `minVersion`. 15.1.5 (`minVersion` 12) en Angular 12–13; 18.1.7 (`minVersion` 14) desde 14 |
+| `ng-multiselect-dropdown` | 0.3.9 | `peca-report` | — | — | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 no declara peers y es Ivy parcial con `minVersion` 14.0.0: se queda en 0.3.9 (View Engine, vía `ngcc`) en Angular 12–13 y pasa a 1.0.0 desde 14. Si 1.0.0 no compila, sustituir por `ng-select` múltiple |
 | `ng2-charts` + `chart.js` | 2.4.3 / 2.9.4 | 5 + 3 ficheros | 3.1.2 | 3.1.2 | 4.1.1 | 4.1.1 | 5.0.4 | 6.0.1 | 7.0.0 | 8.0.0 | 9.0.0 | 10.0.0 | **sustituir en fase 2** por `ng2-charts` 3 + `chart.js` 3 (opciones nuevas: `scales.x/y`, `plugins.legend`), luego actualizar en cada salto; chart.js 4 desde ng2-charts 4 |
 | `ng2-smart-table` | 1.7.2 | 30 TS + 39 HTML/SCSS | → `angular2-smart-table` 2.0.8 | 2.10.1 | 2.10.1 | 2.10.1 | 3.8.0 | 3.8.0 | 4.2.0 | 4.2.0 | 4.2.0 | 4.2.0 | **sustituir en fase 2** (Angular 12) por `angular2-smart-table`; retirar a la vez `ng2-completer` 9.0.1, que solo está como peer de `ng2-smart-table` |
 | `@agm/core` | 1.1.0 | 5 ficheros + `geocode.service.ts` | → `@angular/google-maps` 12.2 | 13.3 | … | | | | | | | 21.2 | **sustituir en fase 2**; versión igual a la de Angular |

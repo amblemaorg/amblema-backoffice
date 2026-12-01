@@ -6,13 +6,19 @@
       "Escuela: U.E. Los Samanes Fecha: <HOY>",
       "Coordinador: Carla Rojas Período académico: Año Escolar 2026 - 2027",
       "Grado: 1 Sección: A Docente: Docente1 Escuela1 Matrícula de la sección: 5",
-      "Nombre y Apellido",
-      "Fecha del diagnóstico",
-      "Meta",
-      "Estudiantes participantes",
-      "Promedio del resultado",
-      "Porcentaje sobre la meta",
-      "Promedio del índice"
+      "LECTURA MULTIPLICACIÓN LÓGICA",
+      "Nombre y Apellido 1er Índice 2do Índice 3er Índice 1er Índice 2do Índice 3er Índice 1er Índice 2do Índice 3er Índice",
+      "Fecha del diagnóstico 15/10/2026 15/10/2026 15/10/2026",
+      "Meta Meta: 1 Meta: 1 Meta: 1",
+      "1 Miguel Castro - - - - - - - - - - - - - - - - - -",
+      "2 José Díaz 52 5200.00 - - - - 20 2000.00 - - - - 11 1100.00 - - - -",
+      "3 Ana Gómez 45 4500.00 - - - - 15 1500.00 - - - - 9 900.00 - - - -",
+      "4 Luis Pérez 40 4000.00 - - - - 12 1200.00 - - - - 7 700.00 - - - -",
+      "5 Valentina Rivas - - - - - - - - - - - - - - - - - -",
+      "Estudiantes participantes 3 3 3",
+      "Promedio del resultado 45.67 15.67 9.00",
+      "Porcentaje sobre la meta 100.00% 100.00% 100.00%",
+      "Promedio del índice 4566.67 1566.67 900.00"
     ],
     [
       "Grado: 2 Sección: A Docente: Docente2 Escuela1 Matrícula de la sección: 5",
@@ -32,11 +38,39 @@
       "Estudiantes participantes",
       "Promedio del resultado",
       "Porcentaje sobre la meta",
-      "Promedio del índice",
+      "Promedio del índice"
+    ],
+    [
+      "Resultados generales",
+      "Diagnóstico de lectura",
+      "Lapso 1 Lapso 2 Lapso 3",
+      "Meta Porcentaje de mejora",
+      "Grado Seccion Resultado Índice Encima de la meta Resultado Índice Encima de la meta Resultado Índice Encima de la meta",
+      "1 A 45.67 4566.67 3 - - - - - - 1 0.00%",
+      "Diagnóstico de matemática",
+      "Lapso 1 Lapso 2 Lapso 3",
+      "Meta Porcentaje de mejora",
+      "Grado Seccion Resultado Índice Encima de la meta Resultado Índice Encima de la meta Resultado Índice Encima de la meta",
+      "1 A 15.67 1566.67 3 - - - - - - 1 0.00%",
+      "Diagnóstico de razonamiento lógico - matemático",
+      "Lapso 1 Lapso 2 Lapso 3",
+      "Meta Porcentaje de mejora",
+      "Grado Seccion Resultado Índice Encima de la meta Resultado Índice Encima de la meta Resultado Índice Encima de la meta",
+      "1 A 9.00 900.00 3 - - - - - - 1 0.00%",
+      "Promedio de resultados segun PPG",
+      "Promedio general Diagnóstico de lectura Diagnóstico de matemática Diagnóstico de logica matemática",
+      "Lapso 1 45.67 15.67 9.00",
+      "Lapso 2 - - -",
+      "Lapso 3 - - -",
+      "Porcentaje de mejora respecto al índice",
+      "0.00% 0.00% 0.00%",
+      "inicial",
       "Estudiantes sobre la meta Diagnóstico de lectura Diagnóstico de matemática Diagnóstico de logica matemática",
-      "Lapso 1 0 0 0",
-      "Lapso 2 0 0 0",
-      "Lapso 3 0 0 0"
+      "Lapso 1 3 3 3",
+      "Lapso 2 - - -"
+    ],
+    [
+      "Lapso 3 - - -"
     ]
   ]
 }

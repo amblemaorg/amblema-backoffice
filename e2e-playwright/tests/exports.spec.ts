@@ -25,8 +25,9 @@ async function expectExport(file: DownloadedFile, seeded: string, snapshot: stri
   // Names carry the generation time right after the date, "dd-MM-yyyy-HH-mm" or
   // "dd-MM-yyyy_HH-mm": mask the time first, so "yyyy-HH-mm" is never read as a date.
   const name = maskVolatile(file.name.replace(/(\d{1,2}-\d{1,2}-\d{4})([-_])\d{1,2}-\d{1,2}(?=\.\w+$)/, '$1$2<HORA>'));
+  // The seeded text must be in the contents: the file name often repeats the school.
+  expect(JSON.stringify(contents), 'export without seeded data').toContain(seeded);
   const json = maskVolatile(JSON.stringify({ name, contents }, null, 2));
-  expect(json, 'export without seeded data').toContain(seeded);
   expect(json).toMatchSnapshot(`${snapshot}.json`);
 }
 
@@ -100,6 +101,8 @@ test.describe('peca report', () => {
     await expect(page.getByRole('button', { name: /Generar reporte Excel/ })).toBeVisible();
   });
 
+  // Known gap: the seed has no custom PECA activities, so the export only holds the school
+  // columns and the lapse rows (no activity percentages). Deferred to plan 2.
   test('excel', async ({ page, apiServerErrors }) => {
     const file = await downloadFromButton(page, /Generar reporte Excel/);
     await expectExport(file, 'Samanes', 'peca-report-xlsx');
@@ -142,7 +145,8 @@ test.describe('diagnostic report', () => {
     }
     await pickInNgSelect(page, 'Seleccionar el periodo escolar');
     const file = await downloadFromButton(page, /Generar reporte/);
-    await expectExport(file, 'Samanes', 'diagnostic-report-pdf');
+    // A student row: the school name is also in the header and the file name.
+    await expectExport(file, 'Luis Pérez 40', 'diagnostic-report-pdf');
     expect(apiServerErrors).toEqual([]);
   });
 

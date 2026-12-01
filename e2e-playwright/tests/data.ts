@@ -51,6 +51,8 @@ export const MENU_ROUTES: { name: string; path: string }[] = [
 export const SEED_MAP = {
   /** First school, «U.E. Los Samanes»: school_coordinate(1). */
   school: { name: 'U.E. Los Samanes', position: { lat: 10.07, lng: -69.34 } },
+  /** Second seeded school («U.E. Simón Rodríguez»): school_coordinate(2). */
+  secondSchool: { name: 'U.E. Simón Rodríguez', position: { lat: 10.08, lng: -69.35 } },
   /** School contact request and find-school request: request_coordinate. */
   requests: {
     projectSchool: 'U.E. Contacto Escuela',

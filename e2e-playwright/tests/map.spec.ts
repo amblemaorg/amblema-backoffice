@@ -7,7 +7,7 @@ import { closeModal, openModal, rowAction, tableRows, waitForRows } from './tabl
 /**
  * The map screens initialise Google Maps with the seeded coordinates. Google Maps is the
  * local stub (tests/maps-stub.ts): these tests check what the frontend asks the API for
- * (map centre and marker position), which must survive the @agm/core →
+ * (map centre and marker position), which survived the @agm/core →
  * @angular/google-maps replacement. Read-only: modals are closed without saving.
  */
 
@@ -59,6 +59,20 @@ test('creation request of a school shows its location', async ({ page, apiServer
   await page.goto('/pages/requests/creation-requests');
   await openRow(page, SEED_MAP.requests.creationSchool, 'view');
   await expectMapAt(page, SEED_MAP.requests.position);
+  await closeModal(page);
+  expect(apiServerErrors).toEqual([]);
+});
+
+test('loads the Maps script once', async ({ page, apiServerErrors }) => {
+  // Two school forms opened one after the other: the second one moves the map to its school
+  // and the Maps script is still injected only once.
+  await page.goto('/pages/schools-users');
+  await openRow(page, SEED_MAP.school.name, 'edit');
+  await expectMapAt(page, SEED_MAP.school.position);
+  await closeModal(page);
+  await openRow(page, SEED_MAP.secondSchool.name, 'edit');
+  await expectMapAt(page, SEED_MAP.secondSchool.position);
+  await expect(page.locator('script[src*="maps/api/js"]')).toHaveCount(1);
   await closeModal(page);
   expect(apiServerErrors).toEqual([]);
 });

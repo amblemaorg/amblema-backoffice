@@ -9,7 +9,7 @@ import { ModalModule } from '../../_components/shared/modal/modal-forms/modal.mo
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { ProgressModule } from '../../_components/shared/progress/progress.module';
 import { MapModule } from '../../_components/shared/map/map.module';
-import { AgmCoreModule } from '@agm/core';
+import { GoogleMapsModule } from '@angular/google-maps';
 
 
 @NgModule({
@@ -26,13 +26,7 @@ import { AgmCoreModule } from '@agm/core';
     ProgressModule,
     ProjectRequestsRoutingModule,
     NbAlertModule,
-    AgmCoreModule.forRoot({
-      // apiKey: 'AIzaSyCwPUm3Rnxmi3klwT1Qg4Z2AK0dBLG_xxx',
-       apiKey: 'AIzaSyDTvLC-NQx9mMn4rpC0yQOjjLUmm3_uowI',
-      libraries: ['places'],
-      region: 'Venezuela',
-      language: 'es'
-    }),
+    GoogleMapsModule,
   ]
 })
 export class ProjectRequestsModule { }

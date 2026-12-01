@@ -12,7 +12,7 @@ import {
 
   AfterViewInit,
 } from '@angular/core';
-import { MapsAPILoader, AgmMap } from '@agm/core';
+import { GoogleMapsLoaderService } from 'src/app/services/google-maps-loader.service';
 import { GeocodeService } from 'src/app/services/geocode.service';
 
 import { Select } from '@ngxs/store';
@@ -49,7 +49,6 @@ export class GeoMapComponent implements OnInit, OnChanges, AfterViewInit {
 
   @ViewChild('search')
   public searchElementRef: ElementRef;
-  @ViewChild(AgmMap, {static: false}) agmMap: AgmMap;
 
 
   labelState: string;
@@ -57,7 +56,7 @@ export class GeoMapComponent implements OnInit, OnChanges, AfterViewInit {
 
   constructor(
     private addressService: AddressService,
-    private mapsAPILoader: MapsAPILoader,
+    public mapsAPILoader: GoogleMapsLoaderService,
     private ngZone: NgZone
   ) {}
 
@@ -164,17 +163,17 @@ export class GeoMapComponent implements OnInit, OnChanges, AfterViewInit {
     // }
   }
 
-  mapClicked($event: any) {
-    this.latitude = $event.coords.lat;
-    this.longitude = $event.coords.lng;
+  mapClicked($event: google.maps.MapMouseEvent) {
+    this.latitude = $event.latLng.lat();
+    this.longitude = $event.latLng.lng();
 
     this.laT.emit(this.latitude);
     this.longT.emit(this.longitude);
   }
 
-  markerDragEnd($event: any) {
-    this.latitude = $event.coords.lat;
-    this.longitude = $event.coords.lng;
+  markerDragEnd($event: google.maps.MapMouseEvent) {
+    this.latitude = $event.latLng.lat();
+    this.longitude = $event.latLng.lng();
 
     this.laT.emit(this.latitude);
     this.longT.emit(this.longitude);

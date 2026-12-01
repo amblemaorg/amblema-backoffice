@@ -874,16 +874,17 @@
             <div class="col-12 form-group" *ngIf="requestSelected.coordinate">
               <p class="request-section-title">Ubicación de la escuela</p>
               <div class="wrapper-agm-map">
-                <agm-map
-                  [latitude]="requestSelected.coordinate.latitude"
-                  [longitude]="requestSelected.coordinate.longitude"
+                <google-map
+                  *ngIf="mapsLoader.loaded$ | async"
+                  height="100%"
+                  width="100%"
+                  [center]="{ lat: requestSelected.coordinate.latitude, lng: requestSelected.coordinate.longitude }"
                   [zoom]="8"
                 >
-                  <agm-marker
-                    [latitude]="requestSelected.coordinate.latitude"
-                    [longitude]="requestSelected.coordinate.longitude"
-                  ></agm-marker>
-                </agm-map>
+                  <map-marker
+                    [position]="{ lat: requestSelected.coordinate.latitude, lng: requestSelected.coordinate.longitude }"
+                  ></map-marker>
+                </google-map>
               </div>
             </div>
 

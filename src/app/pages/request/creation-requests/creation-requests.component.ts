@@ -1,3 +1,4 @@
+import { GoogleMapsLoaderService } from 'src/app/services/google-maps-loader.service';
 import { Component, OnInit } from '@angular/core';
 import { BaseTable } from 'src/app/_helpers/base-table';
 import { ACTION } from 'src/app/_helpers/text-content/text-crud';
@@ -65,7 +66,8 @@ export class CreationRequestsComponent extends BaseTable implements OnInit {
     private userCreationRequestService: UserCreationRequestService,
     private modalService: ModalService,
     private helper: Utility,
-    private modalServicesBs: BsModalService
+    private modalServicesBs: BsModalService,
+    public mapsLoader: GoogleMapsLoaderService
   ) {
     super();
 

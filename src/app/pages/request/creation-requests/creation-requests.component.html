@@ -993,16 +993,17 @@
               <hr />
               <label class="label">Ubicación de la escuela</label>
               <div class="wrapper-agm-map">
-                <agm-map
-                  [latitude]="requestSelected.record.coordinate.latitude"
-                  [longitude]="requestSelected.record.coordinate.longitude"
+                <google-map
+                  *ngIf="mapsLoader.loaded$ | async"
+                  height="100%"
+                  width="100%"
+                  [center]="{ lat: requestSelected.record.coordinate.latitude, lng: requestSelected.record.coordinate.longitude }"
                   [zoom]="8"
                 >
-                  <agm-marker
-                    [latitude]="requestSelected.record.coordinate.latitude"
-                    [longitude]="requestSelected.record.coordinate.longitude"
-                  ></agm-marker>
-                </agm-map>
+                  <map-marker
+                    [position]="{ lat: requestSelected.record.coordinate.latitude, lng: requestSelected.record.coordinate.longitude }"
+                  ></map-marker>
+                </google-map>
               </div>
             </div>
 

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { MapsAPILoader } from '@agm/core';
+import { GoogleMapsLoaderService } from './google-maps-loader.service';
 import { filter, catchError, tap, map, switchMap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
 
@@ -11,7 +11,7 @@ declare var google: any;
 export class GeocodeService {
   private geocoder: any;
 
-  constructor(private mapLoader: MapsAPILoader) {}
+  constructor(private mapLoader: GoogleMapsLoaderService) {}
 
   private initGeocoder() {
 

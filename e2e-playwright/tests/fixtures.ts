@@ -22,7 +22,7 @@ const ALLOWED_HOSTS = new Set([
 const FONT_CACHE_DIR = join(__dirname, '..', '.cache', 'fonts');
 
 /** Selector of the Google Maps container, masked in screenshots. */
-export const MAP_SELECTOR = 'agm-map';
+export const MAP_SELECTOR = 'agm-map, google-map';
 
 type Fixtures = {
   /** Backend responses with status >= 500, collected during the test. */

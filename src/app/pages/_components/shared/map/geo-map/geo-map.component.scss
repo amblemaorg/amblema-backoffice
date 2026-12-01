@@ -4,7 +4,8 @@
   min-height: 20rem;
   height: 20rem;
   border: 2px solid #3ea4b9;
-  agm-map {
+  google-map {
+    display: block;
     height: 100%;
   }
 }

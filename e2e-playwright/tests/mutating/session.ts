@@ -19,6 +19,9 @@ export const MUTATING_STATE = '.auth/mutating.json';
  * :param browser: Browser used to open a clean context for the login.
  */
 export async function reseedAndLogin(browser: Browser): Promise<void> {
+  // The reseed alone takes ~23 s, too close to the default 30 s hook timeout once the
+  // login is added: extend the calling hook by the reseed timeout below.
+  test.info().setTimeout(test.info().timeout + 120_000);
   execFileSync(
     'docker',
     ['exec', '-w', '/home', 'amblema_development_back', 'python', 'scripts/seed_qa.py', '--reset'],

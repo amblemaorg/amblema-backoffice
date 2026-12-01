@@ -43,7 +43,22 @@ antes de actualizarlo. Es un proyecto independiente de Angular (con su propio
 - **`readonly`:** navegación, modales que se cierran sin guardar y borrado siempre
   cancelado. Se ejecuta en paralelo (`E2E_WORKERS`, 4 por defecto).
 - **`mutating`:** flujos de la Fase 3 que escriben en la BD (`tests/mutating/`). Se ejecuta
-  en serie (`--workers=1`), después de un seed limpio.
+  en serie (`--workers=1`). Cada spec resiembra `amblema_qa` y vuelve a iniciar sesión en su
+  `beforeAll` (unos 21 s por fichero): el seed recrea al superadmin con otro id, y el token
+  anterior daría 403 al escribir. El oráculo no son capturas, sino el JSON de las
+  escrituras (POST, PUT, PATCH, DELETE) que el navegador envía a la API, normalizadas así:
+
+  | Dato | Se guarda como |
+  |---|---|
+  | Ids de 24 hex (ruta y cuerpo) | `<id:N>`, por orden de primera aparición |
+  | `password`, `createdAt`, `updatedAt`, `coordinate` | `<masked>` |
+  | Imágenes en data URI / URLs de `/resources/images/` | `<image>` / `<image-url>` |
+
+  **Aviso: correo.** Las aprobaciones de solicitudes y las altas de usuarios **intentan
+  enviar correo**. Ejecuta este proyecto solo con `docker-compose.e2e.yml` (sin credenciales
+  Gmail ni SMTP). Comprobación previa, que debe responder «SMTP credenciales no configuradas»:
+  `curl -s -X POST localhost:10505/test-email -H 'Content-Type: application/json' -d '{"to":"nobody@example.invalid"}'`.
+  Nunca llames a `/cron/*`.
 
 ## Uso
 
@@ -74,6 +89,23 @@ pantalla). Después, revisa las capturas cambiadas y haz la verificación doble:
 docker exec -w /home amblema_development_back python scripts/seed_qa.py --reset
 E2E_FRONTEND=dist npm run test:update-baseline -- -g "<pantallas afectadas>"
 npm run verify:dist && npm run verify:dist   # antes de cada commit de capturas
+```
+
+**Verificar los flujos que escriben** (resiembra al empezar cada spec y otra vez al
+terminar, pase o falle, para dejar `amblema_qa` en el seed):
+
+```bash
+npm run verify:mutating:dist      # o `npm run verify:mutating` con ng serve
+```
+
+**Regenerar una referencia JSON** (solo si cambia a propósito lo que se escribe). Revisa el
+JSON resultante con `git diff` (sin ids reales, sin fechas, con los estados esperados)
+antes de commitear, y repite la verificación doble:
+
+```bash
+E2E_FRONTEND=dist npx playwright test --project=mutating --workers=1 \
+  --update-snapshots -g "<prueba>"
+npm run verify:mutating:dist && npm run verify:mutating:dist
 ```
 
 `npm run report` abre el informe HTML de la última ejecución.
@@ -111,6 +143,20 @@ Con `ng serve`, cada carga en frío baja unos 28 MB (21,6 MB son `vendor.js`, en
 y compila las plantillas en el navegador: con 4 workers, la CPU es el cuello de botella.
 La build `dist` baja unos 14 MB y no compila nada.
 
+## Tiempos de `mutating`
+
+35 pruebas (31 flujos y 4 de la autoprueba del normalizador), 8 specs con reseed, mismo
+equipo y modo `dist`:
+
+| Ejecución | Pruebas | Tiempo |
+|---|---|---|
+| `verify:mutating:dist` (1.ª) | 35 en verde | 527 s (8,8 min) |
+| `verify:mutating:dist` (2.ª) | 35 en verde | 522 s (8,7 min) |
+| `verify:dist` después (solo lectura) | 78 en verde, 4 omitidas | 216 s, «amblema_qa unchanged» |
+
+Las 4 omitidas de `readonly` son condicionales de `details.spec.ts`: listas sin acción de
+editar o borrar.
+
 ## Contenido
 
 - `tests/login.spec.ts`: formulario, error de credenciales, contraseña limitada a 8
@@ -121,6 +167,21 @@ La build `dist` baja unos 14 MB y no compila nada.
 - `tests/lapses.spec.ts`: las actividades activas de cada lapso, navegando por el menú.
 - `tests/table.ts`: los selectores de `ng2-smart-table` y de los modales, en un solo sitio.
 - `tests/*-snapshots/`: la referencia tomada en Angular 11.
+- `tests/mutating/`: ver su [README](tests/mutating/README.md) (flujos, referencias y
+  bugs conocidos). Una línea por spec:
+  - `admin-users.spec.ts`, `sponsors-users.spec.ts`: alta, edición y borrado.
+  - `coordinators-users.spec.ts`: alta, edición, borrado y borrado bloqueado (419).
+  - `schools-users.spec.ts`: alta, alta con código repetido (se acepta: 201), edición y
+    borrado.
+  - `projects.spec.ts`: alta, duplicado (400), fase PECA incompleta (400), edición y
+    borrado.
+  - `requests-project-creation.spec.ts`: aprobar y rechazar solicitudes de proyecto y de
+    creación de usuario.
+  - `requests-validation-confirmation.spec.ts`: validación de información y confirmación
+    de AmbLeMa.
+  - `content.spec.ts`: meta de lectura (PECA) y guardado de la home web (201: el seed no
+    tiene `WebContent`).
+  - `writes.spec.ts`: autoprueba del normalizador de escrituras.
 
 **Usuarios de QA:** `qa-superadmin@example.invalid` / `QaAdm26!`. El resto de los
 usuarios `qa-*@example.invalid` usan `QaUser26`.

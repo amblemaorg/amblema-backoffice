@@ -9,17 +9,7 @@ import { TextareaEditorComponent } from "./textarea-editor.component";
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    QuillModule.forRoot({
-      modules: {
-        toolbar: [
-          ["bold", "italic", "underline", "strike"],
-          // [{ list: "ordered" }, { list: "bullet" }],
-          // [{ header: [2, 3, 4, 5, 6, false] }],
-          ["link"],
-          ["blockquote"],
-        ],
-      },
-    }),
+    QuillModule.forRoot(),
   ],
   exports: [TextareaEditorComponent],
 })

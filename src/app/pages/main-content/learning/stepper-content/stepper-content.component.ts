@@ -13,7 +13,7 @@ declare var $: any;
 @Component({
   selector: 'app-stepper-content',
   templateUrl: './stepper-content.component.html',
-  styles: ['./stepper-content.component.scss']
+  styleUrls: ['./stepper-content.component.scss']
 })
 export class StepperContentComponent implements OnInit, OnChanges {
 

@@ -10,6 +10,21 @@ import { QuillEditorComponent } from "ngx-quill";
 import { StringHelper } from "src/app/_helpers/string.helper";
 import { AbstractReactive } from "../abstract-reactive";
 
+/**
+ * Toolbar of the reduced editor. Passed per editor (``[modules]``): since ngx-quill 14
+ * the Quill service lives in the root injector and ignores ``QuillModule.forRoot`` config
+ * given in a lazy-loaded module.
+ */
+export const TEXTAREA_EDITOR_MODULES = {
+  toolbar: [
+    ["bold", "italic", "underline", "strike"],
+    // [{ list: "ordered" }, { list: "bullet" }],
+    // [{ header: [2, 3, 4, 5, 6, false] }],
+    ["link"],
+    ["blockquote"],
+  ],
+};
+
 @Component({
   selector: "app-textarea-editor",
   templateUrl: "./textarea-editor.component.html",
@@ -23,6 +38,8 @@ export class TextareaEditorComponent
   @Input() maxLength: number | null = null;
   @Input() styles = { "min-height": "250px" };
   @ViewChild("quillEditor") quillEditor: QuillEditorComponent;
+
+  readonly modules = TEXTAREA_EDITOR_MODULES;
 
   length = 0;
   value = "";

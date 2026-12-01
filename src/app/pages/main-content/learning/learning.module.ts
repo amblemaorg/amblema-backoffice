@@ -32,7 +32,6 @@ import { FormVideoModule } from "../../_components/form-components/forms/form-vi
 import { ViewLearningComponent } from "./view-learning/view-learning.component";
 import { ModalModule } from "../../_components/shared/modal/modal-forms/modal.module";
 import { DropdownPriorityComponent } from "./dropdown-priority/dropdown-priority.component";
-import { Ng2SearchPipeModule } from "ng2-search-filter";
 import { NgSelectModule } from "@ng-select/ng-select";
 import { ProgressModule } from "../../_components/shared/progress/progress.module";
 import { SharedModule } from "../../_components/shared/shared.module";
@@ -69,7 +68,6 @@ import { TextareaEditorModule } from "../../_components/form-components/textarea
     ReactiveFormsModule,
     NbListModule,
     NbInputModule,
-    Ng2SearchPipeModule,
     NgSelectModule,
     NbButtonModule,
     ProgressModule,

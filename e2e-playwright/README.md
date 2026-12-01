@@ -100,6 +100,11 @@ E2E_FRONTEND=dist npm run test:update-baseline -- -g "<pantallas afectadas>"
 npm run verify:dist && npm run verify:dist   # antes de cada commit de capturas
 ```
 
+Las referencias JSON de las exportaciones (`tests/exports.spec.ts-snapshots/*.json`) se
+regeneran igual (`-g "<informe>"`), y antes de aceptarlas se abre el diff del JSON: un
+cambio de texto, de celda o de estilo es un cambio visible para quien descarga el informe
+y va al registro de cambios visuales de la actualización.
+
 **Verificar los flujos que escriben** (comprueba el bloqueo del correo, resiembra al
 empezar cada spec y otra vez al terminar, pase o falle, para dejar `amblema_qa` en el
 seed). `npm test` ejecuta `readonly` y después `verify:mutating`:
@@ -178,6 +183,27 @@ editar o borrar.
 - `tests/details.spec.ts`: modales de registro, vista, edición y borrado (cancelado) de las
   listas, y los módulos de formación de los proyectos.
 - `tests/lapses.spec.ts`: las actividades activas de cada lapso, navegando por el menú.
+- `tests/map.spec.ts`: el formulario de escuela y las solicitudes de proyecto y de
+  creación de escuela inicializan el mapa con las coordenadas del seed (`SEED_MAP` en
+  `tests/data.ts`). Google Maps nunca se llama: `tests/maps-stub.ts` sirve en su lugar un
+  `google.maps` mínimo que registra en `window.__mapsCalls` el centro, los marcadores y
+  las peticiones al geocoder, igual con `@agm/core` que con `@angular/google-maps`. El
+  contenedor del mapa sigue enmascarado en las capturas.
+- `tests/exports.spec.ts`: exportaciones de informes (PDF y Excel de padrinos,
+  coordinadores, escuelas y docentes; PECA; diagnósticos y pines; olimpiadas de
+  matemáticas y de lectura) y las gráficas de escuelas inscritas y padrinos (captura tras
+  «Consultar» + su PDF). La referencia es un JSON normalizado por `tests/exports.ts`:
+  - PDF: líneas de texto por página (`pdfjs-dist`). Los PDF que se abren en pestaña se
+    capturan desde `URL.createObjectURL`. Los PDF de gráficas son imagen: solo se comprueba
+    que hay una página; la gráfica la cubre la captura.
+  - Excel: celdas con valor, negrita, relleno y color, y celdas combinadas (`exceljs` para
+    `.xlsx`; los `.xls` antiguos se leen con SheetJS y solo tienen valores y combinadas).
+  - La fecha del día (`<HOY>`) y la hora de los nombres de fichero (`<HORA>`) se
+    enmascaran. Cada exportación debe contener un dato del seed: una exportación vacía
+    nunca llega a ser referencia.
+  - `tests/exports-normalize.spec.ts`: autoprueba de los normalizadores (sin navegador).
+  - Hueco conocido: la gráfica de barras del detalle de anuario (`graphic-bar`) no se
+    cubre todavía; se añade antes de sustituir `ng2-charts`.
 - `tests/table.ts`: los selectores de `ng2-smart-table` (acciones de fila con `rowAction`,
   cabeceras) y de los modales, en un solo sitio; los specs de `mutating` también los usan.
 - `tests/*-snapshots/`: la referencia tomada en Angular 11.

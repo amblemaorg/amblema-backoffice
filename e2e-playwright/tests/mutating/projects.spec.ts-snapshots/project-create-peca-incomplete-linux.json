@@ -1,0 +1,13 @@
+[
+  {
+    "method": "POST",
+    "path": "/projects",
+    "status": 400,
+    "body": {
+      "sponsor": null,
+      "school": null,
+      "coordinator": "<id:1>",
+      "phase": "2"
+    }
+  }
+]

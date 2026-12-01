@@ -1,0 +1,8 @@
+[
+  {
+    "method": "DELETE",
+    "path": "/projects/<id:1>",
+    "status": 200,
+    "body": null
+  }
+]

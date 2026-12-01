@@ -1,0 +1,12 @@
+[
+  {
+    "method": "PUT",
+    "path": "/projects/<id:1>",
+    "status": 200,
+    "body": {
+      "sponsor": "<id:2>",
+      "school": "<id:3>",
+      "phase": "1"
+    }
+  }
+]

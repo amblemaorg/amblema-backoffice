@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { CreationRequestsRoutingModule } from './creation-requests-routing.module';
 import { CreationRequestsComponent } from './creation-requests.component';
 import { NbCardModule, NbAlertModule, NbButtonModule } from '@nebular/theme';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { ModalModule } from '../../_components/shared/modal/modal-forms/modal.module';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { ProgressModule } from '../../_components/shared/progress/progress.module';
@@ -16,7 +16,7 @@ import { GoogleMapsModule } from '@angular/google-maps';
   declarations: [CreationRequestsComponent],
   imports: [
     NbCardModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     CommonModule,
     ModalModule,
     ReactiveFormsModule,

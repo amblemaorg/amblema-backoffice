@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { AmblemaConfirmationRequestRoutingModule } from './amblema-confirmation-request-routing.module';
 import { AmblemaConfirmationRequestComponent } from './amblema-confirmation-request.component';
 import { NbButtonModule, NbCardModule, NbDialogModule, NbAlertModule } from '@nebular/theme';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { InformationDetailsComponent } from './_shared/information-details/information-details.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ProgressModule } from '../../_components/shared/progress/progress.module';
@@ -16,7 +16,7 @@ import { ProgressModule } from '../../_components/shared/progress/progress.modul
   imports: [
     CommonModule,
     NbButtonModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     NbButtonModule,
     NbCardModule,
     FormsModule,

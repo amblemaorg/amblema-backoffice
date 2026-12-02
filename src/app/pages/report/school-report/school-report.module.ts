@@ -9,7 +9,7 @@ import {
   NbIconModule,
   NbSpinnerModule,
 } from "@nebular/theme";
-import { Ng2SmartTableModule } from "ng2-smart-table";
+import { Angular2SmartTableModule } from "angular2-smart-table";
 import { ReactiveFormsModule, FormsModule } from "@angular/forms";
 
 @NgModule({
@@ -17,7 +17,7 @@ import { ReactiveFormsModule, FormsModule } from "@angular/forms";
   imports: [
     SchoolReportRoutingModule,
     CommonModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     NbCardModule,
     NbButtonModule,
     ReactiveFormsModule,

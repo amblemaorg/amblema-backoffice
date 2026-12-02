@@ -6,7 +6,7 @@ import { CustomToastrService } from "src/app/services/helper/custom-toastr.servi
 import { DatePipe } from "@angular/common";
 import { PecaReportService } from "src/app/services/report/peca-report.service";
 import { PDFReportPeca } from "./pdf-peca-report.service";
-import { LocalDataSource } from "ng2-smart-table";
+import { LocalDataSource } from "angular2-smart-table";
 import * as XLSX from "xlsx";
 import { saveAs } from "file-saver";
 import { SortHelper } from "src/app/_helpers/sort.helper";

@@ -4,7 +4,7 @@ import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { NbCardModule, NbRadioModule, NbAlertModule } from "@nebular/theme";
 import { ReactiveFormsModule, FormsModule } from "@angular/forms";
-import { Ng2SmartTableModule } from "ng2-smart-table";
+import { Angular2SmartTableModule } from "angular2-smart-table";
 
 @NgModule({
   declarations: [SpecialtyComponent],
@@ -12,7 +12,7 @@ import { Ng2SmartTableModule } from "ng2-smart-table";
     CommonModule,
     NbRadioModule,
     NbAlertModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     NbCardModule,
     ReactiveFormsModule,
     FormsModule,

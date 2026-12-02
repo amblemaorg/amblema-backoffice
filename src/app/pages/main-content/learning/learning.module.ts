@@ -14,7 +14,7 @@ import {
   NbButtonModule,
 } from "@nebular/theme";
 import { LearningTableComponent } from "./learning-table/learning-table.component";
-import { Ng2SmartTableModule } from "ng2-smart-table";
+import { Angular2SmartTableModule } from "angular2-smart-table";
 import { StepperContentComponent } from "./stepper-content/stepper-content.component";
 import { GeneralFormComponent } from "./forms/general-form/general-form.component";
 import { GeneralMediaFormComponent } from "./forms/general-media-form/general-media-form.component";
@@ -58,7 +58,7 @@ import { TextareaEditorModule } from "../../_components/form-components/textarea
     TextareaEditorModule,
     // nb
     NbCardModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     NbStepperModule,
     NbIconModule,
     NgxMaskModule.forRoot(),

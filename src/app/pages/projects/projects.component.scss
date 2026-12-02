@@ -1,17 +1,17 @@
 :host ::ng-deep {
-  ng2-smart-table {
-    th.ng2-smart-actions,
-    td.ng2-smart-actions {
+  angular2-smart-table {
+    th.angular2-smart-actions,
+    td.angular2-smart-actions {
       width: 15% !important;
       min-width: 160px !important;
       padding: 0.75rem 1rem !important;
       text-align: center !important;
     }
 
-    .ng2-smart-actions {
+    .angular2-smart-actions {
       position: relative !important;
 
-      ng2-st-tbody-custom {
+      angular2-st-tbody-custom {
         position: relative !important;
         top: initial !important;
         left: initial !important;
@@ -24,7 +24,7 @@
         box-sizing: border-box !important;
         gap: 14px;
 
-        a.ng2-smart-action-custom-custom {
+        a.angular2-smart-action-custom-custom {
           display: inline-flex !important;
           align-items: center !important;
           justify-content: center !important;

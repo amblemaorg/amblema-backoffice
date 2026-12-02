@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { TeacherReportRoutingModule } from './teacher-report-routing.module';
 import { TeacherReportComponent } from './teacher-report.component';
 import { NbCardModule, NbSpinnerModule, NbRadioModule, NbButtonModule, NbIconModule } from '@nebular/theme';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 
@@ -18,7 +18,7 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
     NbRadioModule,
     NbIconModule,
     NbButtonModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     ReactiveFormsModule,
     FormsModule,
   ]

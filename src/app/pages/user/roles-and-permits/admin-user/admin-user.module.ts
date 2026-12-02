@@ -11,7 +11,7 @@ import { ReactiveInputModule } from '../../_shared/components/reactive-input/rea
 import { FormModule } from '../../_shared/components/form/form.module';
 import { ReactiveSelectModule } from '../../_shared/components/reactive-select/reactive-select.module';
 import { TableFormAdminComponent } from './table-form-admin/table-form-admin.component';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { ProgressModule } from 'src/app/pages/_components/shared/progress/progress.module';
 
 @NgModule({
@@ -33,7 +33,7 @@ import { ProgressModule } from 'src/app/pages/_components/shared/progress/progre
     ReactiveFormsModule,
     FormsModule,
     ProgressModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     AdminUserRoutingModule,
   ],
 })

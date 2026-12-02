@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { ContentTextComponent } from './content-text/content-text.component';
 import { TestimonialFormComponent } from './testimonial-form/testimonial-form.component';
 import { ReactiveInputModule } from 'src/app/pages/_components/form-components/reactive-input/reactive-input.module';
@@ -22,7 +22,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
     ],
     imports: [
         CommonModule,
-        Ng2SmartTableModule,
+        Angular2SmartTableModule,
         FormsModule,
         ReactiveFormsModule,
         NbButtonModule,

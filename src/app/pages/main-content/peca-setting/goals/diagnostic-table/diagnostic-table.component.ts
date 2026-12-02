@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { GoalService } from "src/app/services/goal.service";
-import { LocalDataSource } from "ng2-smart-table";
+import { LocalDataSource } from "angular2-smart-table";
 import { CustomToastrService } from "src/app/services/helper/custom-toastr.service";
 import { Subscription } from "rxjs";
 import { AuthService } from "src/app/services/user/auth.service";
@@ -48,22 +48,22 @@ export class DiagnosticTableComponent implements OnInit, OnDestroy {
         name: {
           title: "Grados",
           type: "string",
-          editable: false,
+          isEditable: false,
         },
         multiplicationsPerMin: {
           title: "Meta de Multiplicación",
           type: "number",
-          editable: true,
+          isEditable: true,
         },
         operationsPerMin: {
           title: "Meta de Razonamiento Lógico - Matemático",
           type: "number",
-          editable: true,
+          isEditable: true,
         },
         wordsPerMin: {
           title: "Meta de Lectura",
           type: "number",
-          editable: true,
+          isEditable: true,
         },
       },
     };

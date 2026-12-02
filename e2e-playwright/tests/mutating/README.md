@@ -29,7 +29,7 @@ empresa, meta de lectura), se recarga y se comprueba el valor guardado.
 Soporte: `session.ts` (comprobaciones previas, resiembra e inicio de sesión),
 `run-guard.ts` (reporter que detecta si el proyecto comparte la ejecución con otros),
 `writes.ts` (registro y normalización), `ui.ts` (toasts, ng-select, errores de consola),
-`../table.ts` (selectores de `ng2-smart-table`), `writes.spec.ts` (autoprueba del normalizador, sin
+`../table.ts` (selectores de `angular2-smart-table`), `writes.spec.ts` (autoprueba del normalizador, sin
 tocar la BD) y `assets/slide.png` (imagen que sube la home web).
 
 ## Normalización de las escrituras

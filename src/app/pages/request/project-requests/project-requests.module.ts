@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { ProjectRequestsRoutingModule } from './project-requests-routing.module';
 import { ProjectRequestsComponent } from './project-requests.component';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { NbCardModule, NbButtonModule, NbAlertModule } from '@nebular/theme';
 import { ModalModule } from '../../_components/shared/modal/modal-forms/modal.module';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
@@ -16,7 +16,7 @@ import { GoogleMapsModule } from '@angular/google-maps';
   declarations: [ProjectRequestsComponent],
   imports: [
     CommonModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     NbCardModule,
     NbButtonModule,
     ModalModule,

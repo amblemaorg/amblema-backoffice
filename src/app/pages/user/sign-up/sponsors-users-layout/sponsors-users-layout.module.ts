@@ -6,7 +6,7 @@ import { SponsorsUsersLayoutComponent } from './sponsors-users-layout.component'
 import { SponsorsUsersFormComponent } from './sponsors-users-form/sponsors-users-form.component';
 import { SponsorsUsersTableComponent } from './sponsors-users-table/sponsors-users-table.component';
 import { NbCardModule, NbIconModule, NbSpinnerModule, NbAlertModule, NbButtonModule } from '@nebular/theme';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { ReactiveInputModule } from '../../../_components/form-components/reactive-input/reactive-input.module';
 import { ReactiveSelectModule } from '../../../_components/form-components/reactive-select/reactive-select.module';
 import { FormDocumentModule } from '../../../_components/form-components/forms/form-document/form-document.module';
@@ -33,7 +33,7 @@ import { FormLocalAddressModule } from 'src/app/pages/_components/form-component
     CommonModule,
     SponsorsUsersLayoutRoutingModule,
     NbCardModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     ReactiveFormsModule,
     NbIconModule,
     NbSpinnerModule,

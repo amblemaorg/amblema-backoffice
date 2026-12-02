@@ -7,7 +7,7 @@ import { RolesTableComponent } from './roles-table/roles-table.component';
 import { RolesFormComponent } from './roles-form/roles-form.component';
 import { RolesActionsComponent } from './roles-actions/roles-actions.component';
 import { NbCardModule, NbIconModule, NbButtonModule, NbSpinnerModule } from '@nebular/theme';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { ReactiveInputModule } from '../../../_components/form-components/reactive-input/reactive-input.module';
 import { ReactiveSelectModule } from '../../../_components/form-components/reactive-select/reactive-select.module';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -24,7 +24,7 @@ import { ProgressModule } from '../../../_components/shared/progress/progress.mo
     CommonModule,
     NbCardModule,
     PermissionsLayoutRoutingModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     ProgressModule,
     NbIconModule,
     NbSpinnerModule,

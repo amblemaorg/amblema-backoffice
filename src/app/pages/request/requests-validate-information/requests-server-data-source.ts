@@ -1,5 +1,5 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { ServerDataSource } from 'ng2-smart-table';
+import { ServerDataSource } from 'angular2-smart-table';
 import { AuthService } from 'src/app/services/user/auth.service';
 import { Subscription } from 'rxjs';
 import { map } from 'rxjs/operators';

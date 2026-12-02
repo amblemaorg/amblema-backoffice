@@ -13,7 +13,7 @@ import {
   NbAlertModule,
   NbSpinnerModule} from '@nebular/theme';
 import { ActivityBoardComponent } from './activity-board/activity-board.component';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { SpecialToggleComponent } from './special-toggle/special-toggle.component';
 import { ModalModule } from 'src/app/pages/_components/shared/modal/modal-forms/modal.module';
 import { ActivitiesFormComponent } from './activities-form/activities-form.component';
@@ -48,7 +48,7 @@ import { ActivitiesFormEditComponent } from './activities-form-edit/activities-f
     NbAccordionModule,
     NbCardModule,
     ReactiveInputModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     NbButtonModule,
     ReactiveTextAreaModule,
     ReactiveInputModule,

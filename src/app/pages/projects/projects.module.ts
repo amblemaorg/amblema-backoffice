@@ -5,7 +5,7 @@ import { ProjectsRoutingModule } from './projects-routing.module';
 import { ProjectsComponent } from './projects.component';
 import { NbCardModule, NbButtonModule, NbSpinnerModule, NbAlertModule, NbIconModule } from '@nebular/theme';
 import { ProjectFormComponent } from './project-form/project-form.component';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { ModalModule } from '../_components/shared/modal/modal-forms/modal.module';
 import { ReactiveInputModule } from '../_components/form-components/reactive-input/reactive-input.module';
 import { SelectSchoolComponent } from './select-school/select-school.component';
@@ -29,7 +29,7 @@ import { ProjectModulesComponent } from './project-modules/project-modules.compo
   imports: [
     CommonModule,
     NbCardModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     NbIconModule,
     NbButtonModule,
     ReactiveFormsModule,

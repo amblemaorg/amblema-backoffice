@@ -7,7 +7,7 @@ import { NbCardModule, NbRadioModule, NbAlertModule } from '@nebular/theme';
 import { DiagnosticRadioComponent } from './diagnostic-radio/diagnostic-radio.component';
 import { DiagnosticTableComponent } from './diagnostic-table/diagnostic-table.component';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 
 
 @NgModule({
@@ -16,7 +16,7 @@ import { Ng2SmartTableModule } from 'ng2-smart-table';
     CommonModule,
     NbRadioModule,
     NbAlertModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     NbCardModule,
     ReactiveFormsModule,
     FormsModule,

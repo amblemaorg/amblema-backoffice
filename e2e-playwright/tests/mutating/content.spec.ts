@@ -131,7 +131,7 @@ test.describe('content', () => {
     await expect(slider.locator('img.img-fluid')).toBeVisible();
     await fillText(slider.locator('textarea'), 'Diapositiva QA');
     await slider.getByRole('button', { name: 'Registrar', exact: true }).click();
-    await expect(slider.locator('ng2-smart-table tbody tr').filter({ hasText: 'Diapositiva QA' })).toHaveCount(1);
+    await expect(slider.locator('angular2-smart-table tbody tr').filter({ hasText: 'Diapositiva QA' })).toHaveCount(1);
 
     const testimonial = page.locator('app-testimonial-form');
     await testimonial.locator('input[type="file"]').setInputFiles(SLIDE_IMAGE);
@@ -142,7 +142,7 @@ test.describe('content', () => {
     await fillText(testimonial.locator('textarea'), 'Testimonio QA');
     await testimonial.getByRole('button', { name: 'Registrar', exact: true }).click();
     await expect(
-      testimonial.locator('ng2-smart-table tbody tr').filter({ hasText: 'Testimonio QA' }),
+      testimonial.locator('angular2-smart-table tbody tr').filter({ hasText: 'Testimonio QA' }),
     ).toHaveCount(1);
   }
 

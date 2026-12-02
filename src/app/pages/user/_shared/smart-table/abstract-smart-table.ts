@@ -1,5 +1,5 @@
 import { SmartTable, SettingSmartTable } from './smart-table-model';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 import { FORM_MODALITY } from '../abstract-form-mode';
 import { STATUS } from 'src/app/_helpers/convention/status';
 

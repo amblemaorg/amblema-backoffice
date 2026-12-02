@@ -9,7 +9,7 @@ import {
   NbAlertModule,
   NbButtonModule,
 } from '@nebular/theme';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { AdminUserTableComponent } from './admin-user-table/admin-user-table.component';
 import { AdminUserFormComponent } from './admin-user-form/admin-user-form.component';
 
@@ -33,7 +33,7 @@ import { FormLocalAddressModule } from 'src/app/pages/_components/form-component
     NbCardModule,
     CommonModule,
     ReactiveFormsModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     AdminUsersLayoutRoutingModule,
     NbSpinnerModule,
     NbAlertModule,

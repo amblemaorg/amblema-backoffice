@@ -4,7 +4,7 @@ import { FormSliderComponent } from './form-slider.component';
 import { ReactiveInputFileModule } from '../../reactive-input-file/reactive-input-file.module';
 import { ReactiveValidationModule } from '../../reactive-validation/reactive-validation.module';
 import { ReactiveTextAreaModule } from '../../reactive-text-area/reactive-text-area.module';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NbButtonModule } from '@nebular/theme';
 
@@ -20,7 +20,7 @@ import { NbButtonModule } from '@nebular/theme';
     ReactiveInputFileModule,
     ReactiveValidationModule,
     ReactiveTextAreaModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
 
     NbButtonModule,
     FormsModule,

@@ -13,7 +13,7 @@ import {
   NbButtonModule } from '@nebular/theme';
 import { CoordinatorsUsersTableComponent } from './coordinators-users-table/coordinators-users-table.component';
 import { CoordinatorsUsersFormComponent } from './coordinators-users-form/coordinators-users-form.component';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { ReactiveInputModule } from '../../../_components/form-components/reactive-input/reactive-input.module';
 import { ReactiveSelectModule } from '../../../_components/form-components/reactive-select/reactive-select.module';
 import { FormDocumentModule } from '../../../_components/form-components/forms/form-document/form-document.module';
@@ -37,7 +37,7 @@ import { FormLocalAddressModule } from 'src/app/pages/_components/form-component
     CommonModule,
     CoordinatorsUsersLayoutsRoutingModule,
     NbCardModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
 
     NbSpinnerModule,
     ProgressModule,

@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from "@angular/core";
-import { LocalDataSource } from "ng2-smart-table";
+import { LocalDataSource } from "angular2-smart-table";
 import { UserReportService } from "src/app/services/report/user-report.service";
 import { Subscription } from "rxjs";
 import { ReadlyStatusConvert, FilterStatus } from "src/app/_helpers/utility";

@@ -3,9 +3,12 @@
 @import "themes";
 
 @import "~@nebular/theme/styles/globals";
+@import "./assets/scss/angular2-smart-table.theme";
 
 @include nb-install() {
   @include nb-theme-global();
+  // Nebular only themes ng2-smart-table; same rules for angular2-smart-table.
+  @include nb-tables-angular2-smart-table-theme();
 }
 
 body {
@@ -167,9 +170,9 @@ tr:last-child td {
   border-bottom: 1px solid #00809a !important;
 }
 
-.ng2-smart-actions a.ng2-smart-action,
-.ng2-smart-actions a.ng2-smart-action i,
-.ng2-smart-actions a.ng2-smart-action nb-icon {
+.angular2-smart-actions a.angular2-smart-action,
+.angular2-smart-actions a.angular2-smart-action i,
+.angular2-smart-actions a.angular2-smart-action nb-icon {
   color: #00809a !important;
 
   svg,

@@ -22,7 +22,7 @@ import { ReactiveInputFileModule } from 'src/app/pages/_components/form-componen
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { FormSliderModule } from 'src/app/pages/_components/form-components/forms/form-slider/form-slider.module';
 import { SliderStandardComponent } from './slider-standard/slider-standard.component';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { ProgressModule } from 'src/app/pages/_components/shared/progress/progress.module';
 import { ReactiveDatepickerModule } from 'src/app/pages/_components/form-components/reactive-datepicker/reactive-datepicker.module';
 
@@ -44,7 +44,7 @@ import { ReactiveDatepickerModule } from 'src/app/pages/_components/form-compone
     ReactiveTextAreaModule,
     NbAlertModule,
     ReactiveInputFileModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     ProgressModule,
     NbSpinnerModule,
     NbIconModule,

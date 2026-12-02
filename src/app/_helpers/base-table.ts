@@ -1,5 +1,5 @@
 import { ACTION } from './text-content/text-crud';
-import { LocalDataSource } from 'ng2-smart-table';
+import { LocalDataSource } from 'angular2-smart-table';
 
 export class BaseTable {
   ID_FORM: string; // <-- To relate it to some form

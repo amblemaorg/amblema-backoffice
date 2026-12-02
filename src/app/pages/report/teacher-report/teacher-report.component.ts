@@ -4,7 +4,7 @@ import { forkJoin, Subscription } from "rxjs";
 import { PDFReport } from "../pdf-report.service";
 import { UserReportService } from "src/app/services/report/user-report.service";
 import { WorkPositionService } from "src/app/services/work-position.service";
-import { LocalDataSource } from "ng2-smart-table";
+import { LocalDataSource } from "angular2-smart-table";
 import { DatePipe } from "@angular/common";
 import {
   ReadlyStatusConvert,
@@ -61,17 +61,17 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
       firstName: {
         title: "Nombre",
         type: "string",
-        editable: false,
+        isEditable: false,
       },
       lastName: {
         title: "Apellido",
         type: "string",
-        editable: false,
+        isEditable: false,
       },
       cardId: {
         title: "Identidad",
         type: "number",
-        editable: false,
+        isEditable: false,
       },
       gender: {
         title: "Genero",
@@ -80,7 +80,7 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
           return ReadlyGender(row);
         },
         filterFunction: FilterGender,
-        editable: false,
+        isEditable: false,
         editor: {
           type: "list",
           config: {
@@ -94,37 +94,37 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
       email: {
         title: "Correo",
         type: "string",
-        editable: false,
+        isEditable: false,
       },
       phone: {
         title: "Teléfono Móvil",
         type: "number",
-        editable: false,
+        isEditable: false,
       },
       schoolName:{
         title: "Escuela",
         type: "string",
-        editable: false,
+        isEditable: false,
       },
       addressState: {
         title: "Estado",
         type: "string",
-        editable: false,
+        isEditable: false,
       },
       addressMunicipality: {
         title: "Municipio",
         type: "string",
-        editable: false,
+        isEditable: false,
       },
       addressCity: {
         title: "Ciudad",
         type: "string",
-        editable: false,
+        isEditable: false,
       },
       address: {
         title: "Calles / carreras",
         type: "string",
-        editable: false,
+        isEditable: false,
       },
       annualPreparationStatus: {
         title: "Inscripción de la convención",
@@ -190,7 +190,7 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
           return ReadlyStatusConvert([{ status: row }])[0].status;
         },
         filterFunction: FilterStatus,
-        editable: false,
+        isEditable: false,
         editor: {
           type: "list",
           config: {

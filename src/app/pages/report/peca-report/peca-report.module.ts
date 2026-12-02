@@ -11,7 +11,7 @@ import {
   NbRadioModule,
 } from "@nebular/theme";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { Ng2SmartTableModule } from "ng2-smart-table";
+import { Angular2SmartTableModule } from "angular2-smart-table";
 import { PecaPdfReportTemplateComponent } from "../pdf-templates/peca-pdf-report-template/peca-pdf-report-template.component";
 
 @NgModule({
@@ -24,7 +24,7 @@ import { PecaPdfReportTemplateComponent } from "../pdf-templates/peca-pdf-report
     FormsModule,
     ReactiveFormsModule,
     NbSpinnerModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     NbButtonModule,
     NbRadioModule,
     NgMultiSelectDropDownModule.forRoot(),

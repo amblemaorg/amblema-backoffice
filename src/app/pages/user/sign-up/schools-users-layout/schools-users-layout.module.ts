@@ -6,7 +6,7 @@ import { SchoolsUsersLayoutComponent } from './schools-users-layout.component';
 import { SchoolsUsersFormComponent } from './schools-users-form/schools-users-form.component';
 import { SchoolsUsersTableComponent } from './schools-users-table/schools-users-table.component';
 import { NbCardModule, NbIconModule, NbSpinnerModule, NbAccordionModule, NbAlertModule, NbButtonModule } from '@nebular/theme';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { ReactiveInputModule } from '../../../_components/form-components/reactive-input/reactive-input.module';
 import { ReactiveSelectModule } from '../../../_components/form-components/reactive-select/reactive-select.module';
 import { ModalModule } from '../../../_components/shared/modal/modal-forms/modal.module';
@@ -31,7 +31,7 @@ import { FormLocalAddressModule } from 'src/app/pages/_components/form-component
     CommonModule,
     SchoolsUsersLayoutRoutingModule,
     NbCardModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     ReactiveFormsModule,
     FormLocalAddressModule,
     NbIconModule,

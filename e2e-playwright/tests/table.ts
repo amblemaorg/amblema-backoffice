@@ -1,30 +1,30 @@
 import { Locator, Page, expect } from '@playwright/test';
 
 /**
- * Helpers for the ng2-smart-table lists and their Bootstrap modals.
+ * Helpers for the angular2-smart-table lists and their Bootstrap modals.
  *
- * Selectors are kept here on purpose: if the upgrade replaces ng2-smart-table or the
- * modals, only this file has to change, not the expectations of the specs.
+ * Selectors are kept here on purpose: if the table library (angular2-smart-table, formerly
+ * ng2-smart-table) or the modals change, only this file has to change, not the specs.
  */
 export type RowAction = 'view' | 'edit' | 'delete' | 'modules' | 'save';
 
 const ACTION_SELECTOR: Record<RowAction, string> = {
-  view: 'a.ng2-smart-action:has(svg[data-icon="eye"])',
-  edit: 'a.ng2-smart-action:has(i.nb-edit)',
-  delete: 'a.ng2-smart-action:has(i.nb-trash)',
-  modules: 'a.ng2-smart-action:has(svg[data-icon="book-open"])',
+  view: 'a.angular2-smart-action:has(svg[data-icon="eye"])',
+  edit: 'a.angular2-smart-action:has(i.nb-edit)',
+  delete: 'a.angular2-smart-action:has(i.nb-trash)',
+  modules: 'a.angular2-smart-action:has(svg[data-icon="book-open"])',
   // Shown instead of "edit" while a row is edited inline.
-  save: 'a.ng2-smart-action:has(i.nb-checkmark)',
+  save: 'a.angular2-smart-action:has(i.nb-checkmark)',
 };
 
 /** Rows of the first smart table on the page. */
 export function tableRows(page: Page): Locator {
-  return page.locator('ng2-smart-table tbody tr');
+  return page.locator('angular2-smart-table tbody tr');
 }
 
 /** Wait until the list has rendered its seeded rows. */
 export async function waitForRows(page: Page): Promise<number> {
-  await expect(tableRows(page).first().locator('a.ng2-smart-action').first()).toBeVisible();
+  await expect(tableRows(page).first().locator('a.angular2-smart-action').first()).toBeVisible();
   return tableRows(page).count();
 }
 
@@ -57,7 +57,7 @@ export function rowsWithAction(page: Page, action: RowAction): Locator {
  * :param header: Header text.
  */
 export async function columnIndex(page: Page, header: string): Promise<number> {
-  const headers = await page.locator('ng2-smart-table thead th').allInnerTexts();
+  const headers = await page.locator('angular2-smart-table thead th').allInnerTexts();
   return headers.findIndex((text) => text.trim() === header);
 }
 

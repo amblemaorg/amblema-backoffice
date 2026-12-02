@@ -10,7 +10,7 @@ import {
   NbAlertModule,
   NbInputModule,
 } from '@nebular/theme';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { InformationDetailsComponent } from './information-details/information-details.component';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { InitialWorkshopDetailsComponent } from './initial-workshop-details/initial-workshop-details.component';
@@ -61,7 +61,7 @@ import { NgChartsModule } from 'ng2-charts';
     NbCardModule,
     ReactiveFormsModule,
     FormsModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     NbButtonModule,
     CommonModule,
     NbAlertModule,

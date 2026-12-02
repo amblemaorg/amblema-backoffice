@@ -41,6 +41,7 @@
               "node_modules/ngx-owl-carousel-o/lib/styles/prebuilt-themes/owl.theme.default.min.css",
               "src/styles.scss",
               "node_modules/@nebular/theme/styles/prebuilt/default.css",
+              "src/assets/scss/angular2-smart-table.prebuilt.css",
               "node_modules/nebular-icons/css/nebular-icons.css",
               "node_modules/ng-multiselect-dropdown/themes/ng-multiselect-dropdown.theme.scss"
             ],

@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, AfterViewInit } from "@angular/core";
 import { WorkPositionService } from "src/app/services/work-position.service";
-import { LocalDataSource } from "ng2-smart-table";
+import { LocalDataSource } from "angular2-smart-table";
 import { CustomToastrService } from "src/app/services/helper/custom-toastr.service";
 import { Subscription } from "rxjs";
 import { AuthService } from "src/app/services/user/auth.service";
@@ -54,7 +54,7 @@ export class WorkPositionComponent implements OnInit, OnDestroy, AfterViewInit {
         name: {
           title: "Cargo",
           type: "string",
-          editable: true,
+          isEditable: true,
         },
       },
     };
@@ -70,7 +70,7 @@ export class WorkPositionComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngAfterViewInit(): void {
     let input: any = document.querySelector(
-      ".nb-theme-default ng2-smart-table thead tr.ng2-smart-filters th .ng2-smart-filter input"
+      ".nb-theme-default angular2-smart-table thead tr.angular2-smart-filters th .angular2-smart-filter input"
     );
 
     if (input) {

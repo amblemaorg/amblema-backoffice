@@ -5,7 +5,7 @@ import { CoordinatorReportRoutingModule } from './coordinator-report-routing.mod
 import { CoordinatorReportComponent } from './coordinator-report.component';
 import { NbCardModule, NbIconModule, NbSpinnerModule, NbButtonModule, NbRadioModule } from '@nebular/theme';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 
 
 @NgModule({
@@ -18,7 +18,7 @@ import { Ng2SmartTableModule } from 'ng2-smart-table';
     FormsModule,
     ReactiveFormsModule,
     NbSpinnerModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     NbButtonModule,
     NbRadioModule
 

@@ -45,7 +45,7 @@ const RESEND_PASSWORD = 'RESEND_PASSWORD';
     @keyframes spin { to { transform: rotate(360deg); } }
     .loading-text { margin: 0; font-size: 14px; font-weight: 500; color: #2d3748; }
     /* 150px global min-width (_normalize.scss) + 30px for the resend password button */
-    :host ::ng-deep ng2-smart-table td.ng2-smart-actions { min-width: 180px; }
+    :host ::ng-deep angular2-smart-table td.angular2-smart-actions { min-width: 180px; }
   `],
 })
 export class CoordinatorsUsersTableComponent extends BaseTable

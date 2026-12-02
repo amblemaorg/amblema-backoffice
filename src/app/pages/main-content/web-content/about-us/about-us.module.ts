@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { NbCardModule, NbButtonModule, NbSpinnerModule } from '@nebular/theme';
 import { AboutUsComponent } from './about-us.component';
 import { HelperModule } from '../_helpers/helper.module';
-import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { AboutUsRoutingModule } from './about-us-routing.module';
 import { ReactiveTextAreaModule } from 'src/app/pages/_components/form-components/reactive-text-area/reactive-text-area.module';
 import { ReactiveInputModule } from 'src/app/pages/_components/form-components/reactive-input/reactive-input.module';
@@ -22,7 +22,7 @@ import { ProgressModule } from 'src/app/pages/_components/shared/progress/progre
     AboutUsRoutingModule,
     NbCardModule,
     HelperModule,
-    Ng2SmartTableModule,
+    Angular2SmartTableModule,
     NbButtonModule,
 
     // Add custom module

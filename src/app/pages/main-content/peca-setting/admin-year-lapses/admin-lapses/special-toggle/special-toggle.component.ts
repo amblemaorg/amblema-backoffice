@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from "@angular/core";
 import { AbstractControl, FormControl } from "@angular/forms";
 import { LapseActivitiesService } from "src/app/services/lapse-activities.service";
-import { ViewCell } from "ng2-smart-table";
+import { ViewCell } from "angular2-smart-table";
 import { CustomToastrService } from "src/app/services/helper/custom-toastr.service";
 import { Store } from "@ngxs/store";
 import {

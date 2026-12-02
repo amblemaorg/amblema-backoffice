@@ -187,7 +187,7 @@ editar o borrar.
   creación de escuela inicializan el mapa con las coordenadas del seed (`SEED_MAP` en
   `tests/data.ts`). Google Maps nunca se llama: `tests/maps-stub.ts` sirve en su lugar un
   `google.maps` mínimo que registra en `window.__mapsCalls` el centro, los marcadores y
-  las peticiones al geocoder, igual con `@agm/core` que con `@angular/google-maps`. El
+  las peticiones al geocoder para `@angular/google-maps` (también servía para `@agm/core`). El
   contenedor del mapa sigue enmascarado en las capturas.
 - `tests/exports.spec.ts`: exportaciones de informes (PDF y Excel de padrinos,
   coordinadores, escuelas y docentes; PECA; diagnósticos y pines; olimpiadas de
@@ -202,11 +202,14 @@ editar o borrar.
     enmascaran. Cada exportación debe contener un dato del seed: una exportación vacía
     nunca llega a ser referencia.
   - `tests/exports-normalize.spec.ts`: autoprueba de los normalizadores (sin navegador).
-  - Hueco conocido: la gráfica de barras del detalle de anuario (`graphic-bar`) no se
-    cubre todavía; se añade antes de sustituir `ng2-charts`.
-- `tests/table.ts`: los selectores de `ng2-smart-table` (acciones de fila con `rowAction`,
-  cabeceras) y de los modales, en un solo sitio; los specs de `mutating` también los usan.
-- `tests/*-snapshots/`: la referencia tomada en Angular 11.
+  - `tests/yearbook.spec.ts`: las gráficas de barras del detalle de anuario
+    (`graphic-bar`), sobre la solicitud de anuario del seed.
+- `tests/table.ts`: los selectores de `angular2-smart-table` (`angular2-smart-table`,
+  acciones de fila `a.angular2-smart-action` con `rowAction`, cabeceras) y de los modales,
+  en un solo sitio; los specs de `mutating` también los usan.
+- `tests/*-snapshots/`: la referencia tomada en Angular 11. Las que se han regenerado a
+  propósito durante la actualización (gráficas con chart.js 3, datos nuevos del seed)
+  están en `docs/superpowers/specs/2026-12-01-angular-21-visual-changes.md`.
 - `tests/mutating/`: ver su [README](tests/mutating/README.md) (flujos, referencias y
   bugs conocidos). Una línea por spec:
   - `admin-users.spec.ts`, `sponsors-users.spec.ts`: alta, edición y borrado.

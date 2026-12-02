@@ -39,3 +39,13 @@ Referencia inicial tomada en Angular 11.2 al cerrar las fases 0 y 0b. El salto a
   de la serie (en chart.js 3 ya no lo hereda) y las marcas del eje Y vuelven a escribirse
   sin separador de miles y con punto decimal («2.0», «5000»; chart.js 3 formatea con la
   configuración regional del navegador y daba «2,0» y «5.000»).
+
+### Fase 2 — mapa y tablas (sin cambios visuales)
+
+- `@agm/core` → `@angular/google-maps` 12.2.13: ninguna captura cambia. El mapa sigue
+  enmascarado; el contenedor conserva el tamaño (`display: block` en `google-map`).
+- `ng2-smart-table` → `angular2-smart-table` 2.0.8: ninguna captura cambia gracias al tema
+  de Nebular portado a las clases `angular2-smart-*`.
+
+**Punto de control de las fases 1 y 2 (2026-12-02):** acumuladas 5 referencias
+regeneradas, todas de chart.js 3. Ningún payload de escritura ha cambiado.

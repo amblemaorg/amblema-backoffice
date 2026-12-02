@@ -112,6 +112,8 @@ Expected: ESLint se ejecuta de principio a fin (puede terminar con errores: se a
 - Modify: `src/app/pages/report/pdf-report.service.ts` (quitar `PdfMakeWrapper`, su import y la llamada a `pageSize`)
 - Modify: `package.json` (fuera `pdfmake-wrapper`; `@types/node` `16.18.x`), `package-lock.json` (pasa a `lockfileVersion` 2)
 
+**Contexto (Fidel, 2026-12-02):** el CI (`.gitlab-ci.yml`) ya no se usa. El `dist/` de producción se genera con `npm run build:prod` **dentro de este mismo contenedor**. Al pasarlo a Node 16, un build urgente de `master` (Angular 11, Node 14) ya no se puede hacer en él: antes de recrearlo, construir y etiquetar la imagen actual como `amblema-backoffice-node14` (`docker tag amblema-backoffice-run_amblema_backoffice:latest amblema-backoffice-node14`) y dejar anotado en el README cómo compilar `master` con ella mientras dure la actualización.
+
 - [ ] **Step 1: Retirar `pdfmake-wrapper`** (código muerto, ver «Decisiones») y desinstalarlo con Node 14.
 
 - [ ] **Step 2: Cambiar la imagen y recrear el contenedor.** Editar `Dockerfile`, después `docker-compose -f docker-compose.dev.yml up -d --build` (recrea `amblema-backoffice-dev-qa`, el contenedor de desarrollo de Fidel: avisarle antes). Dentro: `node -v` → `v16.20.2`, `npm -v` → 8.x.

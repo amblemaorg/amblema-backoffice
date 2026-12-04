@@ -38,7 +38,7 @@ export class SchoolsComponent extends BaseTable implements TableActions {
       content: {
         title: 'Contenido web',
         filter: false,
-        sort: false,
+        isSortable: false,
         type: 'custom',
         renderComponent: SchoolSettingsComponent
       }

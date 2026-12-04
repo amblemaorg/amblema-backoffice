@@ -15,26 +15,25 @@ import { Angular2SmartTableModule } from 'angular2-smart-table';
 import { ProgressModule } from 'src/app/pages/_components/shared/progress/progress.module';
 
 @NgModule({
-  entryComponents: [ModalFormAdminComponent],
-  declarations: [
-    ModalFormAdminComponent,
-    AdminUserComponent,
-    TableFormAdminComponent,
-  ],
-  imports: [
-    NbCardModule,
-    NbButtonModule,
-    NbSpinnerModule,
-    ModalModule.forRoot(),
-    CommonModule,
-    ReactiveInputModule,
-    ReactiveSelectModule,
-    FormModule, // <-- Custom form
-    ReactiveFormsModule,
-    FormsModule,
-    ProgressModule,
-    Angular2SmartTableModule,
-    AdminUserRoutingModule,
-  ],
+    declarations: [
+        ModalFormAdminComponent,
+        AdminUserComponent,
+        TableFormAdminComponent,
+    ],
+    imports: [
+        NbCardModule,
+        NbButtonModule,
+        NbSpinnerModule,
+        ModalModule.forRoot(),
+        CommonModule,
+        ReactiveInputModule,
+        ReactiveSelectModule,
+        FormModule,
+        ReactiveFormsModule,
+        FormsModule,
+        ProgressModule,
+        Angular2SmartTableModule,
+        AdminUserRoutingModule,
+    ]
 })
 export class AdminUserModule {}

@@ -40,7 +40,7 @@ export class RequestsServerDataSource extends ServerDataSource {
         }
 
         return new Promise((resolve) => {
-            this.activeSubscription = this.requestElements()
+            this.activeSubscription = this.requestElements(true, true, true)
                 .pipe(
                     map((res) => {
                         this.lastRequestCount = this.extractTotalFromResponse(res);

@@ -34,48 +34,44 @@ import { environment } from "../environments/environment";
 registerLocaleData(localeVe, "es-VE");
 
 @NgModule({
-  declarations: [AppComponent],
-  imports: [
-    BrowserModule.withServerTransition({ appId: "serverApp" }),
-    AppRoutingModule,
-    HttpClientModule,
-    AuthModule,
-    BrowserAnimationsModule,
-
-    NbThemeModule.forRoot({ name: "default" }),
-    NbLayoutModule,
-    NbEvaIconsModule,
-    NbAuthModule.forRoot(),
-    NbToastrModule.forRoot(),
-    NbMenuModule.forRoot(),
-
-    ModalModule.forRoot(),
-    DialogModule,
-    ServiceWorkerModule.register("ngsw-worker.js", {
-      enabled: environment.production,
-    }),
-
-    // PipesModule
-    PipesModule,
-  ],
-  entryComponents: [DialogConfirmationComponent],
-  providers: [
-    CustomToastrService,
-    AuthGuard,
-    ThemeService,
-    // -- Custom Helper --
-    Utility,
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: LoadingInterceptorService,
-      multi: true,
-    },
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: AuthJWTInterceptor,
-      multi: true,
-    },
-  ],
-  bootstrap: [AppComponent],
+    declarations: [AppComponent],
+    imports: [
+        BrowserModule.withServerTransition({ appId: "serverApp" }),
+        AppRoutingModule,
+        HttpClientModule,
+        AuthModule,
+        BrowserAnimationsModule,
+        NbThemeModule.forRoot({ name: "default" }),
+        NbLayoutModule,
+        NbEvaIconsModule,
+        NbAuthModule.forRoot(),
+        NbToastrModule.forRoot(),
+        NbMenuModule.forRoot(),
+        ModalModule.forRoot(),
+        DialogModule,
+        ServiceWorkerModule.register("ngsw-worker.js", {
+            enabled: environment.production,
+        }),
+        // PipesModule
+        PipesModule,
+    ],
+    providers: [
+        CustomToastrService,
+        AuthGuard,
+        ThemeService,
+        // -- Custom Helper --
+        Utility,
+        {
+            provide: HTTP_INTERCEPTORS,
+            useClass: LoadingInterceptorService,
+            multi: true,
+        },
+        {
+            provide: HTTP_INTERCEPTORS,
+            useClass: AuthJWTInterceptor,
+            multi: true,
+        },
+    ],
+    bootstrap: [AppComponent]
 })
 export class AppModule {}

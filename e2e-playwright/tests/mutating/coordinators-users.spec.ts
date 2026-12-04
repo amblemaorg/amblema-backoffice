@@ -74,9 +74,10 @@ test.describe('coordinator users', () => {
   }
 
   test('create', async ({ page }) => {
-    // The datepicker keeps the current time of day, so the ISO birthdate would change on
-    // every run. Pin the time of day to noon in Caracas (16:00 UTC) on the real date; the
-    // timezone itself stays unmasked.
+    // Since ngx-bootstrap 8 the datepicker sends the picked day at local midnight
+    // (04:00 UTC in Caracas); up to 7 it kept the current time of day. The clock stays
+    // pinned to noon in Caracas (16:00 UTC) on the real date so the run does not depend on
+    // the time it starts; the timezone itself stays unmasked.
     // The pin applies to this page only (the other tests run with the real clock).
     const noon = new Date();
     noon.setUTCHours(16, 0, 0, 0);

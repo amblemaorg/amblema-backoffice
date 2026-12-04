@@ -8,19 +8,16 @@ import { NbCardModule, NbButtonModule } from '@nebular/theme';
 import { SchoolSettingsComponent } from './school-settings/school-settings.component';
 
 @NgModule({
-  entryComponents: [
-    SchoolSettingsComponent
-  ],
-  declarations: [
-    SchoolsComponent,
-    SchoolSettingsComponent
-  ],
-  imports: [
-    CommonModule,
-    SchoolsRoutingModule,
-    Angular2SmartTableModule,
-    NbCardModule,
-    NbButtonModule,
-  ]
+    declarations: [
+        SchoolsComponent,
+        SchoolSettingsComponent
+    ],
+    imports: [
+        CommonModule,
+        SchoolsRoutingModule,
+        Angular2SmartTableModule,
+        NbCardModule,
+        NbButtonModule,
+    ]
 })
 export class SchoolsModule { }

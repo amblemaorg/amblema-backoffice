@@ -11,20 +11,19 @@ import { ProgressModule } from '../../_components/shared/progress/progress.modul
 
 
 @NgModule({
-  entryComponents: [ InformationDetailsComponent ],
-  declarations: [AmblemaConfirmationRequestComponent, InformationDetailsComponent],
-  imports: [
-    CommonModule,
-    NbButtonModule,
-    Angular2SmartTableModule,
-    NbButtonModule,
-    NbCardModule,
-    FormsModule,
-    ProgressModule,
-    ReactiveFormsModule,
-    NbAlertModule,
-    AmblemaConfirmationRequestRoutingModule,
-    NbDialogModule.forChild()
-  ]
+    declarations: [AmblemaConfirmationRequestComponent, InformationDetailsComponent],
+    imports: [
+        CommonModule,
+        NbButtonModule,
+        Angular2SmartTableModule,
+        NbButtonModule,
+        NbCardModule,
+        FormsModule,
+        ProgressModule,
+        ReactiveFormsModule,
+        NbAlertModule,
+        AmblemaConfirmationRequestRoutingModule,
+        NbDialogModule.forChild()
+    ]
 })
 export class AmblemaConfirmationRequestModule { }

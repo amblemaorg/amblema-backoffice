@@ -122,7 +122,7 @@ repite la verificación doble:
 
 ```bash
 E2E_FRONTEND=dist npx playwright test --project=mutating \
-  --update-snapshots tests/mutating/<spec>.spec.ts
+  --update-snapshots=changed tests/mutating/<spec>.spec.ts
 npm run verify:mutating:dist && npm run verify:mutating:dist
 ```
 

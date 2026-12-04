@@ -115,7 +115,7 @@ export class ActivityBoardComponent extends BaseTable
           title: 'Estatus',
           type: 'custom',
           renderComponent: SpecialToggleComponent,
-          sort: true,
+          isSortable: true,
           filter: false,
           onComponentInitFunction(instance: any) {
             instance.save.subscribe();
@@ -133,7 +133,7 @@ export class ActivityBoardComponent extends BaseTable
           title: 'Eliminar',
           type: 'custom',
           renderComponent: ButtonDeleteComponent,
-          sort: true,
+          isSortable: true,
           filter: false,
           onComponentInitFunction(instance: any) {
 
@@ -145,7 +145,7 @@ export class ActivityBoardComponent extends BaseTable
           title: 'Ordenar',
           type: 'custom',
           renderComponent: ButtonOrderComponent,
-          sort: true,
+          isSortable: true,
           filter: false,
           onComponentInitFunction(instance: any) {
             instance.save.subscribe();

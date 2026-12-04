@@ -5,7 +5,6 @@ import { CustomToastrService } from "src/app/services/helper/custom-toastr.servi
 import { Subscription } from "rxjs";
 import { AuthService } from "src/app/services/user/auth.service";
 import { ALL_ACTIONS } from "src/app/store/_shader/all-actions";
-import { ThrowStmt } from "@angular/compiler";
 
 @Component({
   selector: "app-specialty",

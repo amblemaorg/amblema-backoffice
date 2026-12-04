@@ -120,7 +120,7 @@ export class RequestsValidateInformationComponent
       typeUser: {
         title: "Tipo de solicitante",
         type: "text",
-        sort: false,
+        isSortable: false,
         valuePrepareFunction: (row: any) => labelOf(USER_TYPE_OPTIONS, row),
         filter: {
           type: "list",
@@ -130,7 +130,7 @@ export class RequestsValidateInformationComponent
       user: {
         title: "Solicitante",
         type: "string",
-        sort: false,
+        isSortable: false,
         valuePrepareFunction: (row: any) => (row ? row.name : ""),
       },
       type: {

@@ -59,7 +59,7 @@ export class GeneralMediaFormComponent extends BaseTable implements OnDestroy, O
         type: 'html',
         width: '250px',
         filter: false,
-        sort: false,
+        isSortable: false,
         valuePrepareFunction: (value, row: SliderMedia) => {
           if (row.type === this.options[0].value) {
             return this.sanitizer.bypassSecurityTrustHtml(`<img src="${value}" style="width:100px;">`);

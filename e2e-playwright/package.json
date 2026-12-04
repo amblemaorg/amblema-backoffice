@@ -7,7 +7,7 @@
     "test:readonly": "playwright test --project=readonly",
     "test:mutating": "playwright test --project=mutating --workers=1",
     "test:mutating:dist": "E2E_FRONTEND=dist playwright test --project=mutating --workers=1",
-    "test:update-baseline": "playwright test --project=readonly --update-snapshots",
+    "test:update-baseline": "playwright test --project=readonly --update-snapshots=changed",
     "build:dist": "bash tools/build-dist.sh",
     "verify": "bash tools/verify.sh",
     "verify:dist": "E2E_FRONTEND=dist bash tools/verify.sh",

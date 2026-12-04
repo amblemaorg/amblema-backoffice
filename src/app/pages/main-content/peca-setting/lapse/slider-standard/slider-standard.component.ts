@@ -32,7 +32,7 @@ export class SliderStandardComponent extends FormSliderComponent
           );
         },
         filter: false,
-        sort: false,
+        isSortable: false,
       },
       description: {
         title: 'Descripción',

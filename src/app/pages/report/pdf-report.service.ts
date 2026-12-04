@@ -1,5 +1,3 @@
-import { PdfMakeWrapper } from "pdfmake-wrapper";
-
 const pdfMake = require("pdfmake/build/pdfmake.js");
 const pdfFonts = require("pdfmake/build/vfs_fonts.js");
 
@@ -13,8 +11,6 @@ export class PDFReport implements OnInit {
   wait = false;
 
   logoBase64 = ``;
-
-  pdf = new PdfMakeWrapper();
 
   borderCustom = {
     hLineColor(i, node) {
@@ -46,10 +42,7 @@ export class PDFReport implements OnInit {
     },
   };
 
-  ngOnInit(): void {
-    //  Margin
-    this.pdf.pageSize("A4");
-  }
+  ngOnInit(): void {}
 
   constructor(
     @Inject(DOCUMENT) private document: any,

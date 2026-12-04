@@ -4,10 +4,12 @@
 # points to the real API (https://amblema.org/api/).
 # Builds inside the dev container and copies the result to e2e-playwright/.dist.
 # Takes ~6 min on a 4-core machine; rebuild only when src/ changes.
+# `ng` directly, not `npx ng`: npm 8 runs npx as the owner of /app (not root), which cannot
+# write the .angular/cache that ng serve (root) creates.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 CONTAINER="${BACKOFFICE_CONTAINER:-amblema-backoffice-dev-qa}"
-docker exec "$CONTAINER" sh -c 'cd /app && rm -rf /tmp/e2e-dist && npx ng build --aot --optimization --build-optimizer --output-hashing=all --source-map=false --output-path=/tmp/e2e-dist' | grep -vE "CommonJS|configuring-commonjs|^$"
+docker exec "$CONTAINER" sh -c 'cd /app && rm -rf /tmp/e2e-dist && ng build --aot --optimization --build-optimizer --output-hashing=all --source-map=false --output-path=/tmp/e2e-dist' | grep -vE "CommonJS|configuring-commonjs|^$"
 rm -rf .dist
 docker cp "$CONTAINER:/tmp/e2e-dist" .dist >/dev/null
 if grep -lq 'amblema.org/api' .dist/*.js; then

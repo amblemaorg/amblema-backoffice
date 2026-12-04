@@ -6,6 +6,18 @@ Este proyecto fue generado con [Angular CLI](https://github.com/angular/angular-
 
 1. correr el comando `docker-compose up run_amblema_backoffice`
 
+## Build urgente de `master` durante la actualización a Angular 21
+
+La rama `actualizacion-stack` usa Node 16 en `Dockerfile`; `master` (Angular 11) necesita
+Node 14. Mientras dure la actualización, la imagen anterior queda etiquetada como
+`amblema-backoffice-node14`. Para compilar `master` con ella, desde un checkout limpio de
+`master` (sus propios `node_modules`):
+
+```bash
+docker run --rm -v "$PWD":/app -w /app amblema-backoffice-node14 \
+  sh -c 'npm install && npm run build:prod'
+```
+
 ## Despliegue a producción
 
 ### Build docker images

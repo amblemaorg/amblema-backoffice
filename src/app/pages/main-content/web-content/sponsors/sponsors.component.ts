@@ -11,7 +11,7 @@ import {
 } from 'src/app/store/web-content/web-sponsor.action';
 import { Observable, Subscription } from 'rxjs';
 import { WebSponsor } from 'src/app/_models/web/web-sponsor.model';
-import { FormGroup, FormControl, Validators, FormArray } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators, UntypedFormArray } from '@angular/forms';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 import { WebSponsorService } from 'src/app/services/web-content/web-sponsor.service';
 import { HttpEvent, HttpEventType } from '@angular/common/http';
@@ -29,10 +29,10 @@ export class SponsorsComponent implements OnInit, OnDestroy {
   submitted = false;
   showProgress = false;
 
-  steps = new FormArray([]);
+  steps = new UntypedFormArray([]);
 
-  formSponsor: FormGroup = new FormGroup({
-    backgroundImage: new FormControl('', [Validators.required]),
+  formSponsor: UntypedFormGroup = new UntypedFormGroup({
+    backgroundImage: new UntypedFormControl('', [Validators.required]),
   });
 
   constructor(
@@ -44,7 +44,7 @@ export class SponsorsComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.store.dispatch(new GetWebSponsor());
     for (let index = 0; index < 7; index++) {
-      this.steps.push(new FormControl(''));
+      this.steps.push(new UntypedFormControl(''));
     }
 
 

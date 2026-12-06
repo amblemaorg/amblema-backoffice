@@ -3,7 +3,7 @@ import { Select, Store } from '@ngxs/store';
 import { GetSponsorUsersCompact, SponsorUserState } from 'src/app/store/user/sponsor-user.action';
 import { Observable } from 'rxjs';
 import { SponsorUser } from 'src/app/_models/user/sponsor-user.model';
-import { FormControl, AbstractControl } from '@angular/forms';
+import { UntypedFormControl, AbstractControl } from '@angular/forms';
 import { ProjectState } from 'src/app/store/project.action';
 import { Project } from 'src/app/_models/project.model';
 import { ACTION } from 'src/app/_helpers/text-content/text-crud';
@@ -17,7 +17,7 @@ export class SelectSponsorComponent implements OnInit, OnChanges {
   @Select(SponsorUserState.sponsorUsersCompact) sponsorUsers$: Observable<SponsorUser[]>;
   @Select(ProjectState.project) project$: Observable<Project>;
 
-  @Input() control: AbstractControl | null = new FormControl();
+  @Input() control: AbstractControl | null = new UntypedFormControl();
   @Input() submitted: boolean;
   @Input() mode: string;
 

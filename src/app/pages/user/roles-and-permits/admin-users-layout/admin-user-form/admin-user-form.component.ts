@@ -1,5 +1,5 @@
 import { Component, OnInit, OnChanges, OnDestroy } from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
+import { UntypedFormControl, Validators } from '@angular/forms';
 import { ValidationService } from 'src/app/pages/_components/form-components/shared/services/validation.service';
 import { ACTION } from 'src/app/_helpers/text-content/text-crud';
 
@@ -53,12 +53,12 @@ export class AdminUserFormComponent extends DetailsForm
 
   ngOnInit(): void {
     // Add news form control
-    this.form.addControl('function', new FormControl());
-    this.form.addControl('role', new FormControl());
+    this.form.addControl('function', new UntypedFormControl());
+    this.form.addControl('role', new UntypedFormControl());
     this.form.removeControl('name');
     this.form.addControl(
       'userType',
-      new FormControl(USER_TYPE.ADMIN.VALUE, [Validators.required])
+      new UntypedFormControl(USER_TYPE.ADMIN.VALUE, [Validators.required])
     );
   }
 

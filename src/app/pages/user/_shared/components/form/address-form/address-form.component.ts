@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { AbstractControl, FormControl, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormControl, Validators } from '@angular/forms';
 import { Select, Store } from '@ngxs/store';
 import {
   AddressState,
@@ -20,9 +20,9 @@ import { CustomToastrService } from 'src/app/services/helper/custom-toastr.servi
   styleUrls: ['./address-form.component.scss'],
 })
 export class AddressFormComponent implements OnDestroy, OnInit {
-  @Input() address: AbstractControl | null = new FormControl();
-  @Input() addressState: AbstractControl | null = new FormControl();
-  @Input() addressMunicipality: AbstractControl | null = new FormControl();
+  @Input() address: AbstractControl | null = new UntypedFormControl();
+  @Input() addressState: AbstractControl | null = new UntypedFormControl();
+  @Input() addressMunicipality: AbstractControl | null = new UntypedFormControl();
 
   // -- Address State --
   @Select(AddressState.states) states$: Observable<Statal[]>;
@@ -37,7 +37,7 @@ export class AddressFormComponent implements OnDestroy, OnInit {
   addressMunicipalitySelected: string;
 
   // -- Mode Create or edit --
-  control: AbstractControl = new FormControl(null, [Validators.required]); // <-- To create or edit
+  control: AbstractControl = new UntypedFormControl(null, [Validators.required]); // <-- To create or edit
   isEditionMode = false; // <-- Edition = 'true' or selector = 'false'
   isFormOn =
     FORM_MODALITY.CREATE.value ||

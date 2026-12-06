@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { BaseTable, TableActions } from 'src/app/_helpers/base-table';
 import { SliderMedia } from 'src/app/_models/learning.model';
 import { Select, Store } from '@ngxs/store';
@@ -32,10 +32,10 @@ export class GeneralMediaFormComponent extends BaseTable implements OnDestroy, O
 
   sliderBackUp: SliderMedia; // <-- To backup value
 
-  formMedia: FormGroup = new FormGroup({
-    url: new FormControl({ value: '', disabled: false }, [Validators.required]),
-    description: new FormControl({ value: '', disabled: false }, [Validators.required, Validators.maxLength(71)]),
-    type: new FormControl({ value: this.options[0].value, disabled: false })
+  formMedia: UntypedFormGroup = new UntypedFormGroup({
+    url: new UntypedFormControl({ value: '', disabled: false }, [Validators.required]),
+    description: new UntypedFormControl({ value: '', disabled: false }, [Validators.required, Validators.maxLength(71)]),
+    type: new UntypedFormControl({ value: this.options[0].value, disabled: false })
   });
 
   constructor(

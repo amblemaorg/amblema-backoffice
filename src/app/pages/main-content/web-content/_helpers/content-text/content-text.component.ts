@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder } from '@angular/forms';
 
 @Component({
   selector: 'app-content-text',
@@ -13,7 +13,7 @@ export class ContentTextComponent implements OnInit {
   @Input() aulaActiva?: number;
 
   @Input() data: any = {}; // <-- To update
-  @Input() form: FormGroup;
+  @Input() form: UntypedFormGroup;
 
   ngOnInit(): void {
     if (this.data) {
@@ -21,5 +21,5 @@ export class ContentTextComponent implements OnInit {
     }
   }
 
-  constructor(private formBuilder: FormBuilder) {}
+  constructor(private formBuilder: UntypedFormBuilder) {}
 }

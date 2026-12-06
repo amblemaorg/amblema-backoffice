@@ -13,7 +13,7 @@ import {
 } from 'src/app/store/web-content/web-home.action';
 import { Observable, Subscription } from 'rxjs';
 import { WebHome } from 'src/app/_models/web/web-home.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { Slider } from 'src/app/_models/web/slider.model';
 import { Testimonial } from 'src/app/_models/web/testimonial.model';
 import { WebHomeService } from 'src/app/services/web-content/web-home.service';
@@ -34,12 +34,12 @@ export class HomeComponent implements OnInit, OnDestroy {
   testimonials: Testimonial[];
 
   // Text area content
-  form: FormGroup = new FormGroup({
-    aboutUsText: new FormControl(''),
-    environmentText: new FormControl(''),
-    readingText: new FormControl(''),
-    mathText: new FormControl(''),
-    aulaActivaText: new FormControl('')
+  form: UntypedFormGroup = new UntypedFormGroup({
+    aboutUsText: new UntypedFormControl(''),
+    environmentText: new UntypedFormControl(''),
+    readingText: new UntypedFormControl(''),
+    mathText: new UntypedFormControl(''),
+    aulaActivaText: new UntypedFormControl('')
   });
 
   constructor(

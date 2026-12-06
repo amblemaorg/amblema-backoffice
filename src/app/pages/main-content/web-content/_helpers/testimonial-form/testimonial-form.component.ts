@@ -1,8 +1,8 @@
 import { Component, OnInit, Input, Output, EventEmitter, OnDestroy } from '@angular/core';
 import {
-  FormBuilder,
-  FormGroup,
-  FormControl,
+  UntypedFormBuilder,
+  UntypedFormGroup,
+  UntypedFormControl,
   Validators,
 } from '@angular/forms';
 import { BaseTable, TableActions } from 'src/app/_helpers/base-table';
@@ -27,25 +27,25 @@ export class TestimonialFormComponent extends BaseTable
 
   subscription: Subscription;
 
-  form: FormGroup;
+  form: UntypedFormGroup;
   submitted = false;
   MODE = this.ACTION.CREATE;
   oldTestimonials: Testimonial; // <-- For update testimonials array
 
   constructor(
     private toast: CustomToastrService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
 
     protected modalService?: BsModalService
   ) {
     super('form-testimonial');
 
     this.form = this.formBuilder.group({
-      image: new FormControl('', [Validators.required]),
-      firstName: new FormControl(),
-      lastName: new FormControl(),
-      function: new FormControl(),
-      description: new FormControl('', [Validators.required]),
+      image: new UntypedFormControl('', [Validators.required]),
+      firstName: new UntypedFormControl(),
+      lastName: new UntypedFormControl(),
+      function: new UntypedFormControl(),
+      description: new UntypedFormControl('', [Validators.required]),
     });
 
     this.settings.actions.custom = [

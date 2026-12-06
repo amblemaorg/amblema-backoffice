@@ -8,10 +8,10 @@ import {
   AfterViewInit,
 } from '@angular/core';
 import {
-  FormGroup,
-  FormControl,
+  UntypedFormGroup,
+  UntypedFormControl,
   Validators,
-  FormBuilder,
+  UntypedFormBuilder,
 } from '@angular/forms';
 import { ACTION } from '../../../../../_helpers/text-content/text-crud';
 import { Store } from '@ngxs/store';
@@ -38,7 +38,7 @@ export class BlogFormComponent implements OnInit, OnChanges {
   ACTION = ACTION;
 
   submitted = false;
-  formBlog: FormGroup;
+  formBlog: UntypedFormGroup;
   showProgress = false;
   oldPost: Post;
 
@@ -69,16 +69,16 @@ export class BlogFormComponent implements OnInit, OnChanges {
     private helper: Utility,
     private blogService: BlogService,
     private toast: CustomToastrService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private store: Store
   ) {
     this.formBlog = this.formBuilder.group({
-      title: new FormControl(' ', [Validators.required]),
-      tag: new FormControl('Ambiente', [Validators.required]),
-      image: new FormControl('', [Validators.required]),
-      image2: new FormControl('', [Validators.required]),
-      status: new FormControl('Publicado', [Validators.required]),
-      text: new FormControl('', [Validators.required]),
+      title: new UntypedFormControl(' ', [Validators.required]),
+      tag: new UntypedFormControl('Ambiente', [Validators.required]),
+      image: new UntypedFormControl('', [Validators.required]),
+      image2: new UntypedFormControl('', [Validators.required]),
+      status: new UntypedFormControl('Publicado', [Validators.required]),
+      text: new UntypedFormControl('', [Validators.required]),
     }); // <-- Form Blog to create edit
   }
 

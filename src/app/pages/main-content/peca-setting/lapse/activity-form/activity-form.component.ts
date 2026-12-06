@@ -10,7 +10,7 @@ import { CustomToastrService } from 'src/app/services/helper/custom-toastr.servi
 import { LapseActivityState } from 'src/app/store/lapse-activities.action';
 import { Observable, Subscription } from 'rxjs';
 import { Activity } from 'src/app/_models/lapse-activities.model';
-import { FormControl, Validators, FormGroup } from '@angular/forms';
+import { UntypedFormControl, Validators, UntypedFormGroup } from '@angular/forms';
 import { STATUS } from 'src/app/_helpers/convention/status';
 import { VIDEO_PATTERN } from 'src/app/pages/_components/form-components/shared/constant/validation-patterns-list';
 import { LapseActivitiesService } from 'src/app/services/lapse-activities.service';
@@ -39,8 +39,8 @@ export class ActivityFormComponent
   @Input() id: string;
 
   public canEdit = new AuthService().isAllowed(ALL_ACTIONS.ACTIVITY_EDIT);
-  formStandard: FormGroup;
-  formCoin: FormGroup;
+  formStandard: UntypedFormGroup;
+  formCoin: UntypedFormGroup;
 
   readonly DEVNAME_STANDARD = {
     INITIAL_WORKSHOP: 'initialworkshop',
@@ -72,8 +72,8 @@ export class ActivityFormComponent
     super(store, toastr);
 
     // Toggles
-    this.form.addControl('status', new FormControl(false));
-    this.form.addControl('description', new FormControl(null));
+    this.form.addControl('status', new UntypedFormControl(false));
+    this.form.addControl('description', new UntypedFormControl(null));
 
     this.subscription = this.activity$.subscribe((response: any) => {
       this.data = response;
@@ -253,62 +253,62 @@ export class ActivityFormComponent
 
   createForm(id: string) {
     if (id === this.DEVNAME_STANDARD.INITIAL_WORKSHOP) {
-      this.formStandard = new FormGroup({
-        agreementFile: new FormControl(null, [Validators.required]),
-        teachersMeetingFile: new FormControl(null, [Validators.required]),
-        agreementDescription: new FormControl(null, [Validators.required]),
-        planningMeetingFile: new FormControl(null, [Validators.required]),
-        planningMeetingDescription: new FormControl(null, [
+      this.formStandard = new UntypedFormGroup({
+        agreementFile: new UntypedFormControl(null, [Validators.required]),
+        teachersMeetingFile: new UntypedFormControl(null, [Validators.required]),
+        agreementDescription: new UntypedFormControl(null, [Validators.required]),
+        planningMeetingFile: new UntypedFormControl(null, [Validators.required]),
+        planningMeetingDescription: new UntypedFormControl(null, [
           Validators.required,
         ]),
-        teachersMeetingDescription: new FormControl(null, [
+        teachersMeetingDescription: new UntypedFormControl(null, [
           Validators.required,
         ]),
-        description: new FormControl(null, Validators.required),
+        description: new UntypedFormControl(null, Validators.required),
       });
     } else if (id === this.DEVNAME_STANDARD.AMBLE_COINS) {
-      this.formStandard = new FormGroup({
-        teachersMeetingDescription: new FormControl(null, [
+      this.formStandard = new UntypedFormGroup({
+        teachersMeetingDescription: new UntypedFormControl(null, [
           Validators.required,
         ]),
-        teachersMeetingFile: new FormControl(null, [Validators.required]),
-        piggyBankSlider: new FormControl([], [Validators.required]),
-        piggyBankDescription: new FormControl(null, [Validators.required]),
-        description: new FormControl(null, Validators.required),
+        teachersMeetingFile: new UntypedFormControl(null, [Validators.required]),
+        piggyBankSlider: new UntypedFormControl([], [Validators.required]),
+        piggyBankDescription: new UntypedFormControl(null, [Validators.required]),
+        description: new UntypedFormControl(null, Validators.required),
       });
     } else if (id === this.DEVNAME_STANDARD.LAPSE_PLANNING) {
-      this.formStandard = new FormGroup({
-        proposalFundationDescription: new FormControl(null, [
+      this.formStandard = new UntypedFormGroup({
+        proposalFundationDescription: new UntypedFormControl(null, [
           Validators.required,
         ]),
-        proposalFundationFile: new FormControl(null, [Validators.required]),
-        meetingDescription: new FormControl(null, [Validators.required]),
+        proposalFundationFile: new UntypedFormControl(null, [Validators.required]),
+        meetingDescription: new UntypedFormControl(null, [Validators.required]),
       });
     } else if (id === this.DEVNAME_STANDARD.ANNUAL_PREPARATION) {
-      this.formStandard = new FormGroup({
-        step4Description: new FormControl(null, [Validators.required]),
-        step3Description: new FormControl(null, [Validators.required]),
-        step2Description: new FormControl(null, [Validators.required]),
-        step1Description: new FormControl(null, [Validators.required]),
+      this.formStandard = new UntypedFormGroup({
+        step4Description: new UntypedFormControl(null, [Validators.required]),
+        step3Description: new UntypedFormControl(null, [Validators.required]),
+        step2Description: new UntypedFormControl(null, [Validators.required]),
+        step1Description: new UntypedFormControl(null, [Validators.required]),
       });
     } else if (id === this.DEVNAME_STANDARD.ANNUAL_CONVENTION) {
-      this.formStandard = new FormGroup({
-        checklist: new FormControl(null, [Validators.required]),
-        description: new FormControl(null, [Validators.required]),
+      this.formStandard = new UntypedFormGroup({
+        checklist: new UntypedFormControl(null, [Validators.required]),
+        description: new UntypedFormControl(null, [Validators.required]),
       });
     } else if (
       id === this.DEVNAME_STANDARD.MATH_OLYMPIC ||
       id === this.DEVNAME_STANDARD.READING_OLYMPICS
     ) {
-      this.formStandard = new FormGroup({
-        date: new FormControl(null, [Validators.required]),
-        description: new FormControl(null, [Validators.required]),
-        file: new FormControl(null, [Validators.required]),
-        webDescription: new FormControl(null, [Validators.required]),
+      this.formStandard = new UntypedFormGroup({
+        date: new UntypedFormControl(null, [Validators.required]),
+        description: new UntypedFormControl(null, [Validators.required]),
+        file: new UntypedFormControl(null, [Validators.required]),
+        webDescription: new UntypedFormControl(null, [Validators.required]),
       });
     } else if (id === this.DEVNAME_STANDARD.SPECIAL_SPAN_ACTIVITY) {
-      this.formStandard = new FormGroup({
-        description: new FormControl(null, [Validators.required]),
+      this.formStandard = new UntypedFormGroup({
+        description: new UntypedFormControl(null, [Validators.required]),
       });
     }
   }

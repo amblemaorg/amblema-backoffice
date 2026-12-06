@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { OlympicsHistoryService } from 'src/app/services/olympics-history.service';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 
@@ -10,11 +10,11 @@ import { CustomToastrService } from 'src/app/services/helper/custom-toastr.servi
 })
 export class OlympicsHistoryComponent implements OnInit {
 
-  form: FormGroup;
+  form: UntypedFormGroup;
   loading = false;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private olympicsHistoryService: OlympicsHistoryService,
     private toastr: CustomToastrService
   ) {

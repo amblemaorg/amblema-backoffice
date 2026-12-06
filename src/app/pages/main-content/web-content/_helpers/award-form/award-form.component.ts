@@ -1,9 +1,9 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Award } from 'src/app/_models/web/web-about.model';
 import {
-  FormGroup,
-  FormBuilder,
-  FormControl,
+  UntypedFormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
   Validators,
 } from '@angular/forms';
 import { BaseTable, TableActions } from 'src/app/_helpers/base-table';
@@ -25,26 +25,26 @@ export class AwardFormComponent extends BaseTable implements TableActions {
 
   subscription: Subscription;
 
-  form: FormGroup;
+  form: UntypedFormGroup;
   submitted = false;
   MODE = this.ACTION.CREATE;
   oldAward: Award;
 
   constructor(
     private toast: CustomToastrService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
 
     protected modalService?: BsModalService
   ) {
     super('form-awards');
 
     this.form = this.formBuilder.group({
-      image: new FormControl('', [Validators.required]),
-      image2: new FormControl('', [Validators.required]),
-      image3: new FormControl('', [Validators.required]),
-      title: new FormControl('', [Validators.required]),
-      description: new FormControl('', [Validators.required]),
-      description2: new FormControl('', [Validators.required]),
+      image: new UntypedFormControl('', [Validators.required]),
+      image2: new UntypedFormControl('', [Validators.required]),
+      image3: new UntypedFormControl('', [Validators.required]),
+      title: new UntypedFormControl('', [Validators.required]),
+      description: new UntypedFormControl('', [Validators.required]),
+      description2: new UntypedFormControl('', [Validators.required]),
     });
 
     this.settings.pager.perPage = 5;

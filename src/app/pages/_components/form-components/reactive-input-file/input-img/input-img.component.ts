@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
-import { AbstractControl, FormControl } from '@angular/forms';
+import { AbstractControl, UntypedFormControl } from '@angular/forms';
 import { ImageHelper, IMAGE_MAX_SIDE } from 'src/app/_helpers/image.helper';
 
 @Component({
@@ -41,7 +41,7 @@ import { ImageHelper, IMAGE_MAX_SIDE } from 'src/app/_helpers/image.helper';
   styleUrls: ['./input-img.component.scss'],
 })
 export class InputImgComponent implements OnInit {
-  @Input() control: AbstractControl | null = new FormControl();
+  @Input() control: AbstractControl | null = new UntypedFormControl();
   @Input() align: string | null = 'center';
   @Input() url: string | null = null;
   @Input() id: string | null = String(Math.random());

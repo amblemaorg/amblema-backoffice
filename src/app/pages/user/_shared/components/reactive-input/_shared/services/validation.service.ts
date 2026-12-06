@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AbstractControl, FormGroup, FormArray } from '@angular/forms';
+import { AbstractControl, UntypedFormGroup, UntypedFormArray } from '@angular/forms';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +13,7 @@ export class ValidationService {
     form.markAsDirty({ onlySelf: true });
     form.markAsTouched({ onlySelf: true });
 
-    if (form instanceof FormArray || form instanceof FormGroup) {
+    if (form instanceof UntypedFormArray || form instanceof UntypedFormGroup) {
       Object.values(form.controls).forEach(this.markAllFormFieldsAsTouched);
     }
   }

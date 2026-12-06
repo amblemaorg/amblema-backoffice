@@ -1,4 +1,4 @@
-import { ValidatorFn, FormControl } from '@angular/forms';
+import { ValidatorFn, UntypedFormControl } from '@angular/forms';
 
 export class FileValidator {
 
@@ -47,7 +47,7 @@ export class FileValidator {
     }
 
     private static fileValidation(validatorFn: (File) => null | object): ValidatorFn {
-        return (formControl: FormControl) => {
+        return (formControl: UntypedFormControl) => {
             if (!formControl.value) {
                 return null;
             }

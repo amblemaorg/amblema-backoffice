@@ -1,10 +1,10 @@
 import { Component, Input, OnChanges, OnDestroy, OnInit } from '@angular/core';
 import { ACTION } from 'src/app/_helpers/text-content/text-crud';
 import {
-  FormGroup,
-  FormBuilder,
+  UntypedFormGroup,
+  UntypedFormBuilder,
   Validators,
-  FormControl,
+  UntypedFormControl,
 } from '@angular/forms';
 import { ProjectService } from 'src/app/services/project.service';
 import { Project } from 'src/app/_models/project.model';
@@ -35,7 +35,7 @@ export class ProjectFormComponent implements OnChanges, OnInit, OnDestroy {
   ];
 
   title: string;
-  form: FormGroup;
+  form: UntypedFormGroup;
   submitted = false;
 
   oldProject: Project;
@@ -48,13 +48,13 @@ export class ProjectFormComponent implements OnChanges, OnInit, OnDestroy {
     private store: Store,
     private toastr: CustomToastrService,
     private projectService: ProjectService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {
     this.form = this.fb.group({
-      sponsor: new FormControl(null),
-      school: new FormControl(null),
-      coordinator: new FormControl(null),
-      phase: new FormControl('1'),
+      sponsor: new UntypedFormControl(null),
+      school: new UntypedFormControl(null),
+      coordinator: new UntypedFormControl(null),
+      phase: new UntypedFormControl('1'),
     });
   }
 

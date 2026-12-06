@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { ACTION } from 'src/app/_helpers/text-content/text-crud';
-import { AbstractControl, FormControl } from '@angular/forms';
+import { AbstractControl, UntypedFormControl } from '@angular/forms';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { DialogConfirmationComponent } from 'src/app/pages/_components/shared/dialog/dialog-confirmation/dialog-confirmation.component';
@@ -28,7 +28,7 @@ export class ListItemsComponent implements OnInit {
   ACTION = ACTION;
   ID_ITEM: number;
 
-  control: AbstractControl | null = new FormControl();
+  control: AbstractControl | null = new UntypedFormControl();
 
   constructor(
     private toastr: CustomToastrService,

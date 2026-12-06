@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { AbstractControl, FormControl, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormControl, Validators } from '@angular/forms';
 import { NUMBER_PATTERN } from '../../../components/reactive-input/_shared/validation-patterns';
 import { DOCUMENT_TYPE } from './document-type-values';
 
@@ -9,8 +9,8 @@ import { DOCUMENT_TYPE } from './document-type-values';
   styleUrls: ['./identity-card.component.scss'],
 })
 export class IdentityCardComponent implements OnInit {
-  @Input() cardType: AbstractControl | null = new FormControl();
-  @Input() cardId: AbstractControl | null = new FormControl();
+  @Input() cardType: AbstractControl | null = new UntypedFormControl();
+  @Input() cardId: AbstractControl | null = new UntypedFormControl();
 
   public msg: string; // <-- Pattern message
   public tooltipMsg: string;

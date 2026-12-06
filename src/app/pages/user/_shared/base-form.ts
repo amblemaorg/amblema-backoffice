@@ -1,7 +1,7 @@
 import { Input, Output, EventEmitter, OnChanges, Directive } from '@angular/core';
 import { MESSAGES } from '../../_components/form-components/shared/constant/validation-messages-list';
 import { ACTION } from '../../../_helpers/text-content/text-crud';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 
 @Directive()
 export abstract class BaseForm implements OnChanges {
@@ -12,16 +12,16 @@ export abstract class BaseForm implements OnChanges {
      */
 
     // General form
-    form: FormGroup = new FormGroup({
-        firstName: new FormControl(),
-        name: new FormControl(),
-        email: new FormControl(),
-        phone: new FormControl(),
-        password: new FormControl(),
-        status: new FormControl(),
-        addressState: new FormControl(),
-        addressMunicipality: new FormControl(),
-        address: new FormControl('', [Validators.required]) // Custom control
+    form: UntypedFormGroup = new UntypedFormGroup({
+        firstName: new UntypedFormControl(),
+        name: new UntypedFormControl(),
+        email: new UntypedFormControl(),
+        phone: new UntypedFormControl(),
+        password: new UntypedFormControl(),
+        status: new UntypedFormControl(),
+        addressState: new UntypedFormControl(),
+        addressMunicipality: new UntypedFormControl(),
+        address: new UntypedFormControl('', [Validators.required]) // Custom control
     });
 
     // Behavior form

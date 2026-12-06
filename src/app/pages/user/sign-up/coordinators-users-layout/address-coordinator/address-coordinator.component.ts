@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { AbstractControl, FormControl } from '@angular/forms';
+import { AbstractControl, UntypedFormControl } from '@angular/forms';
 import { FormLocalAddressAbstractComponent } from 'src/app/pages/_components/form-components/forms/form-local-address/form-local-address.abstract.component';
 
 @Component({
@@ -23,6 +23,6 @@ import { FormLocalAddressAbstractComponent } from 'src/app/pages/_components/for
   ],
 })
 export class AddressCoordinatorComponent extends FormLocalAddressAbstractComponent {
-  @Input() addressHome: AbstractControl | null = new FormControl();
-  @Input() addressCity: AbstractControl | null = new FormControl();
+  @Input() addressHome: AbstractControl | null = new UntypedFormControl();
+  @Input() addressCity: AbstractControl | null = new UntypedFormControl();
 }

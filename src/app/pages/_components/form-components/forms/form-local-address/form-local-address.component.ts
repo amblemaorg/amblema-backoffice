@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { AddressService, DataMunicipality } from 'src/app/services/address.service';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
@@ -30,7 +30,7 @@ export class FormLocalAddressComponent extends FormLocalAddressAbstractComponent
 
   /** view and edition mode */
   modality: Modality = 'view';
-  municipalityInput = new FormControl('');
+  municipalityInput = new UntypedFormControl('');
 
   subscription = new Subscription();
 

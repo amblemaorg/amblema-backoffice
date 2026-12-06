@@ -11,7 +11,7 @@ import {
 import { Observable, Subscription } from 'rxjs';
 import { WebCoordinator } from 'src/app/_models/web/web-coordinator.model';
 import { Testimonial } from 'src/app/_models/web/testimonial.model';
-import { FormGroup, FormControl, Validators, FormArray } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators, UntypedFormArray } from '@angular/forms';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 import { WebCoordinatorService } from 'src/app/services/web-content/web-coordinator.service';
 import { HttpEvent, HttpEventType } from '@angular/common/http';
@@ -30,9 +30,9 @@ export class CoordinatorsComponent implements OnInit, OnDestroy {
   submitted = false;
   showProgress = false;
 
-  steps = new FormArray([]);
-  form: FormGroup = new FormGroup({
-    backgroundImage: new FormControl('', [Validators.required]),
+  steps = new UntypedFormArray([]);
+  form: UntypedFormGroup = new UntypedFormGroup({
+    backgroundImage: new UntypedFormControl('', [Validators.required]),
   });
 
   constructor(
@@ -44,7 +44,7 @@ export class CoordinatorsComponent implements OnInit, OnDestroy {
     this.store.dispatch(new GetWebCoordinator());
 
     for (let index = 0; index < 7; index++) {
-      this.steps.push(new FormControl(''));
+      this.steps.push(new UntypedFormControl(''));
     }
 
     this.form.addControl('steps', this.steps);

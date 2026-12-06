@@ -15,7 +15,7 @@ import {
   DeleteSchoolLevel,
   UpdateSchoolLevel,
 } from 'src/app/store/environmental-project.action';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { DialogConfirmationComponent } from 'src/app/pages/_components/shared/dialog/dialog-confirmation/dialog-confirmation.component';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { AuthService } from 'src/app/services/user/auth.service';
@@ -37,7 +37,7 @@ export class LevelsFormComponent implements OnInit, OnDestroy {
   @Input() index: number; // <-- Index level
   @Input() options: any[];
 
-  form: FormGroup;
+  form: UntypedFormGroup;
 
   public canEdit = new AuthService().isAllowed(
     ALL_ACTIONS.ENVIRONMENTAL_PROJECT_EDIT
@@ -59,9 +59,9 @@ export class LevelsFormComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    this.form = new FormGroup({
-      week: new FormControl(),
-      duration: new FormControl(),
+    this.form = new UntypedFormGroup({
+      week: new UntypedFormControl(),
+      duration: new UntypedFormControl(),
     });
 
     // -- Set the value to the form --

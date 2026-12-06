@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output, OnDestroy, OnChanges, OnInit } from '@angular/core';
 import { ACTION } from '../../../../../_helpers/text-content/text-crud';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { ValidationService } from 'src/app/pages/_components/form-components/shared/services/validation.service';
 import { STATUS } from 'src/app/_helpers/convention/status';
 import { PermissionService } from 'src/app/services/permission.service';
@@ -32,9 +32,9 @@ export class RolesFormComponent implements OnDestroy, OnChanges, OnInit {
   role: Role; // <-- To update the data
 
 
-  formRole: FormGroup = new FormGroup({
-    role: new FormControl('', [Validators.required]),
-    status: new FormControl(STATUS.ACTIVE.VALUE, [Validators.required])
+  formRole: UntypedFormGroup = new UntypedFormGroup({
+    role: new UntypedFormControl('', [Validators.required]),
+    status: new UntypedFormControl(STATUS.ACTIVE.VALUE, [Validators.required])
   });
 
   constructor(

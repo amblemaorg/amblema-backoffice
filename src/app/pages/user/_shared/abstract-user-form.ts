@@ -1,4 +1,4 @@
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import {
   CYRILLIC_PATTERN,
   NUMBER_PATTERN,
@@ -16,7 +16,7 @@ export abstract class UserForm extends AddressForm {
   public emailMessage = `El correo electrónico no corresponde a un formato correcto`;
   public phoneMessage = `Número telefónico inválido, ingrese sólo números`;
 
-  public form: FormGroup;
+  public form: UntypedFormGroup;
   public formModality = FORM_MODALITY;
 
   public mode: string; // <-- Save the mode when change
@@ -27,20 +27,20 @@ export abstract class UserForm extends AddressForm {
 
   constructor(  ) {
     super();
-    this.form = new FormGroup({
+    this.form = new UntypedFormGroup({
       ...this.addressForm.controls,
-      name: new FormControl(),
-      email: new FormControl(null, [
+      name: new UntypedFormControl(),
+      email: new UntypedFormControl(null, [
         Validators.required,
         Validators.pattern(EMAIL_PATTERN),
       ]),
-      password: new FormControl(null, [
+      password: new UntypedFormControl(null, [
         Validators.required,
         Validators.minLength(8),
         Validators.maxLength(8),
       ]),
-      role: new FormControl(null, [Validators.required]),
-      status: new FormControl('1', [Validators.required]),
+      role: new UntypedFormControl(null, [Validators.required]),
+      status: new UntypedFormControl('1', [Validators.required]),
     });
   }
 
@@ -88,27 +88,27 @@ export abstract class UserAdminForm extends UserForm {
   constructor() {
     super();
     // -- Add attr admin --
-    this.form = new FormGroup({
+    this.form = new UntypedFormGroup({
       ...this.form.controls,
-      firstName: new FormControl(null, [
+      firstName: new UntypedFormControl(null, [
         Validators.required,
         Validators.pattern(CYRILLIC_PATTERN),
       ]),
-      lastName: new FormControl(null, [
+      lastName: new UntypedFormControl(null, [
         Validators.required,
         Validators.pattern(CYRILLIC_PATTERN),
       ]),
-      cardType: new FormControl('1', [Validators.required]),
-      cardId: new FormControl(null), // <-- Other component update the validation
-      phone: new FormControl(null, [
+      cardType: new UntypedFormControl('1', [Validators.required]),
+      cardId: new UntypedFormControl(null), // <-- Other component update the validation
+      phone: new UntypedFormControl(null, [
         Validators.required,
         Validators.pattern(NUMBER_PATTERN),
       ]),
-      function: new FormControl(null, [
+      function: new UntypedFormControl(null, [
         Validators.required,
         Validators.pattern(CYRILLIC_PATTERN),
       ]),
-      userType: new FormControl( USER_TYPE.ADMIN.VALUE ),
+      userType: new UntypedFormControl( USER_TYPE.ADMIN.VALUE ),
     });
   }
 }

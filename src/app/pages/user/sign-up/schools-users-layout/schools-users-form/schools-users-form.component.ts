@@ -1,9 +1,9 @@
 import { Component, OnInit, OnChanges, OnDestroy } from '@angular/core';
 import {
-  FormControl,
+  UntypedFormControl,
   Validators,
-  FormGroup,
-  FormBuilder,
+  UntypedFormGroup,
+  UntypedFormBuilder,
   ValidationErrors,
   AbstractControl,
 } from '@angular/forms';
@@ -64,13 +64,13 @@ export class SchoolsUsersFormComponent
 
   showProgress = false;
 
-  form: FormGroup;
+  form: UntypedFormGroup;
 
   coordinate: Coordinate = { latitude: null, longitude: null };
 
   constructor(
     private toastr: CustomToastrService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private store: Store,
     private schoolUserService: SchoolUserService,
     private validationService: ValidationService
@@ -83,75 +83,75 @@ export class SchoolsUsersFormComponent
     this.form.controls.name.setValidators([Validators.required]);
 
     // Data school
-    this.form.addControl('image', new FormControl(null));
-    this.form.addControl('code', new FormControl('', [Validators.required, CodeValidator.cannotContainSpace]));
-    this.form.addControl('role', new FormControl());
+    this.form.addControl('image', new UntypedFormControl(null));
+    this.form.addControl('code', new UntypedFormControl('', [Validators.required, CodeValidator.cannotContainSpace]));
+    this.form.addControl('role', new UntypedFormControl());
 
     // Data address
     this.form.addControl(
       'addressCity',
-      new FormControl('', [Validators.required])
+      new UntypedFormControl('', [Validators.required])
     );
     this.form.addControl(
       'addressZoneType',
-      new FormControl(null, [Validators.required])
+      new UntypedFormControl(null, [Validators.required])
     );
     this.form.addControl(
       'addressZone',
-      new FormControl(null, [Validators.required])
+      new UntypedFormControl(null, [Validators.required])
     );
 
     // Data principal
-    this.form.addControl('principalFirstName', new FormControl(''));
-    this.form.addControl('principalLastName', new FormControl(''));
-    this.form.addControl('principalEmail', new FormControl(''));
-    this.form.addControl('principalPhone', new FormControl(''));
+    this.form.addControl('principalFirstName', new UntypedFormControl(''));
+    this.form.addControl('principalLastName', new UntypedFormControl(''));
+    this.form.addControl('principalEmail', new UntypedFormControl(''));
+    this.form.addControl('principalPhone', new UntypedFormControl(''));
 
     // Data sub principal
     this.form.addControl(
       'subPrincipalFirstName',
-      new FormControl(null, [Validators.pattern(NORMAL_TEXT_PATTERN)])
+      new UntypedFormControl(null, [Validators.pattern(NORMAL_TEXT_PATTERN)])
     );
     this.form.addControl(
       'subPrincipalLastName',
-      new FormControl(null, [Validators.pattern(NORMAL_TEXT_PATTERN)])
+      new UntypedFormControl(null, [Validators.pattern(NORMAL_TEXT_PATTERN)])
     );
     this.form.addControl(
       'subPrincipalEmail',
-      new FormControl(null, [Validators.pattern(EMAIL_PATTERN)])
+      new UntypedFormControl(null, [Validators.pattern(EMAIL_PATTERN)])
     );
     this.form.addControl(
       'subPrincipalPhone',
-      new FormControl(null, [Validators.pattern(NUMBER_PATTERN)])
+      new UntypedFormControl(null, [Validators.pattern(NUMBER_PATTERN)])
     );
 
     // Data extra school
     this.form.addControl(
       'nTeachers',
-      new FormControl(null, [Validators.pattern(NUMBER_PATTERN)])
+      new UntypedFormControl(null, [Validators.pattern(NUMBER_PATTERN)])
     );
     this.form.addControl(
       'nAdministrativeStaff',
-      new FormControl(null, [Validators.pattern(NUMBER_PATTERN)])
+      new UntypedFormControl(null, [Validators.pattern(NUMBER_PATTERN)])
     );
     this.form.addControl(
       'nLaborStaff',
-      new FormControl(null, [Validators.pattern(NUMBER_PATTERN)])
+      new UntypedFormControl(null, [Validators.pattern(NUMBER_PATTERN)])
     );
     this.form.addControl(
       'nStudents',
-      new FormControl(null, [Validators.pattern(NUMBER_PATTERN)])
+      new UntypedFormControl(null, [Validators.pattern(NUMBER_PATTERN)])
     );
     this.form.addControl(
       'nGrades',
-      new FormControl(null, [Validators.pattern(NUMBER_PATTERN)])
+      new UntypedFormControl(null, [Validators.pattern(NUMBER_PATTERN)])
     );
     this.form.addControl(
       'nSections',
-      new FormControl(null, [Validators.pattern(NUMBER_PATTERN)])
+      new UntypedFormControl(null, [Validators.pattern(NUMBER_PATTERN)])
     );
-    this.form.addControl('schoolShift', new FormControl());
-    this.form.addControl('schoolType', new FormControl());
+    this.form.addControl('schoolShift', new UntypedFormControl());
+    this.form.addControl('schoolType', new UntypedFormControl());
 
     this.form.updateValueAndValidity();
   }

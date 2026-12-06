@@ -2,7 +2,7 @@ import { Component, OnInit, OnChanges } from '@angular/core';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 import { FormSliderComponent } from 'src/app/pages/_components/form-components/forms/form-slider/form-slider.component';
 import { DomSanitizer, EventManager } from '@angular/platform-browser';
-import { FormBuilder } from '@angular/forms';
+import { UntypedFormBuilder } from '@angular/forms';
 import { DialogConfirmationComponent } from 'src/app/pages/_components/shared/dialog/dialog-confirmation/dialog-confirmation.component';
 import { BsModalService } from 'ngx-bootstrap/modal';
 
@@ -16,7 +16,7 @@ export class SliderStandardComponent extends FormSliderComponent
   constructor(
     public toastr: CustomToastrService,
     public sanitizer: DomSanitizer,
-    public formBuilder: FormBuilder,
+    public formBuilder: UntypedFormBuilder,
 
     public modalServiceX: BsModalService,
   ) {

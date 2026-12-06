@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, OnChanges } from "@angular/core";
 import { AbtractStepForm } from "../abstract.step.form";
 import { Store, Select } from "@ngxs/store";
-import { FormControl, Validators } from "@angular/forms";
+import { UntypedFormControl, Validators } from "@angular/forms";
 import { LearningState, SetLearningOne } from "src/app/store/learning.action";
 import { Observable, Subscription } from "rxjs";
 import { Learning } from "src/app/_models/learning.model";
@@ -41,10 +41,10 @@ export class GeneralFormComponent
     // Add new controls
     this.form.addControl(
       "duration",
-      new FormControl("", [Validators.required])
+      new UntypedFormControl("", [Validators.required])
     );
-    this.form.addControl("objectives", new FormControl(null));
-    this.form.addControl("priority", new FormControl(null));
+    this.form.addControl("objectives", new UntypedFormControl(null));
+    this.form.addControl("priority", new UntypedFormControl(null));
 
     // Fill data form, register in stage
     this.subscription = this.data$.subscribe((response) => {

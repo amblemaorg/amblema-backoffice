@@ -3,7 +3,7 @@ import { Select, Store } from '@ngxs/store';
 import { GetSchoolUsersCompact, SchoolUserState } from 'src/app/store/user/school-user.action';
 import { Observable } from 'rxjs';
 import { SchoolUser } from 'src/app/_models/user/school.model';
-import { AbstractControl, FormControl } from '@angular/forms';
+import { AbstractControl, UntypedFormControl } from '@angular/forms';
 import { ProjectState } from 'src/app/store/project.action';
 import { Project } from 'src/app/_models/project.model';
 import { ACTION } from 'src/app/_helpers/text-content/text-crud';
@@ -16,7 +16,7 @@ import { ACTION } from 'src/app/_helpers/text-content/text-crud';
 export class SelectSchoolComponent implements OnInit, OnChanges {
   @Select(SchoolUserState.schoolUsersCompact) schoolUsers$: Observable<SchoolUser[]>;
   @Select(ProjectState.project) project$: Observable<Project>;
-  @Input() control: AbstractControl | null = new FormControl();
+  @Input() control: AbstractControl | null = new UntypedFormControl();
   @Input() submitted: boolean;
   @Input() mode: string;
 

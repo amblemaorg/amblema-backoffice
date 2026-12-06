@@ -30,6 +30,7 @@ import { DialogModule } from "./pages/_components/shared/dialog/dialog.module";
 import { ThemeService } from "ng2-charts";
 import { ServiceWorkerModule } from "@angular/service-worker";
 import { environment } from "../environments/environment";
+import { NgxsModule } from "@ngxs/store";
 
 registerLocaleData(localeVe, "es-VE");
 
@@ -48,6 +49,14 @@ registerLocaleData(localeVe, "es-VE");
         NbToastrModule.forRoot(),
         NbMenuModule.forRoot(),
         ModalModule.forRoot(),
+        // NGXS 3.8+ resolves its root config in the root injector: forRoot must live here.
+        // States are registered lazily with forFeature in PagesModule.
+        NgxsModule.forRoot([], {
+            compatibility: {
+                strictContentSecurityPolicy: true,
+            },
+            developmentMode: !environment.production,
+        }),
         DialogModule,
         ServiceWorkerModule.register("ngsw-worker.js", {
             enabled: environment.production,

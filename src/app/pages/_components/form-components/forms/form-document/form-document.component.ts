@@ -1,6 +1,6 @@
 import { Component, Input, AfterViewInit, OnChanges } from '@angular/core';
 import { AbstractReactive } from '../../abstract-reactive';
-import { AbstractControl, FormControl, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormControl, Validators } from '@angular/forms';
 import { Utility } from 'src/app/_helpers/utility';
 
 @Component({
@@ -34,7 +34,7 @@ import { Utility } from 'src/app/_helpers/utility';
 })
 export class FormDocumentComponent extends AbstractReactive
   implements OnChanges, AfterViewInit {
-  @Input() controlSelect: AbstractControl | null = new FormControl();
+  @Input() controlSelect: AbstractControl | null = new UntypedFormControl();
   @Input() onlyCompany: boolean | null = false;
   @Input() mode: string | null = '';
 

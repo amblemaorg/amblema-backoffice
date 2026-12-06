@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, Output, EventEmitter, OnChanges, OnDestroy } from '@angular/core';
 import { BaseTable } from 'src/app/_helpers/base-table';
-import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Slider } from 'src/app/_models/web/slider.model';
 import { IMAGE_MAX_SIDE } from 'src/app/_helpers/image.helper';
@@ -30,14 +30,14 @@ export class FormSliderComponent extends BaseTable implements OnInit, OnDestroy 
 
   subscription: Subscription;
 
-  public form: FormGroup;
+  public form: UntypedFormGroup;
   public MODE = this.ACTION.CREATE;
   public oldSlider: Slider; // <-- For update slider
 
   constructor(
     public taostr: CustomToastrService,
     public sanitizer: DomSanitizer,
-    public formBuilder: FormBuilder,
+    public formBuilder: UntypedFormBuilder,
 
     public modalService?: BsModalService, ) {
     super('form-slider');
@@ -70,8 +70,8 @@ export class FormSliderComponent extends BaseTable implements OnInit, OnDestroy 
 
   ngOnInit(): void {
     this.form = this.formBuilder.group({
-      image: new FormControl('', [Validators.required]),
-      description: new FormControl('', this.descriptionRequired
+      image: new UntypedFormControl('', [Validators.required]),
+      description: new UntypedFormControl('', this.descriptionRequired
         ? [Validators.required, Validators.maxLength(this.descriptionMax)]
         : [Validators.maxLength(this.descriptionMax)])
     });

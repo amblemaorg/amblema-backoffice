@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { BaseTable, TableActions } from 'src/app/_helpers/base-table';
-import { FormGroup, FormControl, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Video } from 'src/app/_models/media.model';
 
 @Component({
@@ -10,7 +10,7 @@ import { Video } from 'src/app/_models/media.model';
 })
 export class FormVideoComponent extends BaseTable implements TableActions {
 
-  @Input() form: FormGroup;
+  @Input() form: UntypedFormGroup;
   @Input() videos: Video[];
 
   @Output() sendvideos = new EventEmitter<Video[]>();
@@ -18,12 +18,12 @@ export class FormVideoComponent extends BaseTable implements TableActions {
   idVideo: any;
   MODE = this.ACTION.CREATE;
 
-  constructor(private bf: FormBuilder) {
+  constructor(private bf: UntypedFormBuilder) {
     super('form-video');
 
     this.form = this.bf.group({
-      url: new FormControl('', [Validators.required]),
-      description: new FormControl('', [Validators.required])
+      url: new UntypedFormControl('', [Validators.required]),
+      description: new UntypedFormControl('', [Validators.required])
     });
 
     // Chage button actions

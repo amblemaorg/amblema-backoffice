@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, ɵConsole } from '@angular/core';
 import { Step } from 'src/app/_models/step.model';
-import { FormControl, Validators } from '@angular/forms';
+import { UntypedFormControl, Validators } from '@angular/forms';
 import { STATUS } from 'src/app/_helpers/convention/status';
 import { StepsFormComponent } from 'src/app/pages/main-content/steps/steps-form/steps-form.component';
 import { StepService } from 'src/app/services/step.service';
@@ -38,8 +38,8 @@ export class FormSimpleStepComponent
     super(stores, toastrService);
 
     // Add new control status toggle and file2
-    this.form.addControl('status', new FormControl(false));
-    this.form.addControl('file2', new FormControl(null));
+    this.form.addControl('status', new UntypedFormControl(false));
+    this.form.addControl('file2', new UntypedFormControl(null));
   }
 
   async ngOnInit() {

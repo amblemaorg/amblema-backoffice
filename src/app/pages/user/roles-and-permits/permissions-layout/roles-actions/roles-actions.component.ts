@@ -5,7 +5,7 @@ import { BaseTable } from 'src/app/_helpers/base-table';
 import { Select, Store } from '@ngxs/store';
 import { Observable, Subscription } from 'rxjs';
 import { Role, Permission, ActionRole } from 'src/app/_models/permission.model';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { RolesState, SelectedRole, UpdateActions } from 'src/app/store/role.action';
 
 @Component({
@@ -41,7 +41,7 @@ export class RolesActionsComponent extends BaseTable
 
   MODE = ACTION.EDIT;
   role: any = {}; // <-- To update only the rol
-  control: FormControl = new FormControl(); // <-- Get control from rol selector
+  control: UntypedFormControl = new UntypedFormControl(); // <-- Get control from rol selector
 
   constructor(private store: Store, private sanitizer: DomSanitizer) {
     super('form-role-action');

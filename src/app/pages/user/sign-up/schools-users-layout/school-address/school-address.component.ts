@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { AbstractControl, FormControl } from '@angular/forms';
+import { AbstractControl, UntypedFormControl } from '@angular/forms';
 import { FormLocalAddressAbstractComponent } from 'src/app/pages/_components/form-components/forms/form-local-address/form-local-address.abstract.component';
 @Component({
   selector: 'app-school-address',
@@ -22,9 +22,9 @@ import { FormLocalAddressAbstractComponent } from 'src/app/pages/_components/for
 })
 
 export class SchooladdressComponent extends FormLocalAddressAbstractComponent {
-  @Input() addressCity: AbstractControl | null = new FormControl();
-  @Input() addressZoneType: AbstractControl | null = new FormControl();
-  @Input() addressZone: AbstractControl | null = new FormControl();
+  @Input() addressCity: AbstractControl | null = new UntypedFormControl();
+  @Input() addressZoneType: AbstractControl | null = new UntypedFormControl();
+  @Input() addressZone: AbstractControl | null = new UntypedFormControl();
 
   zoneType = [
     { value: '1', label: 'Sector' },

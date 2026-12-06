@@ -52,14 +52,13 @@ import { NotificationState } from "../store/notification/notification.action";
 import { SchoolYearEnrolledState } from "../store/_enrolled/school-year-enrolled.action";
 import { GeneralEnrolledState } from "../store/_enrolled/enrolled.action";
 import { AddressState } from "../store/_address/address.action";
-import { environment } from "src/environments/environment";
 import { ActivityStrategyState } from "../store/activity-strategy.action";
 import { SharedModule } from "./_components/shared/shared.module";
 @NgModule({
   declarations: [PagesComponent, HeaderComponent],
   imports: [
     // -- NGXS --
-    NgxsModule.forRoot(
+    NgxsModule.forFeature(
       [
         /* Auth */
         RolesState,
@@ -97,14 +96,7 @@ import { SharedModule } from "./_components/shared/shared.module";
 
         AddressState,
         ActivityStrategyState,
-      ],
-
-      {
-        compatibility: {
-          strictContentSecurityPolicy: true,
-        },
-        developmentMode: !environment.production,
-      }
+      ]
     ),
     // NgxsStoragePluginModule.forRoot({
 

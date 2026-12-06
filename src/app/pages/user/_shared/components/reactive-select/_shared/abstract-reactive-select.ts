@@ -1,7 +1,7 @@
 import { Input, Directive } from '@angular/core';
-import { AbstractControl, FormControl } from '@angular/forms';
+import { AbstractControl, UntypedFormControl } from '@angular/forms';
 
 @Directive()
 export abstract class AbstractReactiveSelect {
-  @Input() control: AbstractControl | null = new FormControl();
+  @Input() control: AbstractControl | null = new UntypedFormControl();
 }

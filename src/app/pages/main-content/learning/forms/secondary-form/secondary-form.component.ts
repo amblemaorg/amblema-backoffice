@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { Store, Select } from '@ngxs/store';
 import { LearningState, SetLearningTwo } from 'src/app/store/learning.action';
 import { Observable, Subscription } from 'rxjs';
@@ -15,9 +15,9 @@ export class SecondaryFormComponent implements OnInit, OnDestroy {
   @Select(LearningState.learning) data$: Observable<Learning>;
   subscription: Subscription;
 
-  form: FormGroup = new FormGroup({
-    secondaryTitle: new FormControl('', [Validators.required, Validators.maxLength(140)]),
-    secondaryDescription: new FormControl('', [Validators.required, Validators.maxLength(4970)])
+  form: UntypedFormGroup = new UntypedFormGroup({
+    secondaryTitle: new UntypedFormControl('', [Validators.required, Validators.maxLength(140)]),
+    secondaryDescription: new UntypedFormControl('', [Validators.required, Validators.maxLength(4970)])
   });
 
   constructor(

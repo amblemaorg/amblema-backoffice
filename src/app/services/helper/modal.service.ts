@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {
-  FormGroup,
+  UntypedFormGroup,
 } from '@angular/forms';
 
 declare var $: any;
@@ -20,7 +20,7 @@ export class ModalService {
   public close(id: string): void {
     $(`#${id}`).modal('hide');
   }
-  public open2( id: string, form:FormGroup): void {
+  public open2( id: string, form:UntypedFormGroup): void {
     $(`#${id}`).modal('show');
 
   }

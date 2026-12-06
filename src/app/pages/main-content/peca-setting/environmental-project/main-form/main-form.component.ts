@@ -15,7 +15,7 @@ import {
   EnvironmentalProjectState,
   SetGeneralObjective,
 } from 'src/app/store/environmental-project.action';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { Subscription, Observable } from 'rxjs';
 import { take } from 'rxjs/operators';
 import { EnvironmentalProjectService } from 'src/app/services/environmental-project.service';
@@ -45,13 +45,13 @@ export class MainFormComponent implements OnInit, OnDestroy, AfterViewInit {
 
   option = this.options[0].value;
 
-  form: FormGroup = new FormGroup({
-    name: new FormControl(null, [Validators.required]),
-    description: new FormControl(null, [ Validators.required])
+  form: UntypedFormGroup = new UntypedFormGroup({
+    name: new UntypedFormControl(null, [Validators.required]),
+    description: new UntypedFormControl(null, [ Validators.required])
   });
 
-  formGeneralObjective: FormGroup = new FormGroup({
-    generalObjective: new FormControl(null),
+  formGeneralObjective: UntypedFormGroup = new UntypedFormGroup({
+    generalObjective: new UntypedFormControl(null),
   });
 
   submitted = false;

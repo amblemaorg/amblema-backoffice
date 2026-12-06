@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter } from "@angular/core";
-import { AbstractControl, FormControl } from "@angular/forms";
+import { AbstractControl, UntypedFormControl } from "@angular/forms";
 import { LapseActivitiesService } from "src/app/services/lapse-activities.service";
 import { ViewCell } from "angular2-smart-table";
 import { CustomToastrService } from "src/app/services/helper/custom-toastr.service";
@@ -24,7 +24,7 @@ export class SpecialToggleComponent implements ViewCell, OnInit {
 
   @Output() save: EventEmitter<any> = new EventEmitter();
 
-  control: AbstractControl | null = new FormControl();
+  control: AbstractControl | null = new UntypedFormControl();
 
   constructor(
     private menuSetUp: MenuSetUp,

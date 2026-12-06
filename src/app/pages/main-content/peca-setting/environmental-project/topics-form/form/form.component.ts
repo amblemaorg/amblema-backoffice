@@ -13,7 +13,7 @@ import {
   UpdateTopic,
 } from 'src/app/store/environmental-project.action';
 import { Level, Lapse } from 'src/app/_models/environmental-project.model';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { Observable, Subscription } from 'rxjs';
 import { EnvironmentalProjectService } from 'src/app/services/environmental-project.service';
 import { take } from 'rxjs/operators';
@@ -56,8 +56,8 @@ export class FormComponent implements OnInit, OnDestroy {
   optionsSelected: any[] = [];
 
   // -- Forms --
-  form: FormGroup = new FormGroup({
-    name: new FormControl(null),
+  form: UntypedFormGroup = new UntypedFormGroup({
+    name: new UntypedFormControl(null),
   });
 
   EnvironmentalProjectService;

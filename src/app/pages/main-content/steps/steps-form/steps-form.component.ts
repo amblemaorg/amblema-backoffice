@@ -1,8 +1,8 @@
 import { Component, OnInit, Input, OnDestroy, Injector } from '@angular/core';
 import {
-  FormGroup,
-  FormBuilder,
-  FormControl,
+  UntypedFormGroup,
+  UntypedFormBuilder,
+  UntypedFormControl,
   Validators,
 } from '@angular/forms';
 import { ACTION } from 'src/app/_helpers/text-content/text-crud';
@@ -37,21 +37,21 @@ export class StepsFormComponent implements OnInit, OnDestroy {
   showProgress = false;
   subscription: Subscription;
 
-  public form: FormGroup = new FormGroup({
-    name: new FormControl(null, [Validators.required]),
-    approvalType: new FormControl(null, [Validators.required]),
-    hasText: new FormControl(false),
-    text: new FormControl(null),
-    hasDate: new FormControl(false),
-    hasFile: new FormControl(false),
-    file: new FormControl(null),
-    file2: new FormControl(null),
-    hasVideo: new FormControl(false),
-    video: new FormControl(null),
-    hasChecklist: new FormControl(false),
-    checklist: new FormControl(null),
-    hasUpload: new FormControl(false),
-    order: new FormControl(null),
+  public form: UntypedFormGroup = new UntypedFormGroup({
+    name: new UntypedFormControl(null, [Validators.required]),
+    approvalType: new UntypedFormControl(null, [Validators.required]),
+    hasText: new UntypedFormControl(false),
+    text: new UntypedFormControl(null),
+    hasDate: new UntypedFormControl(false),
+    hasFile: new UntypedFormControl(false),
+    file: new UntypedFormControl(null),
+    file2: new UntypedFormControl(null),
+    hasVideo: new UntypedFormControl(false),
+    video: new UntypedFormControl(null),
+    hasChecklist: new UntypedFormControl(false),
+    checklist: new UntypedFormControl(null),
+    hasUpload: new UntypedFormControl(false),
+    order: new UntypedFormControl(null),
   });
 
   public submitted = false;
@@ -70,7 +70,7 @@ export class StepsFormComponent implements OnInit, OnDestroy {
     public store?: Store,
     public toastr?: CustomToastrService,
     public stepService?: StepService,
-    public fb?: FormBuilder,
+    public fb?: UntypedFormBuilder,
     public modalServicesBs?: BsModalService,
     private injector?: Injector
   ) {

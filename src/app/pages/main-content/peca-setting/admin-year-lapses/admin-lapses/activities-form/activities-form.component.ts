@@ -3,7 +3,7 @@ import {
   OnInit,
   Input,
 } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 import { StepsFormComponent } from 'src/app/pages/main-content/steps/steps-form/steps-form.component';
 import { Store } from '@ngxs/store';
@@ -32,8 +32,8 @@ export class ActivitiesFormComponent
   }
 
   ngOnInit(): void {
-    this.form.addControl('hasDate', new FormControl(false));
-    this.form.addControl('order', new FormControl(0));
+    this.form.addControl('hasDate', new UntypedFormControl(false));
+    this.form.addControl('order', new UntypedFormControl(0));
     this.APPROVAL_TYPE = [
       ...this.APPROVAL_TYPE,
       { CODE: '5', VALUE: 'No requiere aprobación' },

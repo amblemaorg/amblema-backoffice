@@ -1,5 +1,5 @@
 import { Component, Input, AfterViewInit, OnInit } from '@angular/core';
-import { AbstractControl, FormControl, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormControl, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-type-company',
@@ -8,8 +8,8 @@ import { AbstractControl, FormControl, Validators } from '@angular/forms';
 })
 export class TypeCompanyComponent implements AfterViewInit, OnInit {
 
-  @Input() companyType: AbstractControl | null = new FormControl();
-  @Input() companyOtherType: AbstractControl | null = new FormControl();
+  @Input() companyType: AbstractControl | null = new UntypedFormControl();
+  @Input() companyOtherType: AbstractControl | null = new UntypedFormControl();
 
   @Input() submitted: boolean;
 

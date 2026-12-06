@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { Select, Store } from '@ngxs/store';
 import {
   WebAboutState,
@@ -37,12 +37,12 @@ export class AboutUsComponent implements OnInit, OnDestroy {
   sliders: Slider[];
   awards: Award[];
 
-  form: FormGroup = new FormGroup({
-    aboutUsText: new FormControl(''),
-    environmentText: new FormControl(''),
-    readingText: new FormControl(''),
-    mathText: new FormControl(''),
-    aulaActivaText: new FormControl('')
+  form: UntypedFormGroup = new UntypedFormGroup({
+    aboutUsText: new UntypedFormControl(''),
+    environmentText: new UntypedFormControl(''),
+    readingText: new UntypedFormControl(''),
+    mathText: new UntypedFormControl(''),
+    aulaActivaText: new UntypedFormControl('')
   });
 
   constructor(

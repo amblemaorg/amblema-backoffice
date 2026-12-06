@@ -1,5 +1,5 @@
 import { Input, DoCheck, Directive } from '@angular/core';
-import { AbstractControl, FormControl } from '@angular/forms';
+import { AbstractControl, UntypedFormControl } from '@angular/forms';
 import { MESSAGES } from './shared/constant/validation-messages-list';
 
 @Directive()
@@ -15,7 +15,7 @@ export abstract class AbstractReactive implements DoCheck {
      * 'control' is a reactive form validator/value controller
      *    ---REQUIRED PROPERTY---
      */
-    @Input() control: AbstractControl | null = new FormControl(); // <-- Set form control if null
+    @Input() control: AbstractControl | null = new UntypedFormControl(); // <-- Set form control if null
 
     @Input() label: string | null =  '';
 

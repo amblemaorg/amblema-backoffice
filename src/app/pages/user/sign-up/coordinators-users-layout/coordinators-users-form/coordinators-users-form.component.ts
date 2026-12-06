@@ -1,6 +1,6 @@
 import { Component, OnInit, OnChanges, OnDestroy } from '@angular/core';
 import { ValidationService } from 'src/app/pages/_components/form-components/shared/services/validation.service';
-import { FormControl, Validators } from '@angular/forms';
+import { UntypedFormControl, Validators } from '@angular/forms';
 import { STATUS } from 'src/app/_helpers/convention/status';
 import { DOCUMENT_TYPE } from 'src/app/_helpers/convention/document-type';
 import { USER_TYPE } from 'src/app/_helpers/convention/user-type';
@@ -108,20 +108,20 @@ export class CoordinatorsUsersFormComponent extends DetailsForm implements OnIni
   }
 
   ngOnInit(): void {
-    this.form.addControl('role', new FormControl());
-    this.form.addControl('addressCity', new FormControl('', [Validators.required]));
-    this.form.addControl('addressHome', new FormControl('', [Validators.required]));
-    this.form.addControl('birthdate', new FormControl('', [Validators.required]));
-    this.form.addControl('homePhone', new FormControl('', [Validators.required]));
-    this.form.addControl('addressHome', new FormControl('', [Validators.required]));
-    this.form.addControl('gender', new FormControl('', [Validators.required]));
+    this.form.addControl('role', new UntypedFormControl());
+    this.form.addControl('addressCity', new UntypedFormControl('', [Validators.required]));
+    this.form.addControl('addressHome', new UntypedFormControl('', [Validators.required]));
+    this.form.addControl('birthdate', new UntypedFormControl('', [Validators.required]));
+    this.form.addControl('homePhone', new UntypedFormControl('', [Validators.required]));
+    this.form.addControl('addressHome', new UntypedFormControl('', [Validators.required]));
+    this.form.addControl('gender', new UntypedFormControl('', [Validators.required]));
 
     // New data no required
-    this.form.addControl('image', new FormControl(null));
-    this.form.addControl('isReferred', new FormControl(false, []));
+    this.form.addControl('image', new UntypedFormControl(null));
+    this.form.addControl('isReferred', new UntypedFormControl(false, []));
     // Free text: backend accepts any string and data from the public form includes dots/commas (e.g. "Lic. ...")
-    this.form.addControl('profession', new FormControl(null));
-    this.form.addControl('referredName', new FormControl(null, []));
+    this.form.addControl('profession', new UntypedFormControl(null));
+    this.form.addControl('referredName', new UntypedFormControl(null, []));
   }
 
 

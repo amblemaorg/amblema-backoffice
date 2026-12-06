@@ -1,9 +1,9 @@
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 
 export abstract class AddressForm {
-  public addressForm: FormGroup = new FormGroup({
-    addressState: new FormControl(null, [Validators.required]),
-    addressMunicipality: new FormControl(null, [Validators.required]),
-    address: new FormControl(null, [Validators.required]),
+  public addressForm: UntypedFormGroup = new UntypedFormGroup({
+    addressState: new UntypedFormControl(null, [Validators.required]),
+    addressMunicipality: new UntypedFormControl(null, [Validators.required]),
+    address: new UntypedFormControl(null, [Validators.required]),
   });
 }

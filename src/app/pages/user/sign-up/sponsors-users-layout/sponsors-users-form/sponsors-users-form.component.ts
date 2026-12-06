@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { ValidationService } from 'src/app/pages/_components/form-components/shared/services/validation.service';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import {
   VIDEO_PATTERN,
   NORMAL_TEXT_PATTERN,
@@ -48,57 +48,57 @@ export class SponsorsUsersFormComponent implements OnChanges, OnDestroy {
 
   ACTION = ACTION;
 
-  form: FormGroup = new FormGroup({
+  form: UntypedFormGroup = new UntypedFormGroup({
     // -- Normal data --
-    name: new FormControl(null, [Validators.required]),
-    email: new FormControl(null, [
+    name: new UntypedFormControl(null, [Validators.required]),
+    email: new UntypedFormControl(null, [
       Validators.required,
       Validators.pattern(EMAIL_PATTERN),
     ]),
-    password: new FormControl(null, [Validators.required]),
-    userType: new FormControl(USER_TYPE.SPONSOR.VALUE),
-    role: new FormControl(null, [Validators.required]),
-    status: new FormControl(),
+    password: new UntypedFormControl(null, [Validators.required]),
+    userType: new UntypedFormControl(USER_TYPE.SPONSOR.VALUE),
+    role: new UntypedFormControl(null, [Validators.required]),
+    status: new UntypedFormControl(),
 
     // -- Company data --
-    image: new FormControl(null),
-    webSite: new FormControl('', [Validators.pattern(VIDEO_PATTERN)]),
-    companyRif: new FormControl(null, [
+    image: new UntypedFormControl(null),
+    webSite: new UntypedFormControl('', [Validators.pattern(VIDEO_PATTERN)]),
+    companyRif: new UntypedFormControl(null, [
       Validators.required,
       Validators.minLength(8),
       Validators.maxLength(9),
     ]),
-    cardType: new FormControl('J'),
-    companyType: new FormControl(null, [Validators.required]),
-    companyOtherType: new FormControl(''),
-    companyPhone: new FormControl(null, [
+    cardType: new UntypedFormControl('J'),
+    companyType: new UntypedFormControl(null, [Validators.required]),
+    companyOtherType: new UntypedFormControl(''),
+    companyPhone: new UntypedFormControl(null, [
       Validators.required,
       Validators.pattern(NUMBER_PATTERN),
     ]),
 
     // -- Contact data --
-    contactFirstName: new FormControl(null, [
+    contactFirstName: new UntypedFormControl(null, [
       Validators.required,
       Validators.pattern(NORMAL_TEXT_PATTERN),
     ]),
-    contactLastName: new FormControl(null, [
+    contactLastName: new UntypedFormControl(null, [
       Validators.required,
       Validators.pattern(NORMAL_TEXT_PATTERN),
     ]),
-    contactEmail: new FormControl(null, [
+    contactEmail: new UntypedFormControl(null, [
       Validators.required,
       Validators.pattern(EMAIL_PATTERN),
     ]),
-    contactPhone: new FormControl(null, [
+    contactPhone: new UntypedFormControl(null, [
       Validators.required,
       Validators.pattern(NUMBER_PATTERN),
     ]),
 
     // -- Address data --
-    addressState: new FormControl(null, [Validators.required]),
-    addressMunicipality: new FormControl(null, [Validators.required]),
-    addressCity: new FormControl(null, [Validators.required]),
-    address: new FormControl(null, [Validators.required]),
+    addressState: new UntypedFormControl(null, [Validators.required]),
+    addressMunicipality: new UntypedFormControl(null, [Validators.required]),
+    addressCity: new UntypedFormControl(null, [Validators.required]),
+    address: new UntypedFormControl(null, [Validators.required]),
   });
 
   constructor(

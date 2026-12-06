@@ -3,7 +3,7 @@ import { Select } from '@ngxs/store';
 import { LearningState } from 'src/app/store/learning.action';
 import { Observable, Subscription } from 'rxjs';
 import { Learning } from 'src/app/_models/learning.model';
-import { AbstractControl, FormControl } from '@angular/forms';
+import { AbstractControl, UntypedFormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-dropdown-priority',
@@ -14,7 +14,7 @@ export class DropdownPriorityComponent implements OnInit, OnDestroy {
 
   @Select(LearningState.learnings) data$: Observable<Learning[]>;
   @Select(LearningState.learning) learning: Observable<Learning>;
-  @Input() control: AbstractControl | null = new FormControl();
+  @Input() control: AbstractControl | null = new UntypedFormControl();
   subscription: Subscription;
 
   data = [];

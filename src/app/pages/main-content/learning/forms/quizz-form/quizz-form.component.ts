@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, Output, EventEmitter } from '@angular/core';
 import { TableActions, BaseTable } from 'src/app/_helpers/base-table';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { Select, Store } from '@ngxs/store';
 import { LearningState, SetQuizze, UpdateQuizze, DeleteQuizze } from 'src/app/store/learning.action';
 import { Observable, Subscription } from 'rxjs';
@@ -30,13 +30,13 @@ export class QuizzFormComponent extends BaseTable implements OnInit, OnDestroy, 
     { value: 'optionD', label: 'Opción D' },
   ];
 
-  form: FormGroup = new FormGroup({
-    question: new FormControl('', [Validators.required]),
-    optionA: new FormControl('', [Validators.required]),
-    optionB: new FormControl('', [Validators.required]),
-    optionC: new FormControl('', [Validators.required]),
-    optionD: new FormControl('', [Validators.required]),
-    correctOption: new FormControl(this.anwers[0].value, [Validators.required])
+  form: UntypedFormGroup = new UntypedFormGroup({
+    question: new UntypedFormControl('', [Validators.required]),
+    optionA: new UntypedFormControl('', [Validators.required]),
+    optionB: new UntypedFormControl('', [Validators.required]),
+    optionC: new UntypedFormControl('', [Validators.required]),
+    optionD: new UntypedFormControl('', [Validators.required]),
+    correctOption: new UntypedFormControl(this.anwers[0].value, [Validators.required])
   });
   submitted = false;
 

@@ -19,7 +19,7 @@ import { StepperContentComponent } from "./stepper-content/stepper-content.compo
 import { GeneralFormComponent } from "./forms/general-form/general-form.component";
 import { GeneralMediaFormComponent } from "./forms/general-media-form/general-media-form.component";
 import { SecondaryFormComponent } from "./forms/secondary-form/secondary-form.component";
-import { NgxMaskModule } from "ngx-mask";
+import { NgxMaskDirective, provideNgxMask } from "ngx-mask";
 import { SecondaryMediaFormComponent } from "./forms/secondary-media-form/secondary-media-form.component";
 import { QuizzFormComponent } from "./forms/quizz-form/quizz-form.component";
 import { ReactiveTextAreaModule } from "../../_components/form-components/reactive-text-area/reactive-text-area.module";
@@ -61,7 +61,7 @@ import { TextareaEditorModule } from "../../_components/form-components/textarea
     Angular2SmartTableModule,
     NbStepperModule,
     NbIconModule,
-    NgxMaskModule.forRoot(),
+    NgxMaskDirective,
     NbInputModule,
     NbRadioModule,
     ModalModule,
@@ -85,5 +85,6 @@ import { TextareaEditorModule } from "../../_components/form-components/textarea
     //PipeModule
     PipesModule,
   ],
+  providers: [provideNgxMask()],
 })
 export class LearningModule {}

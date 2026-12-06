@@ -26,6 +26,7 @@ empresa, meta de lectura), se recarga y se comprueba el valor guardado.
 | `requests-validation-confirmation.spec.ts` | validación de información (aprobar coordinador, rechazar padrino) y confirmación de AmbLeMa (aprobar, rechazar) | `validate-info-{approve,reject}`, `amblema-confirmation-{approve,reject}` |
 | `content.spec.ts` | meta de lectura de cuarto grado (PECA); guardado de la home web (textos, diapositiva con imagen y testimonio) | `goals-save`, `web-home-save` |
 | `peca-activities.spec.ts` | fecha de las olimpíadas matemáticas del lapso 1 (cuerpo `multipart/form-data`) | `math-olympics-date` |
+| `learning.spec.ts` | duración (máscara `00:00` de `ngx-mask`) del módulo de aprendizaje de prioridad 1, pasando por el stepper con un vídeo; fija los dos PUT que envía hoy el frontal (bug conocido de `onSaveAll`) | `learning-module-duration` |
 
 Soporte: `session.ts` (comprobaciones previas, resiembra e inicio de sesión),
 `run-guard.ts` (reporter que detecta si el proyecto comparte la ejecución con otros),

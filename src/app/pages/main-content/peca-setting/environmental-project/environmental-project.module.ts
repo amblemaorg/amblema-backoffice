@@ -22,7 +22,7 @@ import { ListItemsComponent } from './list-items/list-items.component';
 import { FormComponent } from './topics-form/form/form.component';
 import { LevelsFormComponent } from './levels-form/levels-form.component';
 import { ReactiveDatepickerModule } from 'src/app/pages/_components/form-components/reactive-datepicker/reactive-datepicker.module';
-import { NgxMaskModule } from 'ngx-mask';
+import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { ProgressModule } from 'src/app/pages/_components/shared/progress/progress.module';
 import { ReactiveTextAreaModule } from 'src/app/pages/_components/form-components/reactive-text-area/reactive-text-area.module';
@@ -53,11 +53,12 @@ import { ReactiveTextAreaModule } from 'src/app/pages/_components/form-component
     NgSelectModule,
     ProgressModule,
     NbTooltipModule,
-    NgxMaskModule.forRoot(),
+    NgxMaskDirective,
     NbAccordionModule,
     NbListModule,
     NbIconModule,
     EnvironmentalProjectRoutingModule
-  ]
+  ],
+  providers: [provideNgxMask()]
 })
 export class EnvironmentalProjectModule { }

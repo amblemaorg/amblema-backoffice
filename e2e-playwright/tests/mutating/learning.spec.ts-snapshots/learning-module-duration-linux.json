@@ -1,0 +1,84 @@
+[
+  {
+    "method": "PUT",
+    "path": "/learningmodules/<id:1>",
+    "status": 200,
+    "body": {
+      "id": "<id:1>",
+      "name": "Método AmbLeMa",
+      "title": "Conoce el método AmbLeMa",
+      "description": "Módulo de formación QA: Conoce el método AmbLeMa",
+      "secondaryTitle": "Objetivos del módulo",
+      "secondaryDescription": "Contenido de prueba.",
+      "objectives": [
+        "Comprender método amblema"
+      ],
+      "slider": [
+        {
+          "url": "https://example.invalid/learning-qa.mp4",
+          "description": "Video QA",
+          "type": "Video"
+        }
+      ],
+      "images": [],
+      "duration": "0215",
+      "quizzes": [
+        {
+          "id": "<id:2>",
+          "question": "¿Qué significa AmbLeMa?",
+          "optionA": "Ambiente, Lectura y Matemática",
+          "optionB": "Arte y Música",
+          "optionC": "Ambiente y Lenguaje",
+          "optionD": "Ninguna",
+          "correctOption": "optionA",
+          "createdAt": "<masked>",
+          "updatedAt": "<masked>"
+        }
+      ],
+      "priority": 1,
+      "createdAt": "<masked>",
+      "updatedAt": "<masked>"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/learningmodules/<id:1>",
+    "status": 200,
+    "body": {
+      "id": "<id:1>",
+      "name": "Método AmbLeMa",
+      "title": "Conoce el método AmbLeMa",
+      "description": "Módulo de formación QA: Conoce el método AmbLeMa",
+      "secondaryTitle": "Objetivos del módulo",
+      "secondaryDescription": "Contenido de prueba.",
+      "objectives": [
+        "Comprender método amblema"
+      ],
+      "slider": [
+        {
+          "url": "https://example.invalid/learning-qa.mp4",
+          "description": "Video QA",
+          "type": "2"
+        }
+      ],
+      "images": [],
+      "duration": "0215",
+      "quizzes": [
+        {
+          "id": "<id:2>",
+          "question": "¿Qué significa AmbLeMa?",
+          "optionA": "Ambiente, Lectura y Matemática",
+          "optionB": "Arte y Música",
+          "optionC": "Ambiente y Lenguaje",
+          "optionD": "Ninguna",
+          "correctOption": "optionA",
+          "createdAt": "<masked>",
+          "updatedAt": "<masked>"
+        }
+      ],
+      "priority": 1,
+      "createdAt": "<masked>",
+      "updatedAt": "<masked>"
+    }
+  }
+]

@@ -62,3 +62,26 @@ regeneradas, todas de chart.js 3. Ningún payload de escritura ha cambiado.
   (Caracas, UTC−4); hasta la 7 conservaba la hora del momento. El día no cambia para el
   usuario y se evita que un alta después de las 20:00 de Caracas mande el día siguiente en UTC.
 - **Decisión:** aceptado; referencias regeneradas.
+
+### Fase 3 — Angular 14.3 (sin cambios visuales ni de payload)
+
+- `ngx-bootstrap` 10, `@ng-select/ng-select` 9, `ngx-owl-carousel-o` 14, Nebular 10 y NGXS 3.8:
+  ninguna captura cambia y los 35 payloads de `mutating` siguen idénticos.
+
+### Fase 3 — RxJS 7 y `ngx-quill` 20 (3 referencias regeneradas)
+
+- **Referencias:** `e2e-playwright/tests/navigation.spec.ts-snapshots/content-steps-{sponsor,coordinator,school}-linux.png`.
+- **Antes / después:** `2026-12-01-angular-21-visual-changes/fase3-ngx-quill20-content-steps-coordinator-{antes,despues}.png`.
+- **Cambio:** desaparece un hueco de unos 20 px sobre la barra de herramientas de cada editor
+  (la página de pasos tiene 7 editores: 6044 → 5904 px en padrino). El editor mide lo mismo
+  (barra de 42 px + 250 px de área) y el HTML que guarda no cambia (`mutating` 35/35).
+- **Causa:** la etiqueta vacía que precede al editor (`<label class="label">`, `inline-block`
+  con 8 px de margen inferior) ocupaba su propia línea encima del `quill-editor`
+  (`:host{display:inline-block}`); con `ngx-quill` 20 comparten línea y el hueco desaparece. La
+  plantilla y el estilo del componente son iguales en la 16 y en la 20 (cambia la forma de
+  crear el editor: componente standalone con carga diferida de Quill). No hay changelog en el paquete.
+- **De paso:** el contador de notificaciones de esas tres capturas pasa de 10 a 11. No es un
+  cambio: la seed da 11 desde el plan 2 (solicitud de anuario) y esas referencias eran
+  anteriores; en las demás capturas la diferencia queda dentro de `maxDiffPixels: 50`.
+- **Decisión:** diff visual legítimo de librería, aceptado según la política del spec;
+  referencias regeneradas con doble verificación.

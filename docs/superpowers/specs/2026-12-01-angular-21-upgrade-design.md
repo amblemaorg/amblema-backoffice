@@ -89,6 +89,7 @@ Fidel eligió el enfoque 1 el 2026-12-01.
 | 4 | 15 → 16 → 17 | Desaparece `ngcc`; builder `application` (esbuild) en la 17. | **E2E completo en 17** |
 | 5 | 17 → … → 21 | Saltos restantes. Node 20 o 22 LTS. | Compila; `readonly` por salto |
 | 6 | 21 (cierre) | Docker, scripts de build y despliegue, limpieza de config, README. | **E2E completo, dos veces seguidas** |
+| 6b | 21 (lint) | Corregir los errores de ESLint (113 al cerrar la fase 3; configuración recomendada de `@angular-eslint`) sin cambiar el comportamiento. Aprobada por Fidel el 2026-12-06. Durante los saltos (fases 3 a 5) no se corrigen. | **E2E completo, dos veces seguidas** |
 
 En los saltos sin punto de control completo, como mínimo: `ng build` sin errores y
 `readonly` contra `ng serve`.

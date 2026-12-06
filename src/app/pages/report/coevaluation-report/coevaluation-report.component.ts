@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { NbDialogService } from '@nebular/theme';
 import { Observable, Subscription } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Select, Store } from '@ngxs/store';
@@ -24,6 +25,7 @@ import {
   CoevaluationStatus,
 } from 'src/app/_models/report/coevaluation-report.model';
 import { CoevaluationReportExport } from './coevaluation-report-export.service';
+import { CoevaluationChartDialogComponent } from './coevaluation-chart-dialog/coevaluation-chart-dialog.component';
 
 @Component({
   selector: 'app-coevaluation-report',
@@ -48,7 +50,7 @@ export class CoevaluationReportComponent implements OnInit, OnDestroy {
 
   selectedSchoolYear: SchoolYearEnrolled | null = null;
   selectedSchool: SchoolUser | null = null;
-  selectedState: State | null = null;
+  selectedStates: State[] = [];
   states: State[] = [];
   selectedLevel: CoevaluationLevelCode | null = null;
 
@@ -68,6 +70,7 @@ export class CoevaluationReportComponent implements OnInit, OnDestroy {
     private reportService: CoevaluationReportService,
     private stateService: StateService,
     private exporter: CoevaluationReportExport,
+    private dialogService: NbDialogService,
     private toastr: CustomToastrService
   ) {}
 
@@ -107,7 +110,7 @@ export class CoevaluationReportComponent implements OnInit, OnDestroy {
         this.selectedSchoolYear.id,
         this.selectedSchool ? this.selectedSchool.id : null,
         this.selectedLevel,
-        this.selectedState ? this.selectedState.id : null
+        this.selectedStateIds()
       )
       .subscribe(
         (report) => {
@@ -126,6 +129,18 @@ export class CoevaluationReportComponent implements OnInit, OnDestroy {
 
   hasData(report: CoevaluationReport | null): boolean {
     return !!report && report.bySchool.length > 0;
+  }
+
+  onOpenChart(): void {
+    if (!this.hasData(this.report) || this.loading || this.exporting) {
+      return;
+    }
+    this.dialogService.open(CoevaluationChartDialogComponent, {
+      context: {
+        report: this.report,
+        filtersLabel: this.filtersLabel(),
+      },
+    });
   }
 
   /** Bloquea ambos botones hasta que el archivo se generó y se entregó al navegador (evita doble clic). */
@@ -165,9 +180,21 @@ export class CoevaluationReportComponent implements OnInit, OnDestroy {
     }
   }
 
+  private selectedStateIds(): string | null {
+    return this.selectedStates && this.selectedStates.length
+      ? this.selectedStates.map((s) => s.id).join(',')
+      : null;
+  }
+
   filtersLabel(): string {
     const parts: string[] = [];
-    parts.push(this.selectedState ? `Estado: ${this.selectedState.name}` : 'Todos los estados');
+    if (this.selectedStates && this.selectedStates.length === 1) {
+      parts.push(`Estado: ${this.selectedStates[0].name}`);
+    } else if (this.selectedStates && this.selectedStates.length > 1) {
+      parts.push(`Estados: ${this.selectedStates.map((s) => s.name).join(', ')}`);
+    } else {
+      parts.push('Todos los estados');
+    }
     parts.push(this.selectedSchool ? `Escuela: ${this.selectedSchool.name}` : 'Todas las escuelas');
     const level = this.levelOptions.find((l) => l.code === this.selectedLevel);
     parts.push(level ? `Nivel: ${level.label}` : 'Todos los niveles');

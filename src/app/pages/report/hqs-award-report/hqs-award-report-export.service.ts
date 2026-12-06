@@ -21,7 +21,7 @@ const TITLE = '#2e8aaa';
 const NOTE =
   'Índice Integral = promedio de IAA (base 35 → %), PPM, M2M y 60LM del lapso 3 (tope 100; en ' +
   'PPM/M2M/60LM los grados con índice < 40 tienen peso 0,5). Puntaje Global HQS = 40 % Índice ' +
-  'Integral + 40 % Índice Docentes HQS + 20 % Valoración del Coordinador. Premio (requiere ' +
+  'Integral + 40 % Índice Docentes HQS + 20 % Valoración general de la escuela. Premio (requiere ' +
   'AmbLeMario habilitado): ORO ≥ 80 %, PLATA ≥ 60 %, BRONCE ≥ 40 %.';
 // Mismos colores que las insignias de la pantalla
 const AWARD_COLORS: { [key: string]: string } = {
@@ -299,7 +299,7 @@ export class HqsAwardReportExport {
             '60LM',
             'Índice\nIntegral',
             'Índice\nDocentes HQS',
-            'Val.\nCoord.',
+            'Val. Gral.\nEscuela',
             'Puntaje\nGlobal',
             'Premio',
             'AmbLeMario',
@@ -366,7 +366,7 @@ export class HqsAwardReportExport {
             'Coord.',
             'Índice\nIntegral',
             'Índice\nDocentes HQS',
-            'Val.\nCoord.',
+            'Val. Gral.\nEscuela',
             'Puntaje\nGlobal',
             'Premio',
           ]),
@@ -423,7 +423,7 @@ export class HqsAwardReportExport {
         '60LM',
         'Índice Integral',
         'Índice Docentes HQS',
-        'Valoración Coord.',
+        'Valoración general de la escuela',
         'Puntaje Global',
         'Premio',
         'Falta',
@@ -480,7 +480,7 @@ export class HqsAwardReportExport {
         'Coordinador',
         'Índice Integral',
         'Índice Docentes HQS',
-        'Valoración Coord.',
+        'Valoración general de la escuela',
         'Puntaje Global',
         'Premio',
         'Falta',

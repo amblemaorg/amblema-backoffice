@@ -228,6 +228,10 @@ export const MENU_ITEMS: NbMenuItem[] = [
         link: "/pages/report/coevaluation-report",
       },
       {
+        title: "Valoración general de la escuela",
+        link: "/pages/report/coordinator-evaluation-report",
+      },
+      {
         title: "Premios Escuela HQS",
         link: "/pages/report/hqs-award-report",
       },

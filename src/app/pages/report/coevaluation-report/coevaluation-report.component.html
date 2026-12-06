@@ -14,12 +14,13 @@
         ></ng-select>
       </div>
       <div class="col-12 col-md-6 col-xl-3 form-group">
-        <label class="label">Estado</label>
+        <label class="label">Estados</label>
         <ng-select
           [items]="states"
           bindLabel="name"
+          [multiple]="true"
           placeholder="Todos los estados"
-          [(ngModel)]="selectedState"
+          [(ngModel)]="selectedStates"
         ></ng-select>
       </div>
       <div class="col-12 col-md-6 col-xl-3 form-group">
@@ -64,6 +65,15 @@
           <span class="results-filters">{{ filtersLabel() }}</span>
         </div>
         <div class="results-actions">
+          <button
+            nbButton
+            size="small"
+            [disabled]="exporting || loading"
+            (click)="onOpenChart()"
+          >
+            <span>Ver gráfica</span>
+            <nb-icon icon="pie-chart-outline"></nb-icon>
+          </button>
           <button
             nbButton
             size="small"

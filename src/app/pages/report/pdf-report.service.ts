@@ -7,6 +7,7 @@ pdfMake.vfs = pdfFonts.pdfMake.vfs;
 import { OnInit, Inject, Injectable } from "@angular/core";
 import { DOCUMENT, DatePipe, formatDate } from "@angular/common";
 import { IMAGE } from "./img-base-64";
+import { groupUsersByState } from "./_shared/user-report-state.helper";
 
 @Injectable()
 export class PDFReport implements OnInit {
@@ -60,12 +61,36 @@ export class PDFReport implements OnInit {
    * User report
    */
 
-  async generateUserReport(dataUsers: any) {
+  async generateUserReport(dataUsers: any, groupByState: boolean = false) {
+    const byState = groupByState && ["0", "1", "2", "3"].includes(dataUsers.typeUser);
+    const stateBandColor = "#0b4a5e";
+    const makeStateBand = (text: string, columns: number): any[] => [
+      {
+        text,
+        colSpan: columns,
+        bold: true,
+        fontSize: 12,
+        color: "#FFF",
+        fillColor: stateBandColor,
+        margin: [4, 3, 0, 3],
+      },
+      ...Array.from({ length: columns - 1 }, () => ({})),
+    ];
+    const baseTitle =
+      dataUsers.typeUser === "0"
+        ? "Reporte de Padrinos"
+        : dataUsers.typeUser === "1"
+          ? "Reporte de Coordinadores"
+          : dataUsers.typeUser === "2"
+            ? "Reporte de Escuelas"
+            : "Reporte de Docentes";
+    const reportTitle = byState ? `${baseTitle} por estado` : baseTitle;
+
     const finalReport: any = {
       info: {
-        title: "Reporte de usuarios",
+        title: reportTitle,
         author: "Fundación AmbLeMa",
-        subject: "Reporte de usuarios",
+        subject: reportTitle,
         keywords:
           "Reporte, usuarios, padrino, coordinador, docente, escuela, estudiante",
       },
@@ -103,14 +128,7 @@ export class PDFReport implements OnInit {
         columns: [
           {
             width: "*",
-            text:
-              dataUsers.typeUser === "0"
-                ? "Reporte de Padrinos"
-                : dataUsers.typeUser === "1"
-                  ? "Reporte de Coordinadores"
-                  : dataUsers.typeUser === "2"
-                    ? "Reporte de Escuelas"
-                    : "Reporte de Docentes",
+            text: reportTitle,
             color: "#2e8aaa",
             alignment: "center",
             fontSize: 20,
@@ -121,312 +139,602 @@ export class PDFReport implements OnInit {
       },
     ];
 
+    const pushStateSummary = (groups: { name: string; items: any[] }[], totalCount: number) => {
+      finalReport.content.push(
+        {
+          text: "Resumen por estado",
+          fontSize: 14,
+          bold: true,
+          color: stateBandColor,
+          margin: [0, 15, 0, 8],
+        },
+        {
+          table: {
+            headerRows: 1,
+            widths: ["*", 80],
+            body: [
+              [
+                { ...colorHeaderRow, text: "Estado" },
+                { ...colorHeaderRow, text: "Cantidad", alignment: "center" },
+              ],
+              ...groups.map((g) => [
+                { text: g.name },
+                { text: `${g.items.length}`, alignment: "center" },
+              ]),
+              [
+                { text: "Total", bold: true },
+                { text: `${totalCount}`, alignment: "center", bold: true },
+              ],
+            ],
+          },
+          layout: this.borderCustom,
+          margin: [0, 0, 0, 12],
+        }
+      );
+    };
+
     // -- Type user --
     if (dataUsers.typeUser === "0") {
       // Padrino
-      const sponsorHeaderRecord: any = [
-        { ...colorHeaderRow, text: "N°" },
-        { ...colorHeaderRow, text: "Nombre de la empresa" },
-        { ...colorHeaderRow, text: "RIF" },
-        { ...colorHeaderRow, text: "Correo" },
-        { ...colorHeaderRow, text: "Teléfono" },
-        { ...colorHeaderRow, text: "Estado" },
-        { ...colorHeaderRow, text: "Municipio" },
-        { ...colorHeaderRow, text: "Ciudad" },
-        { ...colorHeaderRow, text: "Escuela(s) que apadrina" },
-        { ...colorHeaderRow, text: "Estatus" },
-      ];
+      if (byState) {
+        const groups = groupUsersByState(dataUsers.users, (u: any) => u.addressState);
+        pushStateSummary(groups, dataUsers.users.length);
+        const widths = ["auto", "16%", "11%", "13%", "11%", "11%", "11%", "18%", "9%"];
+        const headerRow: any[] = [
+          { ...colorHeaderRow, text: "N°" },
+          { ...colorHeaderRow, text: "Nombre de la empresa" },
+          { ...colorHeaderRow, text: "RIF" },
+          { ...colorHeaderRow, text: "Correo" },
+          { ...colorHeaderRow, text: "Teléfono" },
+          { ...colorHeaderRow, text: "Municipio" },
+          { ...colorHeaderRow, text: "Ciudad" },
+          { ...colorHeaderRow, text: "Escuela(s) que apadrina" },
+          { ...colorHeaderRow, text: "Estatus" },
+        ];
+        groups.forEach((g) => {
+          const rows = g.items.map((sponsor: any, idx: number) => [
+            { text: idx + 1 },
+            { text: sponsor.name },
+            { text: sponsor.companyRif },
+            { text: sponsor.email },
+            { text: sponsor.companyPhone },
+            { text: sponsor.addressMunicipality },
+            { text: sponsor.addressCity },
+            { text: sponsor.schools },
+            { text: sponsor.status === "1" ? "Activo" : "Inactivo" },
+          ]);
+          finalReport.content.push({
+            table: {
+              headerRows: 2,
+              widths,
+              body: [makeStateBand(`${g.name} (${g.items.length})`, headerRow.length), headerRow, ...rows],
+            },
+            layout: this.borderCustom,
+            margin: [0, 12, 0, 0],
+          });
+        });
+      } else {
+        const sponsorHeaderRecord: any = [
+          { ...colorHeaderRow, text: "N°" },
+          { ...colorHeaderRow, text: "Nombre de la empresa" },
+          { ...colorHeaderRow, text: "RIF" },
+          { ...colorHeaderRow, text: "Correo" },
+          { ...colorHeaderRow, text: "Teléfono" },
+          { ...colorHeaderRow, text: "Estado" },
+          { ...colorHeaderRow, text: "Municipio" },
+          { ...colorHeaderRow, text: "Ciudad" },
+          { ...colorHeaderRow, text: "Escuela(s) que apadrina" },
+          { ...colorHeaderRow, text: "Estatus" },
+        ];
 
-      const sponsorRecords: any = [];
+        const sponsorRecords: any = [];
 
-      // -- Inser the records
-      dataUsers.users.forEach((sponsor, key) => {
-        sponsorRecords.push([
-          { text: key + 1 },
-          { text: sponsor.name },
-          { text: sponsor.companyRif },
-          { text: sponsor.email },
-          { text: sponsor.companyPhone },
-          { text: sponsor.addressState },
-          { text: sponsor.addressMunicipality },
-          { text: sponsor.addressCity },
-          { text: sponsor.schools },
-          { text: sponsor.status === "1" ? "Activo" : "Inactivo" },
-        ]);
-      });
+        // -- Inser the records
+        dataUsers.users.forEach((sponsor, key) => {
+          sponsorRecords.push([
+            { text: key + 1 },
+            { text: sponsor.name },
+            { text: sponsor.companyRif },
+            { text: sponsor.email },
+            { text: sponsor.companyPhone },
+            { text: sponsor.addressState },
+            { text: sponsor.addressMunicipality },
+            { text: sponsor.addressCity },
+            { text: sponsor.schools },
+            { text: sponsor.status === "1" ? "Activo" : "Inactivo" },
+          ]);
+        });
 
-      sponsorRecords.unshift(sponsorHeaderRecord);
-      finalReport.content.push({
-        table: {
-          widths: [
-            "auto",
-            "11%",
-            "11%",
-            "11%",
-            "11%",
-            "11%",
-            "11%",
-            "11%",
-            "11%",
-            "11%",
-          ],
-          body: sponsorRecords,
+        sponsorRecords.unshift(sponsorHeaderRecord);
+        finalReport.content.push({
+          table: {
+            widths: [
+              "auto",
+              "11%",
+              "11%",
+              "11%",
+              "11%",
+              "11%",
+              "11%",
+              "11%",
+              "11%",
+              "11%",
+            ],
+            body: sponsorRecords,
+            layout: this.borderCustom,
+          },
           layout: this.borderCustom,
-        },
-        layout: this.borderCustom,
-        margin: [0, 25, 0, 30],
-      });
+          margin: [0, 25, 0, 30],
+        });
+      }
     } else if (dataUsers.typeUser === "1") {
       // Coordinador
-      const coordinatorRecords: any = [];
+      if (byState) {
+        const groups = groupUsersByState(dataUsers.users, (u: any) => u.addressState);
+        pushStateSummary(groups, dataUsers.users.length);
+        const widths = [
+          "auto",
+          "7.5%",
+          "7.5%",
+          "9%",
+          "7%",
+          "7%",
+          "7%",
+          "7.5%",
+          "7.5%",
+          "7%",
+          "7.5%",
+          "7.5%",
+          "10%",
+          "6%",
+        ];
+        const headerRow: any[] = [
+          { ...colorHeaderRow, text: "N°" },
+          { ...colorHeaderRow, text: "Nombre" },
+          { ...colorHeaderRow, text: "Apellido" },
+          { ...colorHeaderRow, text: "Correo" },
+          { ...colorHeaderRow, text: "Identidad" },
+          { ...colorHeaderRow, text: "Teléfono Móvil" },
+          { ...colorHeaderRow, text: "Teléfono de habitación" },
+          { ...colorHeaderRow, text: "Municipio" },
+          { ...colorHeaderRow, text: "Calles / carreras" },
+          { ...colorHeaderRow, text: "Casa / Edificio" },
+          { ...colorHeaderRow, text: "AmbLe - Pensum" },
+          { ...colorHeaderRow, text: "Profesión" },
+          { ...colorHeaderRow, text: "Escuelas" },
+          { ...colorHeaderRow, text: "Estatus" },
+        ];
+        groups.forEach((g) => {
+          const rows = g.items.map((coordinator: any, idx: number) => [
+            { text: idx + 1 },
+            { text: coordinator.firstName },
+            { text: coordinator.lastName },
+            { text: coordinator.email },
+            {
+              text:
+                coordinator.cardType === "1"
+                  ? `V-${coordinator.cardId}`
+                  : coordinator.cardType === "2"
+                    ? `J-${coordinator.cardId}`
+                    : `E-${coordinator.cardId}`,
+            },
+            { text: coordinator.phone },
+            { text: coordinator.homePhone },
+            { text: coordinator.addressMunicipality },
+            { text: coordinator.address },
+            { text: coordinator.addressHome },
+            { text: coordinator.instructed ? "Completado" : "Sin completar" },
+            { text: coordinator.profession },
+            { text: coordinator.schools },
+            { text: coordinator.status === "1" ? "Activo" : "Inactivo" },
+          ]);
+          finalReport.content.push({
+            table: {
+              headerRows: 2,
+              widths,
+              body: [makeStateBand(`${g.name} (${g.items.length})`, headerRow.length), headerRow, ...rows],
+            },
+            layout: this.borderCustom,
+            margin: [0, 12, 0, 0],
+          });
+        });
+      } else {
+        const coordinatorRecords: any = [];
 
-      const coordinatorHeaderRecord: any = [
-        { ...colorHeaderRow, text: "N°" },
-        { ...colorHeaderRow, text: "Nombre" },
-        { ...colorHeaderRow, text: "Apellido" },
-        { ...colorHeaderRow, text: "Correo" },
-        { ...colorHeaderRow, text: "Identidad" },
-        { ...colorHeaderRow, text: "Teléfono Móvil" },
-        { ...colorHeaderRow, text: "Teléfono de habitación" },
-        { ...colorHeaderRow, text: "Estado" },
-        { ...colorHeaderRow, text: "Municipio" },
-        { ...colorHeaderRow, text: "Calles / carreras" },
-        { ...colorHeaderRow, text: "Casa / Edificio" },
-        { ...colorHeaderRow, text: "AmbLe - Pensum" },
-        { ...colorHeaderRow, text: "Profesión" },
-        { ...colorHeaderRow, text: "Escuelas" },
-        { ...colorHeaderRow, text: "Estatus" },
-      ];
+        const coordinatorHeaderRecord: any = [
+          { ...colorHeaderRow, text: "N°" },
+          { ...colorHeaderRow, text: "Nombre" },
+          { ...colorHeaderRow, text: "Apellido" },
+          { ...colorHeaderRow, text: "Correo" },
+          { ...colorHeaderRow, text: "Identidad" },
+          { ...colorHeaderRow, text: "Teléfono Móvil" },
+          { ...colorHeaderRow, text: "Teléfono de habitación" },
+          { ...colorHeaderRow, text: "Estado" },
+          { ...colorHeaderRow, text: "Municipio" },
+          { ...colorHeaderRow, text: "Calles / carreras" },
+          { ...colorHeaderRow, text: "Casa / Edificio" },
+          { ...colorHeaderRow, text: "AmbLe - Pensum" },
+          { ...colorHeaderRow, text: "Profesión" },
+          { ...colorHeaderRow, text: "Escuelas" },
+          { ...colorHeaderRow, text: "Estatus" },
+        ];
 
-      // -- Inser the records
-      dataUsers.users.forEach((coordinator, key) => {
-        coordinatorRecords.push([
-          { text: key + 1 },
-          { text: coordinator.firstName },
-          { text: coordinator.lastName },
-          { text: coordinator.email },
-          {
-            text:
-              coordinator.cardType === "1"
-                ? `V-${coordinator.cardId}`
-                : coordinator.cardType === "2"
-                  ? `J-${coordinator.cardId}`
-                  : `E-${coordinator.cardId}`,
+        // -- Inser the records
+        dataUsers.users.forEach((coordinator, key) => {
+          coordinatorRecords.push([
+            { text: key + 1 },
+            { text: coordinator.firstName },
+            { text: coordinator.lastName },
+            { text: coordinator.email },
+            {
+              text:
+                coordinator.cardType === "1"
+                  ? `V-${coordinator.cardId}`
+                  : coordinator.cardType === "2"
+                    ? `J-${coordinator.cardId}`
+                    : `E-${coordinator.cardId}`,
+            },
+            { text: coordinator.phone },
+            { text: coordinator.homePhone },
+            { text: coordinator.addressState },
+            { text: coordinator.addressMunicipality },
+            { text: coordinator.address },
+            { text: coordinator.addressHome },
+            { text: coordinator.instructed ? "Completado" : "Sin completar" },
+            { text: coordinator.profession },
+            { text: coordinator.schools },
+            { text: coordinator.status === "1" ? "Activo" : "Inactivo" },
+          ]);
+        });
+
+        coordinatorRecords.unshift(coordinatorHeaderRecord);
+
+        finalReport.content.push({
+          table: {
+            widths: [
+              "auto",
+              "7%",
+              "7%",
+              "7%",
+              "7%",
+              "7%",
+              "7%",
+              "7%",
+              "7%",
+              "7%",
+              "7%",
+              "7%",
+              "7%",
+              "7%",
+              "7%",
+            ],
+            body: coordinatorRecords,
           },
-          { text: coordinator.phone },
-          { text: coordinator.homePhone },
-          { text: coordinator.addressState },
-          { text: coordinator.addressMunicipality },
-          { text: coordinator.address },
-          { text: coordinator.addressHome },
-          { text: coordinator.instructed ? "Completado" : "Sin completar" },
-          { text: coordinator.profession },
-          { text: coordinator.schools },
-          { text: coordinator.status === "1" ? "Activo" : "Inactivo" },
-        ]);
-      });
-
-      coordinatorRecords.unshift(coordinatorHeaderRecord);
-
-      finalReport.content.push({
-        table: {
-          widths: [
-            "auto",
-            "7%",
-            "7%",
-            "7%",
-            "7%",
-            "7%",
-            "7%",
-            "7%",
-            "7%",
-            "7%",
-            "7%",
-            "7%",
-            "7%",
-            "7%",
-            "7%",
-          ],
-          body: coordinatorRecords,
-        },
-        layout: this.borderCustom,
-        margin: [0, 25, 0, 30],
-      });
+          layout: this.borderCustom,
+          margin: [0, 25, 0, 30],
+        });
+      }
     } else if (dataUsers.typeUser === "2") {
       // Escuela
       finalReport.defaultStyle.fontSize = 7.4;
 
-      const schoolRecords: any = [];
+      if (byState) {
+        const groups = groupUsersByState(dataUsers.users, (u: any) => u.addressState);
+        pushStateSummary(groups, dataUsers.users.length);
+        const widths = [
+          "auto",
+          "10.6%",
+          "5%",
+          "7%",
+          "6.6%",
+          "5.6%",
+          "6.6%",
+          "6.6%",
+          "3%",
+          "6%",
+          "4%",
+          "5%",
+          "3%",
+          "4%",
+          "4%",
+          "5%",
+          "6%",
+          "7%",
+          "5%",
+        ];
+        const headerRow: any[] = [
+          { ...colorHeaderRow, text: "N°" },
+          { ...colorHeaderRow, text: "Nombre" },
+          { ...colorHeaderRow, text: "Código" },
+          { ...colorHeaderRow, text: "Correo" },
+          { ...colorHeaderRow, text: "Teléfono" },
+          { ...colorHeaderRow, text: "Municipio" },
+          { ...colorHeaderRow, text: "Ciudad" },
+          { ...colorHeaderRow, text: "Calles / carreras" },
+          { ...colorHeaderRow, text: "Zona" },
+          { ...colorHeaderRow, text: "Dirección de la zona" },
+          { ...colorHeaderRow, text: "N° de grados" },
+          { ...colorHeaderRow, text: "N° secciones" },
+          { ...colorHeaderRow, text: "N° Admin" },
+          { ...colorHeaderRow, text: "N° Obreros" },
+          { ...colorHeaderRow, text: "N° Docentes" },
+          { ...colorHeaderRow, text: "Mátricula" },
+          { ...colorHeaderRow, text: "Padrino" },
+          { ...colorHeaderRow, text: "Coordinador" },
+          { ...colorHeaderRow, text: "Estatus" },
+        ];
+        groups.forEach((g) => {
+          const rows = g.items.map((school: any, idx: number) => [
+            { text: idx + 1 },
+            { text: school.name },
+            { text: school.code },
+            { text: school.email },
+            { text: school.phone },
+            { text: school.addressMunicipality },
+            { text: school.addressCity },
+            { text: school.address },
+            { text: `${school.addressZoneType}` },
+            { text: school.addressZone },
+            { text: school.nGrades },
+            { text: school.nSections },
+            { text: school.nAdministrativeStaff },
+            { text: school.nLaborStaff },
+            { text: school.nTeachers },
+            { text: school.nStudents },
+            { text: school.sponsor },
+            { text: school.coordinator },
+            { text: school.status === "1" ? "Activo" : "Inactivo" },
+          ]);
+          finalReport.content.push({
+            table: {
+              headerRows: 2,
+              widths,
+              body: [makeStateBand(`${g.name} (${g.items.length})`, headerRow.length), headerRow, ...rows],
+            },
+            layout: this.borderCustom,
+            margin: [0, 12, 0, 0],
+          });
+        });
+      } else {
+        const schoolRecords: any = [];
 
-      const schoolHeaderRecord: any = [
-        { ...colorHeaderRow, text: "N°" },
-        { ...colorHeaderRow, text: "Nombre" },
-        { ...colorHeaderRow, text: "Código" },
-        { ...colorHeaderRow, text: "Correo" },
-        { ...colorHeaderRow, text: "Teléfono" },
-        { ...colorHeaderRow, text: "Estado" },
-        { ...colorHeaderRow, text: "Municipio" },
-        { ...colorHeaderRow, text: "Ciudad" },
-        { ...colorHeaderRow, text: "Calles / carreras" },
-        { ...colorHeaderRow, text: "Zona" },
-        { ...colorHeaderRow, text: "Dirección de la zona" },
-        { ...colorHeaderRow, text: "N° de grados" },
-        { ...colorHeaderRow, text: "N° secciones" },
-        { ...colorHeaderRow, text: "N° Admin" },
-        { ...colorHeaderRow, text: "N° Obreros" },
-        { ...colorHeaderRow, text: "N° Docentes" },
-        { ...colorHeaderRow, text: "Mátricula" },
-        { ...colorHeaderRow, text: "Padrino" },
-        { ...colorHeaderRow, text: "Coordinador" },
-        { ...colorHeaderRow, text: "Estatus" },
-      ];
+        const schoolHeaderRecord: any = [
+          { ...colorHeaderRow, text: "N°" },
+          { ...colorHeaderRow, text: "Nombre" },
+          { ...colorHeaderRow, text: "Código" },
+          { ...colorHeaderRow, text: "Correo" },
+          { ...colorHeaderRow, text: "Teléfono" },
+          { ...colorHeaderRow, text: "Estado" },
+          { ...colorHeaderRow, text: "Municipio" },
+          { ...colorHeaderRow, text: "Ciudad" },
+          { ...colorHeaderRow, text: "Calles / carreras" },
+          { ...colorHeaderRow, text: "Zona" },
+          { ...colorHeaderRow, text: "Dirección de la zona" },
+          { ...colorHeaderRow, text: "N° de grados" },
+          { ...colorHeaderRow, text: "N° secciones" },
+          { ...colorHeaderRow, text: "N° Admin" },
+          { ...colorHeaderRow, text: "N° Obreros" },
+          { ...colorHeaderRow, text: "N° Docentes" },
+          { ...colorHeaderRow, text: "Mátricula" },
+          { ...colorHeaderRow, text: "Padrino" },
+          { ...colorHeaderRow, text: "Coordinador" },
+          { ...colorHeaderRow, text: "Estatus" },
+        ];
 
-      // -- Inser the records
-      dataUsers.users.forEach((school, key) => {
-        schoolRecords.push([
-          { text: key + 1 },
-          { text: school.name },
-          { text: school.code },
-          { text: school.email },
-          { text: school.phone },
-          { text: school.addressState },
-          { text: school.addressMunicipality },
-          { text: school.addressCity },
-          { text: school.address },
-          { text: `${school.addressZoneType}` },
-          { text: school.addressZone },
-          { text: school.nGrades },
-          { text: school.nSections },
-          { text: school.nAdministrativeStaff },
-          { text: school.nLaborStaff },
-          { text: school.nTeachers },
-          { text: school.nStudents },
-          { text: school.sponsor },
-          { text: school.coordinator },
-          { text: school.status === "1" ? "Activo" : "Inactivo" },
-        ]);
-      });
+        // -- Inser the records
+        dataUsers.users.forEach((school, key) => {
+          schoolRecords.push([
+            { text: key + 1 },
+            { text: school.name },
+            { text: school.code },
+            { text: school.email },
+            { text: school.phone },
+            { text: school.addressState },
+            { text: school.addressMunicipality },
+            { text: school.addressCity },
+            { text: school.address },
+            { text: `${school.addressZoneType}` },
+            { text: school.addressZone },
+            { text: school.nGrades },
+            { text: school.nSections },
+            { text: school.nAdministrativeStaff },
+            { text: school.nLaborStaff },
+            { text: school.nTeachers },
+            { text: school.nStudents },
+            { text: school.sponsor },
+            { text: school.coordinator },
+            { text: school.status === "1" ? "Activo" : "Inactivo" },
+          ]);
+        });
 
-      schoolRecords.unshift(schoolHeaderRecord);
+        schoolRecords.unshift(schoolHeaderRecord);
 
-      finalReport.content.push({
-        table: {
-          widths: [
-            "auto",
-            "6.6%",
-            "5%",
-            "6.6%",
-            "6.6%",
-            "5%",
-            "5%",
-            "6.6%",
-            "6.6%",
-            "3%",
-            "6%",
-            "4%",
-            "5%",
-            "3%",
-            "4%",
-            "4%",
-            "5%",
-            "6%",
-            "7%",
-            "5%",
-          ],
-          body: schoolRecords,
-        },
+        finalReport.content.push({
+          table: {
+            widths: [
+              "auto",
+              "6.6%",
+              "5%",
+              "6.6%",
+              "6.6%",
+              "5%",
+              "5%",
+              "6.6%",
+              "6.6%",
+              "3%",
+              "6%",
+              "4%",
+              "5%",
+              "3%",
+              "4%",
+              "4%",
+              "5%",
+              "6%",
+              "7%",
+              "5%",
+            ],
+            body: schoolRecords,
+          },
 
-        layout: this.borderCustom,
-        margin: [0, 25, 0, 30],
-      });
+          layout: this.borderCustom,
+          margin: [0, 25, 0, 30],
+        });
+      }
     } else if (dataUsers.typeUser === "3") {
       // Docente
-      const teacherRecords: any = [];
+      if (byState) {
+        const groups = groupUsersByState(dataUsers.users, (u: any) => u.addressState);
+        pushStateSummary(groups, dataUsers.users.length);
+        const widths = [
+          "auto",
+          "8%",
+          "8%",
+          "7.5%",
+          "6%",
+          "9.5%",
+          "8%",
+          "10.5%",
+          "6.5%",
+          "6.5%",
+          "8.5%",
+          "8.5%",
+          "6.5%",
+          "6%",
+        ];
+        const headerRow: any[] = [
+          { ...colorHeaderRow, text: "N°" },
+          { ...colorHeaderRow, text: "Nombre" },
+          { ...colorHeaderRow, text: "Apellido" },
+          { ...colorHeaderRow, text: "Identificación" },
+          { ...colorHeaderRow, text: "Género" },
+          { ...colorHeaderRow, text: "Correo" },
+          { ...colorHeaderRow, text: "Teléfono" },
+          { ...colorHeaderRow, text: "Escuela" },
+          { ...colorHeaderRow, text: "Municipio" },
+          { ...colorHeaderRow, text: "Ciudad" },
+          { ...colorHeaderRow, text: "Calles / carreras" },
+          { ...colorHeaderRow, text: "Grado de instrucción" },
+          { ...colorHeaderRow, text: "Cargo" },
+          { ...colorHeaderRow, text: "Estatus" },
+        ];
+        groups.forEach((g) => {
+          const rows = g.items.map((teacher: any, idx: number) => [
+            { text: idx + 1 },
+            { text: teacher.firstName },
+            { text: teacher.lastName },
+            {
+              text:
+                teacher.cardType === "1"
+                  ? `V-${teacher.cardId}`
+                  : teacher.cardType === "2"
+                    ? `J-${teacher.cardId}`
+                    : `E-${teacher.cardId}`,
+            },
+            { text: teacher.gender === "1" ? "Femenino" : "Masculino" },
+            { text: teacher.email },
+            { text: teacher.phone },
+            { text: teacher.schoolName },
+            { text: teacher.addressMunicipality },
+            { text: teacher.addressCity },
+            { text: teacher.address },
+            { text: teacher.specialty ? teacher.specialty.name : "" },
+            { text: teacher.workPosition ? teacher.workPosition.name : "" },
+            { text: teacher.status === "1" ? "Activo" : "Inactivo" },
+          ]);
+          finalReport.content.push({
+            table: {
+              headerRows: 2,
+              widths,
+              body: [makeStateBand(`${g.name} (${g.items.length})`, headerRow.length), headerRow, ...rows],
+            },
+            layout: this.borderCustom,
+            margin: [0, 12, 0, 0],
+          });
+        });
+      } else {
+        const teacherRecords: any = [];
 
-      const teacherHeaderRecord: any = [
-        { ...colorHeaderRow, text: "N°" },
+        const teacherHeaderRecord: any = [
+          { ...colorHeaderRow, text: "N°" },
 
-        { ...colorHeaderRow, text: "Nombre" },
-        { ...colorHeaderRow, text: "Apellido" },
-        { ...colorHeaderRow, text: "Identificación" },
-        { ...colorHeaderRow, text: "Género" },
-        { ...colorHeaderRow, text: "Correo" },
-        { ...colorHeaderRow, text: "Teléfono" },
-        { ...colorHeaderRow, text: "Escuela" },
-        { ...colorHeaderRow, text: "Estado" },
-        { ...colorHeaderRow, text: "Municipio" },
-        { ...colorHeaderRow, text: "Ciudad" },
-        { ...colorHeaderRow, text: "Calles / carreras" },
-        { ...colorHeaderRow, text: "Grado de instrucción" },
-        { ...colorHeaderRow, text: "Cargo" },
-        { ...colorHeaderRow, text: "Estatus" },
-      ];
+          { ...colorHeaderRow, text: "Nombre" },
+          { ...colorHeaderRow, text: "Apellido" },
+          { ...colorHeaderRow, text: "Identificación" },
+          { ...colorHeaderRow, text: "Género" },
+          { ...colorHeaderRow, text: "Correo" },
+          { ...colorHeaderRow, text: "Teléfono" },
+          { ...colorHeaderRow, text: "Escuela" },
+          { ...colorHeaderRow, text: "Estado" },
+          { ...colorHeaderRow, text: "Municipio" },
+          { ...colorHeaderRow, text: "Ciudad" },
+          { ...colorHeaderRow, text: "Calles / carreras" },
+          { ...colorHeaderRow, text: "Grado de instrucción" },
+          { ...colorHeaderRow, text: "Cargo" },
+          { ...colorHeaderRow, text: "Estatus" },
+        ];
 
-      // -- Inser the records
-      dataUsers.users.forEach((teacher, key) => {
-        teacherRecords.push([
-          { text: key + 1 },
-          { text: teacher.firstName },
-          { text: teacher.lastName },
-          {
-            text:
-              teacher.cardType === "1"
-                ? `V-${teacher.cardId}`
-                : teacher.cardType === "2"
-                  ? `J-${teacher.cardId}`
-                  : `E-${teacher.cardId}`,
+        // -- Inser the records
+        dataUsers.users.forEach((teacher, key) => {
+          teacherRecords.push([
+            { text: key + 1 },
+            { text: teacher.firstName },
+            { text: teacher.lastName },
+            {
+              text:
+                teacher.cardType === "1"
+                  ? `V-${teacher.cardId}`
+                  : teacher.cardType === "2"
+                    ? `J-${teacher.cardId}`
+                    : `E-${teacher.cardId}`,
+            },
+            { text: teacher.gender === "1" ? "Femenino" : "Masculino" },
+            { text: teacher.email },
+            { text: teacher.phone },
+            { text: teacher.schoolName },
+            { text: teacher.addressState },
+            { text: teacher.addressMunicipality },
+            { text: teacher.addressCity },
+            { text: teacher.address },
+            { text: teacher.specialty.name },
+            { text: teacher.workPosition.name },
+            { text: teacher.status === "1" ? "Activo" : "Inactivo" },
+          ]);
+        });
+
+        teacherRecords.unshift(teacherHeaderRecord);
+
+        finalReport.content.push({
+          table: {
+            widths: [
+              "auto",
+              "7.5%",
+              "7.5%",
+              "7.5%",
+              "6%",
+              "8.9%",
+              "7.9%",
+              "9.2%",
+              "6%",
+              "6%",
+              "6%",
+              "7.5%",
+              "7.5%",
+              "5%",
+              "5%",
+            ],
+            body: teacherRecords,
           },
-          { text: teacher.gender === "1" ? "Femenino" : "Masculino" },
-          { text: teacher.email },
-          { text: teacher.phone },
-          { text: teacher.schoolName },
-          { text: teacher.addressState },
-          { text: teacher.addressMunicipality },
-          { text: teacher.addressCity },
-          { text: teacher.address },
-          { text: teacher.specialty.name },
-          { text: teacher.workPosition.name },
-          { text: teacher.status === "1" ? "Activo" : "Inactivo" },
-        ]);
-      });
 
-      teacherRecords.unshift(teacherHeaderRecord);
-
-      finalReport.content.push({
-        table: {
-          widths: [
-            "auto",
-            "7.5%",
-            "7.5%",
-            "7.5%",
-            "6%",
-            "8.9%",
-            "7.9%",
-            "9.2%",
-            "6%",
-            "6%",
-            "6%",
-            "7.5%",
-            "7.5%",
-            "5%",
-            "5%",
-          ],
-          body: teacherRecords,
-        },
-
-        layout: this.borderCustom,
-        margin: [0, 25, 0, 30],
-      });
+          layout: this.borderCustom,
+          margin: [0, 25, 0, 30],
+        });
+      }
     }
 
     finalReport.content.unshift(headerDocument);
 
     const dateFormatted = formatDate(new Date(), 'dd-MM-yyyy-HH-mm', 'es-VE');
-    const title = dataUsers.typeUser === "0" ? "Reporte de Padrinos"
-      : dataUsers.typeUser === "1" ? "Reporte de Coordinadores"
-        : dataUsers.typeUser === "2" ? "Reporte de Escuelas"
-          : "Reporte de Docentes";
-    const fileName = `${title}-${dateFormatted}.pdf`;
+    const fileName = `${reportTitle}-${dateFormatted}.pdf`;
 
     pdfMake.createPdf(finalReport).download(fileName);
   }

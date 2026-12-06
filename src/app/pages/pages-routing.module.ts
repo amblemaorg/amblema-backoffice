@@ -186,6 +186,13 @@ const routes: Routes = [
               ).then((m) => m.CoevaluationReportModule),
           },
           {
+            path: "coordinator-evaluation-report",
+            loadChildren: () =>
+              import(
+                "./report/coordinator-evaluation-report/coordinator-evaluation-report.module"
+              ).then((m) => m.CoordinatorEvaluationReportModule),
+          },
+          {
             path: "hqs-award-report",
             loadChildren: () =>
               import(

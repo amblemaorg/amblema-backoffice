@@ -14,12 +14,13 @@
         ></ng-select>
       </div>
       <div class="col-12 col-md-6 col-xl-3 form-group">
-        <label class="label">Estado</label>
+        <label class="label">Estados</label>
         <ng-select
           [items]="states"
           bindLabel="name"
+          [multiple]="true"
           placeholder="Todos los estados"
-          [(ngModel)]="selectedState"
+          [(ngModel)]="selectedStates"
         ></ng-select>
       </div>
       <div class="col-12 col-md-6 col-xl-3 form-group">
@@ -109,7 +110,7 @@
               <th class="num">60LM</th>
               <th class="num">Índice Integral</th>
               <th class="num">Índice Docentes HQS</th>
-              <th class="num">Valoración Coord.</th>
+              <th class="num">Valoración general de la escuela</th>
               <th class="num">Puntaje Global</th>
               <th>Premio</th>
               <th class="center">AmbLeMario</th>
@@ -149,7 +150,7 @@
       <p class="table-note">
         Índice Integral = promedio de IAA (base 35 → %), PPM, M2M y 60LM del lapso 3 (tope 100; en
         PPM/M2M/60LM los grados con índice &lt; 40 tienen peso 0,5). Puntaje Global HQS = 40 %
-        Índice Integral + 40 % Índice Docentes HQS + 20 % Valoración del Coordinador. Premio
+        Índice Integral + 40 % Índice Docentes HQS + 20 % Valoración general de la escuela. Premio
         (requiere AmbLeMario habilitado): ORO ≥ 80 %, PLATA ≥ 60 %, BRONCE ≥ 40 %.
       </p>
     </ng-container>

@@ -4,11 +4,17 @@ Datos tomados el 2026-12-01 del registro de npm (`peerDependencies` de cada vers
 y del uso real en `src/` y `angular.json`, después de retirar las dependencias muertas
 (fase 0, tarea 1). Es la entrada de los planes de las fases 1 a 6.
 
-**Estado (2026-12-02, fases 1 y 2 cerradas):** Angular 12.2.17, CLI 12.2.18, TypeScript 4.3.5,
-Nebular 8.0.0, `@ng-select/ng-select` 7.4.0, `ngx-quill` 15.0.0, `ngx-owl-carousel-o` 6.0.3,
-`ngx-image-compress` 15.1.5 (exacta). El resto sigue en la versión de la columna «Actual».
-Build con 4 GB de heap de Node (`--max-old-space-size=4096`) por el build diferencial ES5;
-`@babel/plugin-transform-regenerator` 7.18.6 fijada hasta el builder `application`.
+**Estado (2026-12-06, fase 3 cerrada):** Angular 15.2.10, CLI/build-angular 15.2.11,
+CDK/google-maps 15.2.9, TypeScript 4.8.4, RxJS 7.8.1, Node 16.20.2 (npm 8) en el contenedor.
+Nebular 11.0.1, `@ngxs/*` 3.8.2, `ngx-bootstrap` 10.3.0, `@ng-select/ng-select` 10.0.4,
+`ngx-owl-carousel-o` 15.0.2, `ngx-quill` 20.0.1 (Quill 1.3.7), `angular2-smart-table` 2.10.1,
+`ng-multiselect-dropdown` 1.0.0, `@angular-eslint/*` 15.2.1. Siguen en su versión hasta fases
+posteriores: `ngx-mask` 12.0.0, `ngx-image-compress` 15.1.5, `ng2-charts` 3.1.2 + `chart.js` 3.9.1,
+`zone.js` 0.11. Sin build diferencial ES5 (Angular 13): ya no hace falta el heap de 4 GB.
+TSLint sustituido por ESLint (configuración recomendada de `@angular-eslint`): 113 errores y
+3 avisos sin corregir (no es puerta de fase). NGXS 3.8 obliga a tener `NgxsModule.forRoot`
+en `AppModule` (los estados se registran con `forFeature` en `PagesModule`). Nebular 11
+publica su Sass por `exports`: sus imports van sin `~`.
 
 Nota: Angular 22 ya existe y varias librerías tienen su `latest` en 22. El objetivo sigue
 siendo **Angular 21** (Nebular 17, la última, exige `^21`): en cada salto se instala la
@@ -63,11 +69,11 @@ corregidos con ese dato: `ngx-mask`, `ngx-image-compress`, `ng-multiselect-dropd
 | Pieza | Hoy | Acción |
 |---|---|---|
 | `postinstall` con `ngcc` | apunta a `./src/tsconfig.app.json`, que no existe | se retira al llegar a Angular 16 |
-| `tslint` + `codelyzer` | 6.1.3 / 5.2.2 | a ESLint (`@angular-eslint`) en la fase 3 |
+| `tslint` + `codelyzer` | 6.1.3 / 5.2.2 | **Hecho (fase 3):** ESLint 8.57.1 + `@angular-eslint` |
 | builder `browser` (webpack) | `@angular-devkit/build-angular:browser` | a `application` (esbuild) en Angular 17; `outputPath: "dist"` para conservar `dist/browser` |
-| `@types/node` | 8.10.66 | con el cambio de Node |
-| `patch-package` | sin carpeta `patches/` | retirar en la fase 3 |
-| Node del contenedor | 14.15.3 | 14 hasta Angular 13; 16 en 14–15; 18 en 16–17; 20 en 18–19; 22 LTS en 20–21 |
+| `@types/node` | 8.10.66 | **Hecho (fase 3):** 16.18.87 (última 16.18 con TypeScript 4.6) |
+| `patch-package` | sin carpeta `patches/` | **Retirado (fase 3)** |
+| Node del contenedor | 14.15.3 | **16.20.2 desde la fase 3** (imagen anterior etiquetada `amblema-backoffice-node14`); 14 hasta Angular 13; 16 en 14–15; 18 en 16–17; 20 en 18–19; 22 LTS en 20–21 |
 
 ## Acoplamientos a vigilar
 

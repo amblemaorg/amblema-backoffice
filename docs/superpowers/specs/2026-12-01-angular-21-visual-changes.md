@@ -85,3 +85,14 @@ regeneradas, todas de chart.js 3. Ningún payload de escritura ha cambiado.
   anteriores; en las demás capturas la diferencia queda dentro de `maxDiffPixels: 50`.
 - **Decisión:** diff visual legítimo de librería, aceptado según la política del spec;
   referencias regeneradas con doble verificación.
+
+### Fase 3 — Angular 15.2 (sin cambios visuales ni de payload)
+
+- Nebular 11, `ngx-bootstrap` 10.3, `@ng-select/ng-select` 10, `ngx-owl-carousel-o` 15 y
+  `ng-multiselect-dropdown` 1.0.0: ninguna captura cambia; las exportaciones del informe PECA
+  (pdf/xlsx) siguen iguales, así que el filtro múltiple emite lo mismo.
+
+**Punto de control de la fase 3 (2026-12-06):** Angular 15.2.10, Node 16.20.2. `master` sin
+commits nuevos (nada que integrar). `readonly` 104/104 dos veces seguidas, `mutating` 35/35,
+`amblema_qa` sin cambios. En la fase: 3 referencias regeneradas (`content-steps-*`, `ngx-quill`
+20) y 1 payload aceptado por Fidel (`birthdate` del coordinador, `ngx-bootstrap` 8).

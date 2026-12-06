@@ -44,6 +44,39 @@ test('normalizeWrites masks volatile values', () => {
   });
 });
 
+test('normalizeWrites reads multipart/form-data fields and masks files', () => {
+  const boundary = '----e2eBoundary';
+  const body = [
+    `--${boundary}`,
+    'Content-Disposition: form-data; name="description"',
+    '',
+    'Texto',
+    `--${boundary}`,
+    'Content-Disposition: form-data; name="file"; filename="a.pdf"',
+    'Content-Type: application/pdf',
+    '',
+    '%PDF-binary',
+    `--${boundary}`,
+    'Content-Disposition: form-data; name="date"',
+    '',
+    '2027-05-20T04:00:00.000Z',
+    `--${boundary}--`,
+    '',
+  ].join('\r\n');
+  const [write] = normalizeWrites([
+    {
+      method: 'PUT',
+      url: `${API_URL}/lapseactivities/aaaaaaaaaaaaaaaaaaaaaaaa`,
+      body,
+      status: 200,
+      contentType: `multipart/form-data; boundary=${boundary}`,
+    },
+  ]);
+  expect(write.path).toBe('/lapseactivities/<id:1>');
+  expect(write.body).toEqual({ description: 'Texto', file: '<file>', date: '2027-05-20T04:00:00.000Z' });
+  expect(Object.keys(write.body as object)).toEqual(['description', 'file', 'date']);
+});
+
 test('recordWrites keeps send order when responses arrive out of order', async ({ page }) => {
   // Fake endpoint answered by the route: nothing reaches the backend.
   const fake = `${API_URL}/__e2e-record-order`;

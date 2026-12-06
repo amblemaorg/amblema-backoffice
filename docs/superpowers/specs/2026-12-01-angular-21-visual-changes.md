@@ -92,7 +92,14 @@ regeneradas, todas de chart.js 3. Ningún payload de escritura ha cambiado.
   `ng-multiselect-dropdown` 1.0.0: ninguna captura cambia; las exportaciones del informe PECA
   (pdf/xlsx) siguen iguales, así que el filtro múltiple emite lo mismo.
 
+- **Payload (encontrado en la revisión final, aceptado por Fidel el 2026-12-06):** la fecha de
+  las olimpíadas (Ajustes del PECA › lapso › Olimpíadas matemáticas / de lectura) tiene el mismo
+  cambio que el `birthdate`: el día elegido sale a medianoche de Caracas (`2027-05-20T04:00:00.000Z`)
+  en vez de con la hora del momento. Queda fijado por `tests/mutating/peca-activities.spec.ts`
+  (`math-olympics-date`), con el normalizador ampliado a cuerpos `multipart/form-data`.
+
 **Punto de control de la fase 3 (2026-12-06):** Angular 15.2.10, Node 16.20.2. `master` sin
 commits nuevos (nada que integrar). `readonly` 104/104 dos veces seguidas, `mutating` 35/35,
 `amblema_qa` sin cambios. En la fase: 3 referencias regeneradas (`content-steps-*`, `ngx-quill`
-20) y 1 payload aceptado por Fidel (`birthdate` del coordinador, `ngx-bootstrap` 8).
+20) y 2 payloads aceptados por Fidel, ambos por el datepicker de `ngx-bootstrap` 8 (`birthdate` del
+coordinador y fecha de las olimpíadas).

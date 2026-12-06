@@ -25,6 +25,7 @@ empresa, meta de lectura), se recarga y se comprueba el valor guardado.
 | `requests-project-creation.spec.ts` | solicitudes de proyecto y de creación de usuario: aprobar escuela, rechazar padrino, aprobar coordinador | `project-request-{approve-school,reject-sponsor,approve-coordinator}`, `creation-request-{approve-school,reject-sponsor,approve-coordinator}` |
 | `requests-validation-confirmation.spec.ts` | validación de información (aprobar coordinador, rechazar padrino) y confirmación de AmbLeMa (aprobar, rechazar) | `validate-info-{approve,reject}`, `amblema-confirmation-{approve,reject}` |
 | `content.spec.ts` | meta de lectura de cuarto grado (PECA); guardado de la home web (textos, diapositiva con imagen y testimonio) | `goals-save`, `web-home-save` |
+| `peca-activities.spec.ts` | fecha de las olimpíadas matemáticas del lapso 1 (cuerpo `multipart/form-data`) | `math-olympics-date` |
 
 Soporte: `session.ts` (comprobaciones previas, resiembra e inicio de sesión),
 `run-guard.ts` (reporter que detecta si el proyecto comparte la ejecución con otros),
@@ -39,6 +40,7 @@ tocar la BD) y `assets/slide.png` (imagen que sube la home web).
 | Ruta | relativa a la API, con su query string |
 | Ids de 24 hex (en la ruta o el cuerpo) | `<id:N>`, numerados por primera aparición |
 | `password`, `createdAt`, `updatedAt`, `coordinate` | `<masked>` |
+| Cuerpo `multipart/form-data` | objeto con sus campos en orden de envío; los ficheros, `<file>` |
 | Imágenes en data URI | `<image>` |
 | URLs de imágenes subidas (`/resources/images/`) | `<image-url>` |
 

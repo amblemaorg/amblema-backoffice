@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
     selector: 'app-admin-lapses',
@@ -6,11 +6,8 @@ import { Component, OnInit } from '@angular/core';
     styles: [],
     standalone: false
 })
-export class AdminLapsesComponent implements OnInit {
+export class AdminLapsesComponent {
 
   constructor() { }
-
-  ngOnInit() {
-  }
 
 }

@@ -1,10 +1,4 @@
-import {
-  AfterContentChecked,
-  ChangeDetectorRef,
-  Component,
-  Input,
-  ViewChild,
-} from "@angular/core";
+import { ChangeDetectorRef, Component, Input, ViewChild, OnInit } from "@angular/core";
 import { AbstractControl, ValidatorFn, Validators } from "@angular/forms";
 import { QuillEditorComponent } from "ngx-quill";
 import { quillHtmlValueGetter } from "src/app/_helpers/quill-value.helper";
@@ -34,8 +28,7 @@ export const TEXTAREA_EDITOR_MODULES = {
 })
 export class TextareaEditorComponent
   extends AbstractReactive
-  implements AfterContentChecked
-{
+  implements OnInit {
   @Input() state: boolean | null = false;
   @Input() maxLength: number | null = null;
   @Input() styles = { "min-height": "250px" };
@@ -85,8 +78,6 @@ export class TextareaEditorComponent
       }
     }
   }
-
-  ngAfterContentChecked() {}
 
   private maxLengthValidator(maxLength: number): ValidatorFn {
     return (control: AbstractControl): { [key: string]: boolean } | null => {

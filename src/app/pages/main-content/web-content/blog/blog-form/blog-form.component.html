@@ -71,16 +71,16 @@
   [nbSpinner]="showProgress ? true : null"
   nbSpinnerStatus="success"
   nbButton
-  [status]="MODE == ACTION.CREATE ? 'success' : 'primary'"
+  [status]="MODE === ACTION.CREATE ? 'success' : 'primary'"
   button
   (click)="onSubmit()"
   type="submit"
   class="btn btn-primary col-6 col-md-auto"
   >
-  @if (MODE == ACTION.CREATE) {
+  @if (MODE === ACTION.CREATE) {
     <span>Guardar</span>
   }
-  @if (MODE == ACTION.EDIT) {
+  @if (MODE === ACTION.EDIT) {
     <span>Editar</span>
   }
 </button>

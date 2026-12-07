@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
     selector: 'app-workshop',
@@ -6,11 +6,8 @@ import { Component, OnInit } from '@angular/core';
     styles: [],
     standalone: false
 })
-export class WorkshopComponent implements OnInit {
+export class WorkshopComponent {
 
   constructor() { }
-
-  ngOnInit() {
-  }
 
 }

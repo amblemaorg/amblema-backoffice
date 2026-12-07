@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Select, Store } from '@ngxs/store';
 import {
   ActivityStrategyState,
@@ -26,7 +26,7 @@ import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
     styles: [],
     standalone: false
 })
-export class ActivityStrategiesComponent implements OnInit {
+export class ActivityStrategiesComponent {
   @Select(ActivityStrategyState.activityStrategy) $data: Observable<any>;
 
   @Select(ActivityStrategyState.slidereEnvironmentActivities)
@@ -46,8 +46,6 @@ export class ActivityStrategiesComponent implements OnInit {
     private activityStrategiesService: ActivityStrategyService,
     private customToast: CustomToastrService
   ) {}
-
-  ngOnInit() {}
 
   /**
    * =====================

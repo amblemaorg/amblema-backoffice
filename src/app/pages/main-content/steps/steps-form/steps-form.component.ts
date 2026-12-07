@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnDestroy, Injector } from '@angular/core';
+import { Component, OnInit, Input, Injector } from '@angular/core';
 import {
   UntypedFormGroup,
   UntypedFormBuilder,
@@ -29,7 +29,7 @@ import { Subscription } from 'rxjs';
     providers: [BsModalService],
     standalone: false
 })
-export class StepsFormComponent implements OnInit, OnDestroy {
+export class StepsFormComponent implements OnInit {
 
   @Input() id: string;
   @Input() title: string;
@@ -81,8 +81,6 @@ export class StepsFormComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.resetForm();
   }
-
-  ngOnDestroy(): void {}
 
   public onSelectedApproval(event: any): void {
     this.selectedApproval = event;

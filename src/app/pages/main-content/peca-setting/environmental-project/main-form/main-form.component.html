@@ -27,7 +27,7 @@
     <div [ngClass]="{ 'mb-3': showProgress }">
       @if (showProgress) {
         <app-progress
-          (finish)="showProgress = false"
+          (finished)="showProgress = false"
         ></app-progress>
       }
     </div>
@@ -88,7 +88,7 @@
       <div [ngClass]="{ 'mb-3': submittedObjective }">
         @if (submittedObjective) {
           <app-progress
-            (finish)="submittedObjective = false"
+            (finished)="submittedObjective = false"
           ></app-progress>
         }
       </div>

@@ -61,22 +61,22 @@
 
     <div class="col-12 text-right">
       <button nbButton
-        [status]="MODE == ACTION.CREATE ? 'success' : 'primary'"
+        [status]="MODE === ACTION.CREATE ? 'success' : 'primary'"
         type="submit"
                 [ngClass]="{    
                     'mr-lg-3' : MODE === ACTION.EDIT,
-                    'btn-primary': MODE == ACTION.EDIT,
-                    'btn-success': MODE == ACTION.CREATE}"
+                    'btn-primary': MODE === ACTION.EDIT,
+                    'btn-success': MODE === ACTION.CREATE}"
         class="btn btn-success col-12 col-lg-auto">
-        @if (MODE == ACTION.CREATE) {
+        @if (MODE === ACTION.CREATE) {
           <span>Registrar</span>
         }
-        @if (MODE == ACTION.EDIT) {
+        @if (MODE === ACTION.EDIT) {
           <span>Actualizar</span>
         }
       </button>
 
-      @if (MODE == ACTION.EDIT) {
+      @if (MODE === ACTION.EDIT) {
         <button
           status="basic"
           nbButton

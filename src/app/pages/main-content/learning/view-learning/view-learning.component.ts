@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { Learning, SliderMedia } from 'src/app/_models/learning.model';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Cell } from 'angular2-smart-table';
@@ -9,7 +9,7 @@ import { Cell } from 'angular2-smart-table';
     styles: [],
     standalone: false
 })
-export class ViewLearningComponent implements OnInit, OnChanges {
+export class ViewLearningComponent implements OnChanges {
 
 
   constructor( private sanitizer: DomSanitizer ) {
@@ -146,8 +146,6 @@ export class ViewLearningComponent implements OnInit, OnChanges {
   }
     }
   };
-
-  ngOnInit(): void {}
 
   ngOnChanges(): void {
     if (this.learning) {

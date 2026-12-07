@@ -19,15 +19,15 @@
       <button nbButton
         [nbSpinner]="showProgress ? true: null" nbSpinnerStatus="success"
         [attr.disabled]="showProgress ? true: null"
-        [status]="MODE == ACTION.CREATE ? 'success' : 'primary'"
+        [status]="MODE === ACTION.CREATE ? 'success' : 'primary'"
         class="btn-block m-inline-parcial"
         style="padding-top: 0.6rem; padding-bottom: 0.6rem;"
-        [ngClass]="{'btn-success': MODE == ACTION.CREATE, 'btn-primary': MODE == ACTION.EDIT}"
+        [ngClass]="{'btn-success': MODE === ACTION.CREATE, 'btn-primary': MODE === ACTION.EDIT}"
         (click)="onSubmit()">
-        @if (MODE == ACTION.CREATE) {
+        @if (MODE === ACTION.CREATE) {
           <span>Guardar</span>
         }
-        @if (MODE == ACTION.EDIT) {
+        @if (MODE === ACTION.EDIT) {
           <span>Actualizar</span>
         }
       </button>

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { LapseActivitiesService } from 'src/app/services/lapse-activities.service';
 import { Store } from '@ngxs/store';
 import { DeleteLapseActivity } from 'src/app/store/lapse-activities.action';
@@ -14,7 +14,7 @@ import { Subscription } from 'rxjs';
     styleUrls: ['./button-delete.component.scss'],
     standalone: false
 })
-export class ButtonDeleteComponent implements OnInit {
+export class ButtonDeleteComponent {
   @Input() value: any;
   @Input() rowData: any;
 
@@ -29,8 +29,6 @@ export class ButtonDeleteComponent implements OnInit {
     private store: Store,
     private lapseActivityService: LapseActivitiesService
   ) {}
-
-  ngOnInit() {}
 
   onclick() {
     const modal = this.modalServicesBs.show(

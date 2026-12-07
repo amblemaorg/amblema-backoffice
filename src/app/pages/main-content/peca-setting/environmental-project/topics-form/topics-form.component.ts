@@ -1,10 +1,4 @@
-import {
-  Component,
-  OnInit,
-  OnDestroy,
-  ChangeDetectorRef,
-  AfterViewChecked,
-} from '@angular/core';
+import { Component, OnDestroy, ChangeDetectorRef, AfterViewChecked } from '@angular/core';
 import { Store, Select } from '@ngxs/store';
 import { Topic } from 'src/app/_models/environmental-project.model';
 import {
@@ -25,7 +19,7 @@ import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
     standalone: false
 })
 export class TopicsFormComponent
-  implements OnInit, OnDestroy, AfterViewChecked {
+  implements OnDestroy, AfterViewChecked {
   @Select(EnvironmentalProjectState.topics) topics$: Observable<Topic[]>;
   @Select(EnvironmentalProjectState.environmentalProjectStorable)
   storable$: Observable<EnvironmentalProjectModel>;
@@ -41,8 +35,6 @@ export class TopicsFormComponent
     private environmentalProjectService: EnvironmentalProjectService,
     private store: Store
   ) { }
-
-  ngOnInit() { }
 
   ngAfterViewChecked(): void {
     this.cd.detectChanges();

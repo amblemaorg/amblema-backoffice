@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
     selector: 'app-peca-setting',
@@ -6,11 +6,8 @@ import { Component, OnInit } from '@angular/core';
     styles: [],
     standalone: false
 })
-export class PecaSettingComponent implements OnInit {
+export class PecaSettingComponent {
 
   constructor() { }
-
-  ngOnInit() {
-  }
 
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { AbstractModalComponent } from '../abstract.modal.component';
 
 @Component({
@@ -6,7 +6,5 @@ import { AbstractModalComponent } from '../abstract.modal.component';
     templateUrl: './modal.component.html',
     standalone: false
 })
-export class ModalComponent extends AbstractModalComponent implements OnInit {
-
-  ngOnInit() { }
+export class ModalComponent extends AbstractModalComponent {
 }

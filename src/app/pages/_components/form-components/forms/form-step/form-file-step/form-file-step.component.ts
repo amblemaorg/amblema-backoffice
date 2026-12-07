@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { AbstractReactive } from '../../../abstract-reactive';
 
 @Component({
@@ -7,9 +7,6 @@ import { AbstractReactive } from '../../../abstract-reactive';
     styleUrls: ['./form-file-step.component.scss'],
     standalone: false
 })
-export class FormFileStepComponent extends AbstractReactive implements OnInit {
-
-  ngOnInit() {
-  }
+export class FormFileStepComponent extends AbstractReactive {
 
 }

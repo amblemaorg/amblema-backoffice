@@ -7,7 +7,7 @@ import { NUMBER_PATTERN } from '../shared/constant/validation-patterns-list';
     selector: 'app-input-document',
     template: `
         <div class="form-group">
-        <label [for]="label" [hidden]="label == ''" class="label">{{label}}</label>
+        <label [for]="label" [hidden]="label === ''" class="label">{{label}}</label>
             <input
                 nbInput
                 fullWidth

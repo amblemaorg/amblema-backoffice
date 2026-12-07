@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, OnDestroy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { AddressService, DataMunicipality } from 'src/app/services/address.service';
@@ -14,7 +14,7 @@ import { FormLocalAddressAbstractComponent } from './form-local-address.abstract
     styleUrls: ['./form-local-address.component.scss'],
     standalone: false
 })
-export class FormLocalAddressComponent extends FormLocalAddressAbstractComponent implements OnInit {
+export class FormLocalAddressComponent extends FormLocalAddressAbstractComponent implements OnInit, OnDestroy {
 
   /** permission crud municipality */
   public canCreate = new AuthService().isAllowed(ALL_ACTIONS.MUNICIPALITY_CREATE);

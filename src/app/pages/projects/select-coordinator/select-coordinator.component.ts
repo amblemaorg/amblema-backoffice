@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { Select, Store } from '@ngxs/store';
 import { Observable } from 'rxjs';
 import { CoordinatorUser } from 'src/app/_models/user/coordinator-user.model';
@@ -14,7 +14,7 @@ import { CoordinatorUserState, GetCoordinatorUsersCompact } from 'src/app/store/
     styleUrls: ['./select-coordinator.component.scss'],
     standalone: false
 })
-export class SelectCoordinatorComponent implements OnInit, OnChanges {
+export class SelectCoordinatorComponent implements OnChanges {
   @Select(CoordinatorUserState.coordinatorUsersCompact) coordinatorUsers$: Observable<CoordinatorUser[]>;
   @Select(ProjectState.project) project$: Observable<Project>;
 
@@ -30,8 +30,6 @@ export class SelectCoordinatorComponent implements OnInit, OnChanges {
   ) {
     store.dispatch(new GetCoordinatorUsersCompact());
   }
-
-  ngOnInit(): void { }
 
   ngOnChanges(): void {
     this.selectedCoordinator = this.control.value ? this.selectedCoordinator : null;

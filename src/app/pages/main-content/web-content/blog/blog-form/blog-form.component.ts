@@ -1,12 +1,4 @@
-import {
-  Component,
-  OnInit,
-  Input,
-  Output,
-  EventEmitter,
-  OnChanges,
-  AfterViewInit,
-} from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, AfterViewInit } from '@angular/core';
 import {
   UntypedFormGroup,
   UntypedFormControl,
@@ -29,7 +21,7 @@ import { HttpEvent, HttpEventType } from '@angular/common/http';
     styleUrls: ['./blog-form.component.scss'],
     standalone: false
 })
-export class BlogFormComponent implements OnInit, OnChanges {
+export class BlogFormComponent implements OnChanges {
   @Input() ID: string;
   @Input() MODE: string | null = 'CREATE'; // <-- Create or edit
   @Input() DATA: Post; // <-- To update blog
@@ -84,8 +76,6 @@ export class BlogFormComponent implements OnInit, OnChanges {
       text: new UntypedFormControl('', [Validators.required]),
     }); // <-- Form Blog to create edit
   }
-
-  ngOnInit() {}
 
   ngOnChanges(): void {
     if (this.MODE === ACTION.EDIT) {

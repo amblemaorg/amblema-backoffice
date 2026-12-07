@@ -17,7 +17,7 @@
               [href]="data.webSite">{{ data.webSite }}</a></p>
               <p class="request-field"><span class="request-field-label">Tipo de
                 empresa:</span><span>{{ data.companyType }}</span></p>
-                @if (data.companyOtherType != '') {
+                @if (data.companyOtherType !== '') {
                   <p class="request-field"><span class="request-field-label">Otro tipo de
                     empresa:</span><span>{{ data.companyOtherType }}</span></p>
                   }
@@ -119,7 +119,7 @@
                     }
                   </tr>
                 }
-                @if (data.projects.length == 0) {
+                @if (data.projects.length === 0) {
                   <tr>
                     <td colspan="3">No hay proyectos asociados a este usuario</td>
                   </tr>

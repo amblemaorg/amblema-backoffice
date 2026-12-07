@@ -1,15 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
     selector: 'app-web-content',
     template: `<router-outlet></router-outlet>`,
     standalone: false
 })
-export class WebContentComponent implements OnInit {
+export class WebContentComponent {
 
   constructor() { }
-
-  ngOnInit() {
-  }
 
 }

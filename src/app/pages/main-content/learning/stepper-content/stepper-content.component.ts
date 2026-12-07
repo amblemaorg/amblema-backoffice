@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, HostListener, Input, OnChanges, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, HostListener, Input, ViewChild, ElementRef } from '@angular/core';
 import { Learning } from 'src/app/_models/learning.model';
 import { Store } from '@ngxs/store';
 import { AddLearning, UpdateLearning } from 'src/app/store/learning.action';
@@ -16,7 +16,7 @@ declare var $: any;
     styleUrls: ['./stepper-content.component.scss'],
     standalone: false
 })
-export class StepperContentComponent implements OnInit, OnChanges {
+export class StepperContentComponent implements OnInit {
 
   @Input() MODE: string;
 
@@ -44,11 +44,6 @@ export class StepperContentComponent implements OnInit, OnChanges {
 
   ngOnInit() {
     this.adaptStepper(window.innerWidth);
-
-  }
-
-  ngOnChanges(): void {
-
 
   }
 

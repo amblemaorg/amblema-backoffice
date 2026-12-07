@@ -1,12 +1,4 @@
-import {
-  Component,
-  OnInit,
-  OnDestroy,
-  AfterViewChecked,
-  ChangeDetectorRef,
-  AfterViewInit,
-  DoCheck,
-} from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewChecked, ChangeDetectorRef, DoCheck } from '@angular/core';
 import { Store, Select } from '@ngxs/store';
 import {
   SelectLapse,
@@ -27,7 +19,7 @@ import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
     styleUrls: ['./main-form.component.scss'],
     standalone: false
 })
-export class MainFormComponent implements OnInit, OnDestroy, AfterViewInit {
+export class MainFormComponent implements OnInit, OnDestroy {
   @Select(EnvironmentalProjectState.environmentalProjectStorable)
   storable$: Observable<EnvironmentalProjectModel>;
   @Select(EnvironmentalProjectState.environmentalProject)
@@ -72,8 +64,6 @@ export class MainFormComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     );
   }
-
-  ngAfterViewInit() {}
 
   ngOnDestroy(): void {
     if (this.subscription) {

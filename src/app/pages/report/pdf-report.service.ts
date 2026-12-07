@@ -2,12 +2,12 @@ const pdfMake = require("pdfmake/build/pdfmake.js");
 const pdfFonts = require("pdfmake/build/vfs_fonts.js");
 
 pdfMake.vfs = pdfFonts.pdfMake.vfs;
-import { OnInit, Inject, Injectable, DOCUMENT } from "@angular/core";
+import { Inject, Injectable, DOCUMENT } from "@angular/core";
 import { DatePipe, formatDate } from "@angular/common";
 import { IMAGE } from "./img-base-64";
 
 @Injectable()
-export class PDFReport implements OnInit {
+export class PDFReport {
   wait = false;
 
   logoBase64 = ``;
@@ -41,8 +41,6 @@ export class PDFReport implements OnInit {
       return 2;
     },
   };
-
-  ngOnInit(): void {}
 
   constructor(
     @Inject(DOCUMENT) private document: any,

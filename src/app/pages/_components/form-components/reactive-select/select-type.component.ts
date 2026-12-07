@@ -6,7 +6,7 @@ import { Validators } from '@angular/forms';
     selector: 'app-select-type',
     template: `
         <div class="form-group">
-          <label [for]="label" [hidden]="label == ''" class="label">{{label}}</label>
+          <label [for]="label" [hidden]="label === ''" class="label">{{label}}</label>
           <select
             name="type"
             id="type"

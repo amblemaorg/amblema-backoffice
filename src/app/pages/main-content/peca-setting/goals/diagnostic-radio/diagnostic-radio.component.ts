@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
     selector: 'app-diagnostic-radio',
@@ -6,7 +6,7 @@ import { Component, OnInit } from '@angular/core';
     styleUrls: ['./diagnostic-radio.component.scss'],
     standalone: false
 })
-export class DiagnosticRadioComponent implements OnInit {
+export class DiagnosticRadioComponent {
 
   options = [
     { value: '1', label: 'Diagnóstico de lectura' },
@@ -16,8 +16,5 @@ export class DiagnosticRadioComponent implements OnInit {
   option = this.options[0].value;
 
   constructor() { }
-
-  ngOnInit() {
-  }
 
 }

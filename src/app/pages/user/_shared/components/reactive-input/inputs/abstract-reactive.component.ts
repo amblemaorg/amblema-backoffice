@@ -1,8 +1,8 @@
-import { OnInit, DoCheck, Input, Directive } from '@angular/core';
+import { DoCheck, Input, Directive } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 
 @Directive()
-export abstract class AbstractReactiveComponent implements OnInit, DoCheck {
+export abstract class AbstractReactiveComponent implements DoCheck {
   @Input() id: string | null = null;
 
   // -- 'control' is a reactive form validator/value controller --
@@ -14,8 +14,6 @@ export abstract class AbstractReactiveComponent implements OnInit, DoCheck {
   @Input() disabled: boolean | null = false;
 
   validationErrors: object = null;
-
-  ngOnInit() {}
 
   ngDoCheck() {
     this.validationErrors =

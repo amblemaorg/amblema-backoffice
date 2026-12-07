@@ -10,7 +10,7 @@ import { LoadingService } from 'src/app/services/helper/loading.service';
 })
 export class ProgressComponent implements AfterViewInit, OnDestroy {
 
-  @Output() finish = new EventEmitter<any>();
+  @Output() finished = new EventEmitter<any>();
 
   subscription: Subscription;
 
@@ -27,7 +27,7 @@ export class ProgressComponent implements AfterViewInit, OnDestroy {
       if ( response === 0 ) {
 
         setTimeout(() => {
-          this.finish.emit();
+          this.finished.emit();
         }, 2500);
       }
     } );

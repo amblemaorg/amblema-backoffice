@@ -23,10 +23,10 @@
     <!-- Media fields -->
     <div
             [ngClass]="{
-                'col-lg-5': formMedia.controls['type'].value == options[1].value, 
-                'col-lg-4': formMedia.controls['type'].value == options[0].value}"
+                'col-lg-5': formMedia.controls['type'].value === options[1].value, 
+                'col-lg-4': formMedia.controls['type'].value === options[0].value}"
       class="col-12">
-      @if (formMedia.controls['type'].value == options[1].value) {
+      @if (formMedia.controls['type'].value === options[1].value) {
         <app-input-custom
           [id]="'url-video'"
           [label]="'URL del video'"
@@ -35,13 +35,13 @@
           [placeholder]="'URL del video'">
         </app-input-custom>
       }
-      @if (formMedia.controls['type'].value == options[0].value) {
+      @if (formMedia.controls['type'].value === options[0].value) {
         <label
         class="label text-center w-100">Imagen</label>
       }
-      @if (formMedia.controls['type'].value == options[0].value) {
+      @if (formMedia.controls['type'].value === options[0].value) {
         <div class="form-group">
-          @if (formMedia.controls['type'].value == options[0].value) {
+          @if (formMedia.controls['type'].value === options[0].value) {
             <app-input-img
               [control]="formMedia.get('url')"
               [align]="'center'"
@@ -54,8 +54,8 @@
     <!-- Textarea -->
     <div class="col-12"
             [ngClass]="{
-                'col-lg-7': formMedia.controls['type'].value == options[1].value, 
-                'col-lg-8': formMedia.controls['type'].value == options[0].value}">
+                'col-lg-7': formMedia.controls['type'].value === options[1].value, 
+                'col-lg-8': formMedia.controls['type'].value === options[0].value}">
       <app-text-area-custom
         [label]="'Descripción'"
         [placeholder]="'Descripción'"
@@ -83,12 +83,12 @@
         nbButton
         (click)="onMedia()"
         class="btn"
-        [ngClass]="{'btn-success': MODE == ACTION.CREATE, 'btn-primary': MODE == ACTION.EDIT}"
+        [ngClass]="{'btn-success': MODE === ACTION.CREATE, 'btn-primary': MODE === ACTION.EDIT}"
         [attr.disabled]="formMedia.invalid ? true : null">
-        @if (MODE == ACTION.CREATE) {
+        @if (MODE === ACTION.CREATE) {
           <span>Registrar</span>
         }
-        @if (MODE == ACTION.EDIT) {
+        @if (MODE === ACTION.EDIT) {
           <span>Editar</span>
         }
       </button>

@@ -10,9 +10,9 @@ import { ImageHelper, IMAGE_MAX_SIDE } from 'src/app/_helpers/image.helper';
       style="height: auto;"
       class="custom-file d-flex justify-content-center"
       [ngClass]="{
-        'justify-content-lg-start': align == 'left',
-        'justify-content-lg-center': align == 'center',
-        'justify-content-lg-end': align == 'right'
+        'justify-content-lg-start': align === 'left',
+        'justify-content-lg-center': align === 'center',
+        'justify-content-lg-end': align === 'right'
       }"
       >
       <label

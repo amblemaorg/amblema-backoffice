@@ -1,4 +1,4 @@
-import { Component, Input, AfterViewInit, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { AbstractControl, UntypedFormControl, Validators } from '@angular/forms';
 
 @Component({
@@ -7,7 +7,7 @@ import { AbstractControl, UntypedFormControl, Validators } from '@angular/forms'
     styles: [],
     standalone: false
 })
-export class TypeCompanyComponent implements AfterViewInit, OnInit {
+export class TypeCompanyComponent implements OnInit {
 
   @Input() companyType: AbstractControl | null = new UntypedFormControl();
   @Input() companyOtherType: AbstractControl | null = new UntypedFormControl();
@@ -25,10 +25,6 @@ export class TypeCompanyComponent implements AfterViewInit, OnInit {
   ngOnInit(): void {
     this.companyType.setValidators([Validators.required]);
     this.companyType.updateValueAndValidity();
-
-  }
-
-  ngAfterViewInit(): void {
 
   }
 

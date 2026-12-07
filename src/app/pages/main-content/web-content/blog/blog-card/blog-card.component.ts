@@ -1,4 +1,4 @@
-import { Output, Component, OnInit, Input, EventEmitter } from '@angular/core';
+import { Output, Component, Input, EventEmitter } from '@angular/core';
 import { Post } from 'src/app/_models/web/blog.model';
 
 @Component({
@@ -7,7 +7,7 @@ import { Post } from 'src/app/_models/web/blog.model';
     styleUrls: ['./blog-card.component.scss'],
     standalone: false
 })
-export class BlogCardComponent implements OnInit {
+export class BlogCardComponent {
 
   @Input() data: Post;
 
@@ -15,8 +15,5 @@ export class BlogCardComponent implements OnInit {
   @Output() delete = new EventEmitter<Post>();
 
   constructor() { }
-
-  ngOnInit() {
-  }
 
 }

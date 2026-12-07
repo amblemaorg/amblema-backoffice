@@ -10,7 +10,7 @@ import { GetSchoolYearsEnrolled } from '../store/_enrolled/school-year-enrolled.
     templateUrl: 'pages.component.html',
     standalone: false
 })
-export class PagesComponent implements AfterViewInit, OnDestroy {
+export class PagesComponent implements AfterViewInit, OnDestroy, OnInit {
 
   constructor(
     public authService: AuthService,

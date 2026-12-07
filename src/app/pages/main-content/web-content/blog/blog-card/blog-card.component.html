@@ -8,9 +8,9 @@
             
             <quill-view-html id="view" class="p-0" [content]="data.text"></quill-view-html>
 
-            <nb-alert class="d-inline-block mb-0 py-0 px-2" [status]="data.tag == 'Ambiente' ? 'success' : 
-            data.tag == 'Lectura' ? 'info' :
-            data.tag == 'Matemáticas' ? 'primary' : 'danger'" >
+            <nb-alert class="d-inline-block mb-0 py-0 px-2" [status]="data.tag === 'Ambiente' ? 'success' : 
+            data.tag === 'Lectura' ? 'info' :
+            data.tag === 'Matemáticas' ? 'primary' : 'danger'" >
             <small class="font-weight-bold">
                 {{data.tag}}
             </small></nb-alert>

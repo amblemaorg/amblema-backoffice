@@ -352,7 +352,7 @@
       <button
         nbButton
         nbButton
-        [status]="MODE == ACTION.EDIT ? 'primary' : 'success'"
+        [status]="MODE === ACTION.EDIT ? 'primary' : 'success'"
         [attr.disabled]="showProgress ? true : null"
         [nbSpinner]="showProgress ? true : null"
         nbSpinnerStatus="success"
@@ -361,13 +361,13 @@
         (click)="onSubmit()"
         class="col-6 col-md-auto"
         >
-        @if (MODE == ACTION.CREATE && !showProgress) {
+        @if (MODE === ACTION.CREATE && !showProgress) {
           <span>Guardar</span>
         }
         @if (showProgress) {
           <span>Guardando...</span>
         }
-        @if (MODE == ACTION.EDIT && !showProgress) {
+        @if (MODE === ACTION.EDIT && !showProgress) {
           <span>Editar</span>
         }
       </button>

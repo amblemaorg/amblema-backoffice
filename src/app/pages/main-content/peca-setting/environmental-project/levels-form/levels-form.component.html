@@ -8,7 +8,7 @@
       <form [formGroup]="form" (ngSubmit)="onUpdateLevel()" class="row">
         <div class="col-12">
           @if (showProgress) {
-            <app-progress (finish)="showProgress = false"></app-progress>
+            <app-progress (finished)="showProgress = false"></app-progress>
           }
         </div>
 

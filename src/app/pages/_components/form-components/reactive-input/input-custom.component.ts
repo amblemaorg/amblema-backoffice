@@ -6,7 +6,7 @@ import { AbstractReactiveInput } from './abstract-reactive-input';
     template: `
         @if (show) {
           <div class="form-group">
-            <label [for]="label" [hidden]="label == ''" class="label">{{ label }} </label>
+            <label [for]="label" [hidden]="label === ''" class="label">{{ label }} </label>
             <input
               nbInput
               fullWidth

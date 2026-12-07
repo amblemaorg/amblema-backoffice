@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
     selector: 'app-school-settings',
@@ -6,11 +6,8 @@ import { Component, OnInit } from '@angular/core';
     styleUrls: ['./school-settings.component.scss'],
     standalone: false
 })
-export class SchoolSettingsComponent implements OnInit {
+export class SchoolSettingsComponent {
 
   constructor() { }
-
-  ngOnInit() {
-  }
 
 }

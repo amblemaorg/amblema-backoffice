@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnDestroy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnDestroy } from '@angular/core';
 import {
   UntypedFormBuilder,
   UntypedFormGroup,
@@ -18,7 +18,7 @@ import { DialogConfirmationComponent } from 'src/app/pages/_components/shared/di
     standalone: false
 })
 export class TestimonialFormComponent extends BaseTable
-  implements OnInit, TableActions, OnDestroy {
+  implements TableActions, OnDestroy {
   @Input() testimonials: Testimonial[];
   @Output() register = new EventEmitter<Testimonial>();
   @Output() edit = new EventEmitter<Testimonial[]>();
@@ -75,8 +75,6 @@ export class TestimonialFormComponent extends BaseTable
       },
     };
   }
-
-  ngOnInit() {}
 
   ngOnDestroy(): void {
     // Called once, before the instance is destroyed.

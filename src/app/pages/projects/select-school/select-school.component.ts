@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { Select, Store } from '@ngxs/store';
 import { GetSchoolUsersCompact, SchoolUserState } from 'src/app/store/user/school-user.action';
 import { Observable } from 'rxjs';
@@ -14,7 +14,7 @@ import { ACTION } from 'src/app/_helpers/text-content/text-crud';
     styleUrls: ['./select-school.component.scss'],
     standalone: false
 })
-export class SelectSchoolComponent implements OnInit, OnChanges {
+export class SelectSchoolComponent implements OnChanges {
   @Select(SchoolUserState.schoolUsersCompact) schoolUsers$: Observable<SchoolUser[]>;
   @Select(ProjectState.project) project$: Observable<Project>;
   @Input() control: AbstractControl | null = new UntypedFormControl();
@@ -26,9 +26,6 @@ export class SelectSchoolComponent implements OnInit, OnChanges {
 
   constructor(private store: Store) {
     store.dispatch(new GetSchoolUsersCompact());
-  }
-
-  ngOnInit(): void {
   }
 
   ngOnChanges(): void {

@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy } from '@angular/core';
 import { ACTION } from 'src/app/_helpers/text-content/text-crud';
 import {
   UntypedFormGroup,
@@ -24,7 +24,7 @@ import {
     styles: [],
     standalone: false
 })
-export class ProjectFormComponent implements OnChanges, OnInit, OnDestroy {
+export class ProjectFormComponent implements OnChanges, OnDestroy {
   @Input() mode: string;
   @Input() MODAL: string;
 
@@ -58,8 +58,6 @@ export class ProjectFormComponent implements OnChanges, OnInit, OnDestroy {
       phase: new UntypedFormControl('1'),
     });
   }
-
-  ngOnInit(): void {}
 
   ngOnChanges(): void {
     this.title =

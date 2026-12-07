@@ -33,7 +33,7 @@
                         <div class="col-12 request-fields">
                           <p class="request-field"><span class="request-field-label">Es referido:</span>
                           <span>{{data.isReferred}}</span> </p>
-                          @if (data.isReferred == 'Si') {
+                          @if (data.isReferred === 'Si') {
                             <p class="request-field"><span class="request-field-label">Nombre
                             del referidor:</span>
                             <span>{{data.referredName}}</span> </p>
@@ -114,7 +114,7 @@
                             }
                           </tr>
                         }
-                        @if (data.projects.length == 0) {
+                        @if (data.projects.length === 0) {
                           <tr>
                             <td colspan="3">No hay proyectos asociados a este usuario</td>
                           </tr>

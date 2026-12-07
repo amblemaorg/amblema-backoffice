@@ -8,6 +8,8 @@
 
 **Tech Stack:** Angular 17.3 → 18.2 → 19.2 → 20.3 → 21.2; Node 18.20.8 → 22.23.5; TypeScript 5.4 → 5.5 → 5.8 → 5.9; Nebular 13 → 14 → 15 → 16 → 17; NGXS 3.8 → 18 → 19 → 20 → 21; Quill 1.3.7 → 2.0.3; chart.js 3.9 → 4.6; Playwright 1.52 (`e2e-playwright/`); backend Flask + `seed_qa.py` (`amblema---backend`, rama `actualizacion-stack`).
 
+**Ejecución:** subagentes (`superpowers:subagent-driven-development`): un implementador y un revisor nuevos por tarea, y revisión final de la fase completa por un revisor nuevo. Decisión de Fidel del 2026-12-07, con el plan revisado: Node 22.23.5, `ng-multiselect-dropdown` 1.0.0 se queda, y un diff del HTML de Quill 2 se para y se consulta.
+
 **Spec:** `docs/superpowers/specs/2026-12-01-angular-21-upgrade-design.md` (inventario: `docs/superpowers/specs/2026-12-01-angular-21-dependency-inventory.md`; registro visual: `docs/superpowers/specs/2026-12-01-angular-21-visual-changes.md`).
 
 ## Global Constraints

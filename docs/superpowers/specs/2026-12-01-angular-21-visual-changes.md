@@ -177,13 +177,21 @@ worker cachea también `media/` (fuentes de Nebular que esbuild saca de `assets`
   (`schools-users › register form`, la tabla tarda más de 10 s; intermitente); la segunda,
   106/106. El resto de gráficas y capturas no cambia.
 - **Nitidez (fase 6, tarea 7):** medido en la captura (1366x800, `devicePixelRatio` 1) en las dos
-  gráficas: atributos del lienzo `733x366`, tamaño CSS `733.5px x 366.8px`, y posición en la página
-  `x = 444.25`, `y = 386.5 / 370` (el contenedor `col-lg-9` mide 733.5 px). El `devicePixelRatio`
-  cuadra; lo fraccionario viene del layout (columna de Bootstrap y `aspectRatio` 2 por defecto), no
-  de chart.js: el lienzo se estira 0,5 px y se compone en una posición de medio píxel, lo que
-  emborrona el texto. Ninguna opción de chart.js (`devicePixelRatio`, `aspectRatio`,
-  `maintainAspectRatio`) lo corrige, porque el ancho lo fija el contenedor; arreglarlo exigiría
-  cambiar el CSS del layout. No se cambia nada y las referencias no se regeneran.
+  gráficas: atributos del lienzo `733x366`, tamaño CSS `733.5px x 366.8px`, posición `x = 444.25`,
+  `y = 386.5 / 370` (el contenedor `col-lg-9` mide 733.5 px). Lo fraccionario viene del layout
+  (columna de Bootstrap y `aspectRatio` 2), así que el navegador remuestrea el lienzo y el texto
+  se emborrona. Se probaron dos opciones con una sonda (métrica: energía de gradiente
+  `sum(g^2)/sum(g)` de la captura; línea base 66,9 y 74,6):
+  1. `maintainAspectRatio: false` con alto entero del contenedor (367 px): lienzo `733x367`, CSS
+     `733.5 x 367`; la nitidez casi no cambia (73,2 y 74,6) porque el ancho sigue siendo fraccionario.
+     Descartada.
+  2. `devicePixelRatio: 2` en `quarterly-graph`: lienzo `1467x733` con el mismo CSS y la misma
+     posición; nitidez 102,1 y 105,2 y, a la vista, leyenda, títulos y ejes nítidos y el color de la
+     línea fiel. **Aplicada.** Referencias `enrolled-schools-chart` y `sponsor-status-chart`
+     regeneradas (mismo tamaño 1018x367/368) y verificadas con dos ejecuciones seguidas más la
+     ejecución completa de `readonly`. Efecto lateral: el lienzo tiene 4 veces los píxeles
+     (la exportación a PDF por html2canvas captura el lienzo ya a doble resolución; sigue siendo
+     una página).
 
 ### Fase 6 — Datepicker de `ngx-bootstrap` cerca del borde inferior (fijado con E2E)
 
@@ -224,5 +232,5 @@ chart.js 4 (1 px más altas) y las tres tablas de solicitudes con la hora de `es
 21. Ninguna referencia de payload se regeneró: el HTML de Quill 2 se normaliza en el frontal
 para guardar lo mismo que Quill 1, salvo las listas con sangría, que ahora se anidan (sin E2E).
 Pendientes de comprobar a mano: los colores de las celdas del PDF de PECA y cómo pinta la web
-pública las listas anidadas. La nitidez de las gráficas y el volteo del datepicker se cerraron en
+pública las listas anidadas. La nitidez de las gráficas (resuelta con `devicePixelRatio: 2`) y el volteo del datepicker se cerraron en
 la fase 6 (ver «Nitidez» y «Datepicker» más arriba).

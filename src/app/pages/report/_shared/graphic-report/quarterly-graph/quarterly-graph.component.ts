@@ -34,6 +34,9 @@ export class QuarterlyGraphComponent implements OnInit {
    */
   public lineChartOptions: ChartConfiguration<'line'>['options'] = {
     responsive: true,
+    // Fixed 2x backing store: the canvas size is fractional (733.5 px), so at devicePixelRatio 1
+    // the browser resamples it and the text blurs. Supersampling keeps it sharp.
+    devicePixelRatio: 2,
     // chart.js 2 printed ticks as "2.0" whatever the browser locale; chart.js 3 uses Intl.
     locale: 'en-US',
     plugins: {

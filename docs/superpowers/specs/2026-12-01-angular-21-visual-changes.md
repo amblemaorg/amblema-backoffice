@@ -164,8 +164,15 @@ worker cachea también `media/` (fuentes de Nebular que esbuild saca de `assets`
   sangría ya no lleva `class="ql-indent-1"`: Quill 2 lo anida en una sublista. Quill 1:
   `<ul><li>Punto a</li><li class="ql-indent-1">Punto anidado</li><li>Punto b</li></ul>`;
   Quill 2: `<ul><li>Punto a<ul><li>Punto anidado</li></ul></li><li>Punto b</li></ul>`. Solo el
-  editor del blog ofrece listas y sangría. El HTML anidado es estándar; falta comprobar cómo lo
-  pinta la web pública.
+  editor del blog ofrece listas y sangría. El HTML anidado es estándar y la web pública lo pinta
+  bien (fase 6, tarea 8): la entrada del blog (`blog-post.component.html`) lo inyecta con
+  `[innerHTML]` en `<p class="post-content">`, y con la hoja de estilos compilada de la web
+  (Bootstrap reboot) la sublista sale con sangría de 40 px por nivel y viñeta distinta por nivel
+  (disco, círculo, cuadrado; `1.` por nivel en las numeradas). Las entradas guardadas con
+  Quill 1 (`class="ql-indent-1"`) no tienen sangría en la web, antes ni ahora: los estilos de
+  Quill cuelgan de `.ql-editor`, que la entrada no usa. Los `<h2></h2>` y `<blockquote></blockquote>`
+  vacíos miden 0 px de alto y solo suman su margen inferior (8 y 16 px), sin pegar bloques. Sin
+  cambios en `amblema-front`.
 
 ### Fase 5 — `ng2-charts` 7 y chart.js 4 (gráficas)
 
@@ -231,6 +238,8 @@ En la fase se regeneraron cinco referencias de `readonly`: las dos gráficas de 
 chart.js 4 (1 px más altas) y las tres tablas de solicitudes con la hora de `es-VE` de Angular
 21. Ninguna referencia de payload se regeneró: el HTML de Quill 2 se normaliza en el frontal
 para guardar lo mismo que Quill 1, salvo las listas con sangría, que ahora se anidan (sin E2E).
-Pendientes de comprobar a mano: los colores de las celdas del PDF de PECA y cómo pinta la web
-pública las listas anidadas. La nitidez de las gráficas (resuelta con `devicePixelRatio: 2`) y el volteo del datepicker se cerraron en
+Comprobados en la fase 6 (tarea 8): los colores de las celdas del PDF de PECA (plantilla idéntica
+a la de Angular 17 salvo `cell: cell`; PDF generado con la seed: celdas amarilla al 50 % y roja al
+0 %, encabezados azules y lapsos verdes) y cómo pinta la web pública las listas anidadas (bien,
+ver la fase 5 de Quill 2). La nitidez de las gráficas (resuelta con `devicePixelRatio: 2`) y el volteo del datepicker se cerraron en
 la fase 6 (ver «Nitidez» y «Datepicker» más arriba).

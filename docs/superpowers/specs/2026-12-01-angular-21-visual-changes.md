@@ -114,7 +114,7 @@ capturas. Se corrigieron en el código para conservar el aspecto y el comportami
   `settings` de tabla.
 - **`filter: false` de columna:** la 3.x lo ignora (usa `isFilterable`) y pintaba un filtro en
   columnas sin él (imagen de los sliders, tablero de lapsos, escuelas, patrocinadores…).
-  Renombrado a `isFilterable: false` (12 columnas).
+  Renombrado a `isFilterable: false` (11 columnas activas y una en un bloque comentado).
 - **Flecha de orden:** la 3.x usa los glifos ▲/▼; la 2.x, un triángulo CSS que el tema de Nebular
   recolorea y gira. Restaurado el triángulo en `styles.scss`.
 - **Cambio que se acepta (sin captura afectada):** la 2.x seleccionaba la primera fila al cargar
@@ -124,7 +124,9 @@ capturas. Se corrigieron en el código para conservar el aspecto y el comportami
   `input`: pegar con el ratón no filtra hasta salir del campo. Teclear funciona igual.
 - **Comportamiento:** el editor en línea de la 3.x guarda el valor de la celda solo con `keyup`
   (la 2.x también con `input`): pegar con el ratón en una celda editable y guardar sin pulsar
-  ninguna tecla guarda el valor anterior. Teclear funciona igual.
+  ninguna tecla guarda el valor anterior, y en el alta en línea (especialidades y cargos) crea
+  el registro con ese campo vacío. Teclear funciona igual. Si molesta, se puede poner un editor
+  propio que escuche `input` en una fase posterior.
 
 ### Fase 4 — Angular 17.3 y Nebular 13 (sin cambios visuales ni de payload)
 
@@ -146,4 +148,5 @@ seguidas, `mutating` 39/39, `amblema_qa` sin cambios; builds de producción y st
 service worker. En la fase, ninguna referencia regenerada ni ningún payload cambiado. Los cambios
 de `angular2-smart-table` 3 se corrigieron en el código, salvo dos de comportamiento, que se
 aceptan: la primera fila ya no sale seleccionada al cargar, y pegar con el ratón no filtra
-ni se guarda en la edición en línea hasta pulsar una tecla.
+ni se guarda en la edición en línea hasta pulsar una tecla. Tras la revisión final, el service
+worker cachea también `media/` (fuentes de Nebular que esbuild saca de `assets`).

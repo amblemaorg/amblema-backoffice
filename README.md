@@ -54,7 +54,13 @@ El proyecto usa el builder `application` (esbuild) desde la fase 4 de la actuali
 - Support: `npm run build:support` → `dist/support/browser/` (el builder añade `browser/` a
   `--output-path`).
 
+El builder `application` vacía la carpeta base de salida (`dist/`) antes de compilar: un
+`build:prod` o `build:staging` borra un `dist/support/` anterior del mismo checkout. Si hacen
+falta las dos, compilar support al final o copiarla fuera antes.
+
 Producción y staging generan el service worker (`ngsw.json`, `ngsw-worker.js`) en esa misma carpeta.
+Las fuentes y las imágenes que referencia el CSS (Nebular, owl-carousel) salen en
+`dist/browser/media/`; `ngsw-config.json` las cachea con `/media/**`.
 
 ## Running unit tests
 

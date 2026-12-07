@@ -20,7 +20,7 @@ antes de actualizarlo. Es un proyecto independiente de Angular (con su propio
    - `dist` (recomendado para ejecutar la suite): la build compilada de la configuración
      **por defecto** (`environment.ts`, API local), servida en http://localhost:2006 por
      `tools/serve-dist.js`, que Playwright arranca solo. Se genera con
-     `npm run build:dist` (unos 2 min con el builder `application`; repetir solo si cambia `src/`). **Nunca** con
+     `npm run build:dist` (~1 min con el builder `application`; repetir solo si cambia `src/`). **Nunca** con
      `--configuration=production`: `environment.prod.ts` apunta a la API real de
      amblema.org.
 

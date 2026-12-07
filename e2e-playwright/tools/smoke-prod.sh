@@ -73,8 +73,9 @@ docker exec "$CONTAINER" sh -c '
 '
 
 echo "== ng build --configuration production (in /tmp/smoke)"
+# `|| true` only on the filter side: the build's own exit status still fails the script (pipefail).
 docker exec "$CONTAINER" sh -c 'cd /tmp/smoke && ./node_modules/.bin/ng build --configuration production --output-path=/tmp/smoke-dist' \
-  | grep -vE "CommonJS|configuring-commonjs|^$"
+  | { grep -vE "CommonJS|configuring-commonjs|^$" || true; }
 docker cp "$CONTAINER:/tmp/smoke-dist/browser" "$WORK/new" >/dev/null
 if grep -rlq 'amblema.org/api' "$WORK/new" --include='*.js'; then
   echo "!! The new bundle references the production API (amblema.org/api)." >&2

@@ -255,3 +255,7 @@ y la imagen `devbinaural/nginx-angular:latest`) comprueba el despliegue real:
   `vhost-template.conf` queda pendiente de Fidel (el vhost no se ha tocado).
 - Un único origen y puerto (`SMOKE_PORT`) en vez de dos puertos nuevo/viejo: el test de
   actualización cambia el symlink servido, que es lo que ejercita el service worker.
+- Límite: Playwright 1.52 no ve las peticiones que hace el propio service worker (solo con
+  `PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS`, que cambia cómo se maneja el worker y no se
+  usa). Los tests comprueban que ninguna respuesta de amblema.org llegue al contexto, pero para
+  el tráfico del worker la única barrera es `--host-resolver-rules` del proyecto `smoke`.

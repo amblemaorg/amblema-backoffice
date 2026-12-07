@@ -45,24 +45,48 @@ function entryScript(which: 'old' | 'new', pattern: RegExp): string {
   return match[1];
 }
 
-/** Requests that reached amblema.org with a response (must stay empty). */
+/** What the amblema.org guard saw: responses that came back (must stay empty) and blocked attempts. */
 type Leaks = string[];
 
 /**
- * Abort amblema.org and record any response that still came back from it.
+ * Record amblema.org traffic at context level, abort it, and return the responses that
+ * still came back. Blocked attempts (`requestfailed`) are the expected outcome: they are
+ * only logged by `reportBlocked`, never asserted.
+ *
+ * Limit: Playwright 1.52 does not report requests made by the service worker itself
+ * (ngsw / the Angular 11 worker) unless PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS is set,
+ * and that flag changes how the worker is driven, so it is not used. For that traffic the
+ * only guard is Chromium's `--host-resolver-rules` (playwright.config.ts, `smoke` project),
+ * which makes amblema.org unresolvable for every request of the browser, worker included.
  *
  * :param page: Page under test.
- * :return: Live list of leaked responses.
+ * :return: Live list of responses received from amblema.org.
  */
 async function blockAmblema(page: Page): Promise<Leaks> {
   const leaks: Leaks = [];
+  const context = page.context();
+  const isAmblema = (url: string): boolean => new URL(url).hostname.endsWith('amblema.org');
   await page.route('**/*amblema.org/**', (route) => route.abort());
-  page.on('response', (response) => {
-    if (new URL(response.url()).hostname.endsWith('amblema.org')) {
+  context.on('response', (response) => {
+    if (isAmblema(response.url())) {
       leaks.push(response.url());
     }
   });
+  context.on('requestfailed', (request) => {
+    if (isAmblema(request.url())) {
+      blocked.push(request.url());
+    }
+  });
   return leaks;
+}
+
+/** amblema.org requests that were blocked (logged, not asserted). */
+const blocked: string[] = [];
+
+/** Log the amblema.org requests blocked during the test. */
+function reportBlocked(): void {
+  console.log(`blocked amblema.org requests: ${blocked.length}`);
+  blocked.length = 0;
 }
 
 /**
@@ -85,8 +109,8 @@ function collectErrors(page: Page): string[] {
 }
 
 /**
- * Wait until a service worker controls the page, reloading as needed (the Angular worker
- * claims the page, but registers only when the app is stable).
+ * Wait until a service worker controls the page (the Angular worker claims the page, but
+ * registers only when the app is stable).
  *
  * :param page: Page under test.
  */
@@ -141,6 +165,7 @@ test.describe('production build behind nginx', () => {
     await expect(page.getByRole('heading', { name: 'Iniciar sesión' })).toBeVisible();
     expect(errors).toEqual([]);
     expect(leaks).toEqual([]);
+    reportBlocked();
   });
 
   test('registers the service worker', async ({ page }) => {
@@ -152,6 +177,7 @@ test.describe('production build behind nginx', () => {
     const state = await page.evaluate(async () => (await fetch('/ngsw/state')).text());
     expect(state).toMatch(/Driver state: NORMAL/);
     expect(leaks).toEqual([]);
+    reportBlocked();
   });
 
   test('updates from the Angular 11 bundle', async ({ page }) => {
@@ -172,6 +198,9 @@ test.describe('production build behind nginx', () => {
       .toMatch(/Driver state: NORMAL/);
 
     // Deploy: same origin, new folder.
+    const manifestHash = (): Promise<string> =>
+      page.evaluate(async () => ((await (await fetch('/ngsw/state')).text()).match(/Latest manifest hash: (\S+)/) ?? [])[1]);
+    const oldHash = await manifestHash();
     serve('new');
     const errors = collectErrors(page);
     let reloads = 0;
@@ -179,9 +208,11 @@ test.describe('production build behind nginx', () => {
     while (reloads < 2 && !loaded) {
       reloads += 1;
       await page.reload({ waitUntil: 'load' });
-      // Give the worker time to fetch ngsw.json and cache the new version in the background.
-      await page.waitForTimeout(5_000);
       loaded = (await page.content()).includes(newMain);
+      if (!loaded) {
+        // The reload makes the worker check for the new version; wait for it to be cached.
+        await expect.poll(manifestHash, { timeout: SERVICE_WORKER_TIMEOUT }).not.toBe(oldHash);
+      }
     }
     console.log(`document loaded the new ${newMain} after ${reloads} reload(s): ${loaded}`);
     expect(loaded, `new ${newMain} after at most 2 reloads`).toBe(true);
@@ -191,5 +222,6 @@ test.describe('production build behind nginx', () => {
     );
     expect(errors).toEqual([]);
     expect(leaks).toEqual([]);
+    reportBlocked();
   });
 });

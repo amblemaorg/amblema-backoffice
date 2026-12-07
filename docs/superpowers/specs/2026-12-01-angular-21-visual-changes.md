@@ -175,8 +175,22 @@ worker cachea también `media/` (fuentes de Nebular que esbuild saca de `assets`
   opción de chart.js 4 que lo restituya. Referencias regeneradas y verificadas con dos ejecuciones
   completas de `readonly`: en la primera, las dos gráficas pasan y falla una prueba ajena
   (`schools-users › register form`, la tabla tarda más de 10 s; intermitente); la segunda,
-  106/106. El resto de gráficas y capturas no cambia. Pendiente de comprobar a mano: la leyenda
-  y el título de estas dos gráficas se ven algo borrosos en las referencias nuevas.
+  106/106. El resto de gráficas y capturas no cambia.
+- **Nitidez (fase 6, tarea 7):** medido en la captura (1366x800, `devicePixelRatio` 1) en las dos
+  gráficas: atributos del lienzo `733x366`, tamaño CSS `733.5px x 366.8px`, y posición en la página
+  `x = 444.25`, `y = 386.5 / 370` (el contenedor `col-lg-9` mide 733.5 px). El `devicePixelRatio`
+  cuadra; lo fraccionario viene del layout (columna de Bootstrap y `aspectRatio` 2 por defecto), no
+  de chart.js: el lienzo se estira 0,5 px y se compone en una posición de medio píxel, lo que
+  emborrona el texto. Ninguna opción de chart.js (`devicePixelRatio`, `aspectRatio`,
+  `maintainAspectRatio`) lo corrige, porque el ancho lo fija el contenedor; arreglarlo exigiría
+  cambiar el CSS del layout. No se cambia nada y las referencias no se regeneran.
+
+### Fase 6 — Datepicker de `ngx-bootstrap` cerca del borde inferior (fijado con E2E)
+
+- **Sin cambio visual.** Nueva prueba `datepicker-flip.spec.ts` (`readonly`): en el modal de
+  registrar coordinador a 1366x800 el input de fecha de nacimiento queda de forma natural en
+  `y = 703` (sin desplazar ni cambiar el viewport) y el calendario se abre encima
+  (`bs-datepicker-container.top`, borde inferior por encima del input). No guarda nada.
 
 ### Fase 5 — Angular 21.2 y Nebular 17 (datos de locale `es-VE`)
 
@@ -209,6 +223,6 @@ En la fase se regeneraron cinco referencias de `readonly`: las dos gráficas de 
 chart.js 4 (1 px más altas) y las tres tablas de solicitudes con la hora de `es-VE` de Angular
 21. Ninguna referencia de payload se regeneró: el HTML de Quill 2 se normaliza en el frontal
 para guardar lo mismo que Quill 1, salvo las listas con sangría, que ahora se anidan (sin E2E).
-Pendientes de comprobar a mano: la nitidez de la leyenda de las dos gráficas de línea, los
-colores de las celdas del PDF de PECA, cómo pinta la web pública las listas anidadas y el
-volteo del datepicker cerca del borde inferior.
+Pendientes de comprobar a mano: los colores de las celdas del PDF de PECA y cómo pinta la web
+pública las listas anidadas. La nitidez de las gráficas y el volteo del datepicker se cerraron en
+la fase 6 (ver «Nitidez» y «Datepicker» más arriba).

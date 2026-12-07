@@ -1,0 +1,22 @@
+[
+  {
+    "method": "PUT",
+    "path": "/steps/<id:1>",
+    "status": 200,
+    "body": {
+      "name": "Encontrar escuela",
+      "approvalType": "1",
+      "tag": "3",
+      "hasDate": "false",
+      "hasText": "true",
+      "text": "<p>Texto con <strong>negrita</strong> y un <a href=\"https://example.invalid/enlace-qa\" rel=\"noopener noreferrer\" target=\"_blank\">enlace</a> final.</p><blockquote>Cita QA</blockquote>",
+      "file": "{\"url\":\"https://someurl.com/Modelo_Carta_Presentacion.pdf\",\"name\":\"Modelo_Carta_Presentacion.pdf\"}",
+      "file2": "null",
+      "hasFile": "true",
+      "hasVideo": "false",
+      "hasChecklist": "false",
+      "hasUpload": "false",
+      "status": "1"
+    }
+  }
+]

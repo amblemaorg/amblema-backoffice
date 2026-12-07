@@ -164,4 +164,101 @@ test.describe('content', () => {
     await expectStatuses(log, [201]);
     expectWrites(log, 'web-home-save');
   });
+
+  /**
+   * Type text in a Quill editor with the real keyboard, toggling a format around a run.
+   *
+   * :param page: Page that shows the editor.
+   * :param shortcut: Format shortcut (e.g. `ControlOrMeta+b`).
+   * :param text: Text typed with the format on.
+   */
+  async function typeFormatted(page: Page, shortcut: string, text: string): Promise<void> {
+    await page.keyboard.press(shortcut);
+    await page.keyboard.type(text);
+    await page.keyboard.press(shortcut);
+  }
+
+  test('blog: create a post with formatted text', async ({ page }) => {
+    await page.goto('/pages/content/web/blog');
+    await page.getByRole('button', { name: 'Registrar', exact: true }).click();
+    const modal = page.locator('app-blog-form');
+    await modal.locator('#main-image').setInputFiles(SLIDE_IMAGE);
+    await modal.locator('#main-secondary').setInputFiles(SLIDE_IMAGE);
+    await expect(modal.locator('img.img-fluid')).toHaveCount(2);
+    await modal.locator('#post-title').fill('Entrada QA');
+
+    // Body: bold, italic and underline runs, a double space, an empty line, then a quote.
+    const editor = modal.locator('quill-editor .ql-editor');
+    await editor.click();
+    await page.keyboard.type('Texto ');
+    await typeFormatted(page, 'ControlOrMeta+b', 'negrita');
+    await page.keyboard.type(' y ');
+    await typeFormatted(page, 'ControlOrMeta+i', 'cursiva');
+    await page.keyboard.type(' y ');
+    await typeFormatted(page, 'ControlOrMeta+u', 'subrayado');
+    await page.keyboard.type(' con  doble espacio.');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('Segundo parrafo tras linea vacia.');
+    await page.keyboard.press('Enter');
+    await modal.locator('button.ql-blockquote').click();
+    await page.keyboard.type('Cita QA');
+    await expect(editor).toContainText('Cita QA');
+    await expect(editor.locator('blockquote')).toHaveCount(1);
+
+    const log = recordWrites(page);
+    await modal.getByRole('button', { name: 'Guardar', exact: true }).click();
+
+    await expectToast(page, 'Registro Post', 'Nuevo post registrado');
+    await expectStatuses(log, [201]);
+    expectWrites(log, 'blog-create-formatted');
+  });
+
+  test('web content: formatted text and character counter', async ({ page }) => {
+    await page.goto('/pages/content/steps/sponsor');
+    // First step form with a text editor (limit 1183 characters) and without a video: the
+    // form sends the video under a Math.random() name, which would make the payload unstable.
+    const step = page
+      .locator('app-form-simple-step')
+      .filter({ has: page.locator('app-textarea-editor') })
+      .filter({ hasNot: page.getByPlaceholder('URL del video') })
+      .first();
+    const editor = step.locator('app-textarea-editor .ql-editor');
+    await expect(editor).toBeVisible();
+
+    // Replace the text: bold run, a link on a typed run, and a quote.
+    await editor.click();
+    await page.keyboard.press('ControlOrMeta+a');
+    await page.keyboard.press('Delete');
+    const plain = ['Texto con ', 'negrita', ' y un ', 'enlace', ' final.', 'Cita QA'];
+    await page.keyboard.type(plain[0]);
+    await typeFormatted(page, 'ControlOrMeta+b', plain[1]);
+    await page.keyboard.type(plain[2]);
+    // Link: type the run, select it backwards and apply it from the toolbar.
+    await page.keyboard.type(plain[3]);
+    for (let i = 0; i < plain[3].length; i++) {
+      await page.keyboard.press('Shift+ArrowLeft');
+    }
+    await step.locator('button.ql-link').click();
+    await step.locator('.ql-tooltip input[type="text"]').fill('https://example.invalid/enlace-qa');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('End');
+    await page.keyboard.type(plain[4]);
+    await page.keyboard.press('Enter');
+    await step.locator('button.ql-blockquote').click();
+    await page.keyboard.type(plain[5]);
+    await expect(editor.locator('blockquote')).toHaveText(plain[5]);
+
+    // The counter shows the length of the text without tags.
+    const expected = plain.join('').length;
+    await expect(step.locator('app-textarea-editor small').first()).toHaveText(
+      new RegExp(`^\\s*${expected}\\s*/\\s*1183\\s*$`),
+    );
+
+    const log = recordWrites(page);
+    await step.getByRole('button', { name: 'Guardar' }).click();
+    await expectToast(page, 'Actualización', 'Paso actualizado');
+    await expectStatuses(log, [200]);
+    expectWrites(log, 'web-content-formatted');
+  });
 });

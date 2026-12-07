@@ -24,7 +24,7 @@ empresa, meta de lectura), se recarga y se comprueba el valor guardado.
 | `projects.spec.ts` | alta, alta con escuela repetida (400), alta en fase PECA incompleta (400), edición y borrado | `project-create`, `project-create-duplicate`, `project-create-peca-incomplete`, `project-edit`, `project-delete` |
 | `requests-project-creation.spec.ts` | solicitudes de proyecto y de creación de usuario: aprobar escuela, rechazar padrino, aprobar coordinador | `project-request-{approve-school,reject-sponsor,approve-coordinator}`, `creation-request-{approve-school,reject-sponsor,approve-coordinator}` |
 | `requests-validation-confirmation.spec.ts` | validación de información (aprobar coordinador, rechazar padrino) y confirmación de AmbLeMa (aprobar, rechazar) | `validate-info-{approve,reject}`, `amblema-confirmation-{approve,reject}` |
-| `content.spec.ts` | meta de lectura de cuarto grado (PECA); guardado de la home web (textos, diapositiva con imagen y testimonio) | `goals-save`, `web-home-save` |
+| `content.spec.ts` | meta de lectura de cuarto grado (PECA); guardado de la home web (textos, diapositiva con imagen y testimonio); alta de una entrada de blog con texto formateado en Quill (negrita, cursiva, subrayado, doble espacio, línea vacía, cita); texto formateado (negrita, enlace, cita) y contador de `app-textarea-editor` en un paso (`form-simple-step`, límite 1183) | `goals-save`, `web-home-save`, `blog-create-formatted`, `web-content-formatted` |
 | `peca-activities.spec.ts` | fecha de las olimpíadas matemáticas del lapso 1 (cuerpo `multipart/form-data`) | `math-olympics-date` |
 | `learning.spec.ts` | duración (máscara `00:00` de `ngx-mask`) del módulo de aprendizaje de prioridad 1, pasando por el stepper con un vídeo; fija los dos PUT que envía hoy el frontal (bug conocido de `onSaveAll`) | `learning-module-duration` |
 
@@ -52,6 +52,12 @@ tocar la BD) y `assets/slide.png` (imagen que sube la home web).
   lo crea. El guardado escribe las imágenes en el árbol del backend
   (`resources/images/webcontent`); `content.spec.ts` borra al final solo las no versionadas
   que creó.
+- **HTML del editor (Quill 1.3.7):** `blog-create-formatted` y `web-content-formatted` fijan el
+  HTML tal como lo guarda hoy el editor (espacios dobles literales, `<p><br></p>` para la línea
+  vacía, `<blockquote>`, enlaces con `rel`/`target`). Se escribieron con Angular 17 y Quill 1 y
+  sirven para detectar cualquier cambio de marcado al subir de versión de Quill. El enlace se
+  prueba solo en el paso (la barra del blog no tiene botón de enlace). El paso elegido es el
+  primero con editor y sin vídeo, porque con vídeo el formulario envía un nombre `Math.random()`.
 - **Correos y contraseñas:** los usuarios que se crean por formulario usan `@example.test`
   (el `EMAIL_PATTERN` del frontend limita el TLD a 6 letras, así que `.invalid` no pasa);
   los del seed usan `@example.invalid`. Las contraseñas tienen exactamente 8 caracteres.

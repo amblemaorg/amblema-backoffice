@@ -1,0 +1,15 @@
+[
+  {
+    "method": "POST",
+    "path": "/webcontent/posts",
+    "status": 201,
+    "body": {
+      "title": "Entrada QA",
+      "tag": "1",
+      "image": "<image>",
+      "image2": "<image>",
+      "status": "1",
+      "text": "<p>Texto <strong>negrita</strong> y <em>cursiva</em> y <u>subrayado</u> con  doble espacio.</p><p><br></p><p>Segundo parrafo tras linea vacia.</p><blockquote>Cita QA</blockquote>"
+    }
+  }
+]

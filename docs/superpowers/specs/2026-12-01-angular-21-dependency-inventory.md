@@ -160,6 +160,65 @@ aplicadas):
 - Siguiente paso del despliegue: el bundle de producción (`npm run build:prod` → `dist/browser`),
   solo con el visto bueno de Fidel.
 
+## Cierre de la fase 6b (2026-12-07)
+
+**ESLint en 0:** `ng lint` pasa de 1630 problemas (1627 errores y 3 avisos) a 0 errores y 0
+avisos. `@typescript-eslint/*` queda en 8.74.0. Las plantillas usan `===` en todas partes (cada
+`==` se revisó contra el tipo y ninguno se mantuvo); en `yearbook-details` hay 24 `x != null ? x :
+y` convertidos a `x ?? y`; se quitaron 34 métodos de ciclo de vida vacíos y el `ngOnInit` vacío del
+`@Injectable` `PDFReport`; el `@Output() finish` de `ProgressComponent` pasa a `finished` (8
+enlaces en los padres).
+
+**Migración del control flow hecha:** 112 ficheros (99 `.html` y 13 plantillas inline) pasan a
+`@if`/`@for` con el esquema de Angular; `admin-year.component.html` se migró a mano porque el
+esquema generaba un `@for` inválido (`let i = index` sin `;` en el origen). `prefer-control-flow`
+queda en 0. No hay `else`, `ngSwitch` ni `trackBy` en el repositorio.
+
+**Reglas desactivadas en `.eslintrc.json` (decisión de Fidel, 2026-12-07):**
+
+- `@angular-eslint/prefer-inject` (466 avisos al planificar) y
+  `@angular-eslint/prefer-standalone` (180): son modernizaciones (`inject()` y componentes
+  standalone) fuera del alcance de esta actualización. Se retoman, si se quiere, en un cambio
+  aparte.
+
+**Vigilar:** `track item` en listas de primitivos (`peca-report.html`, `peca-pdf-report-template.html`,
+`login.html`, `request-password.html`) puede emitir el aviso NG0955 (solo en desarrollo) si la
+lista trae duplicados; en ese caso, cambiar a `track $index`.
+
+**Registro visual:** sin cambios visuales en la fase 6b (ninguna referencia regenerada).
+
+**`npm run lint:ci` (hook `prepush`):** ESLint pasa, pero `stylelint` falla con «No configuration
+provided» porque no hay configuración de stylelint en el repositorio (ya era así antes de la
+actualización). Pendiente de decidir: añadir configuración o quitarlo de `lint:ci`.
+
+### Registro de cambios de las fases 6 y 6b para Fidel
+
+**Qué ha cambiado:**
+
+- Fase 6: NG04014 corregido, `@types/google.maps` y `module: preserve`, Node 24.23.0, scripts de
+  build reescritos y ficheros de despliegue sin uso eliminados, rollback del README, prueba de humo
+  de producción (`npm run smoke:prod`), prueba del datepicker, gráficas con `devicePixelRatio: 2`
+  (el PDF exportado sale a 2x), comprobaciones de la web pública y de la plantilla PECA,
+  `crypto-js` 4.2.0 y avisos de runtime de `npm audit` de 10 a 9.
+- Fase 6b: control flow integrado en todas las plantillas, ESLint de 1630 a 0, reglas
+  `prefer-inject` y `prefer-standalone` desactivadas, `README.md` con la sección de lint.
+- Comprobaciones al cerrar la fase 6b: `verify:dist` 107 pasados y 4 omitidos (dos veces seguidas),
+  `verify:mutating:dist` 41/41, `smoke:prod` 3/3 y `ng lint` en 0.
+
+**Lo que te queda por hacer:**
+
+- Las comprobaciones manuales de `.superpowers/sdd/2026-12-07-angular-21-phase-6/manual-checks.md`.
+- Decidir las propuestas abiertas de dependencias (`jspdf` 2.5.1 → 4.2.1, `xlsx` 0.18.5,
+  `katex` 0.19.1, Nebular 17.0.0 que bloquea la cdk, `cryptography.ts` probablemente muerto,
+  `es5-ext`/`word-wrap`).
+- Rotar las credenciales de GitLab de los antiguos `build.sh`/`deploy.sh` (siguen en el historial)
+  y revisar las alertas de Dependabot.
+- Decidir la propuesta de vhost para `/manifest.webmanifest`
+  (`location = /manifest.webmanifest { default_type application/manifest+json; }`).
+- Decidir qué hacer con stylelint en `lint:ci` (ver arriba).
+- Generar el bundle de producción (`npm run build:prod` → `dist/browser`), hacer el push y
+  desplegar, cuando des el visto bueno.
+
 ## Pendiente para después de esta actualización
 
 - **Bootstrap 4 → 5** (Fidel, 2026-12-01: fuera de esta actualización, se retoma después).

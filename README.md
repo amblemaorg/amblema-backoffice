@@ -63,6 +63,16 @@ bundle de Angular 11. El tipo de `/manifest.webmanifest` es `application/octet-s
 vhost pendiente, sin aplicar). El bundle de producción de Angular 21 en `dist/browser` está
 pendiente: se genera con `npm run build:prod` solo con el visto bueno de Fidel.
 
+### Lint
+
+`npm run lint` (`ng lint`) vuelve a funcionar: 0 errores y 0 avisos desde la fase 6b (era 1630).
+Las reglas `prefer-inject` y `prefer-standalone` están desactivadas en `.eslintrc.json` a
+propósito (ver el inventario de dependencias, «Cierre de la fase 6b»). El hook `prepush` ejecuta
+`npm run lint:ci` (`npm run lint` y después `npm run lint:styles`): la parte de ESLint pasa, pero
+`stylelint` falla con «No configuration provided» porque el repositorio no tiene configuración de
+stylelint (ni `.stylelintrc` ni clave en `package.json`). Mientras no se añada, el `prepush` sigue
+fallando en ese paso y hay que decidir si se configura stylelint o se quita de `lint:ci`.
+
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.

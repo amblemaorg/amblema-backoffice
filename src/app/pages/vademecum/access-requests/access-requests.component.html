@@ -4,7 +4,7 @@
     <div class="row">
       <div class="col-12 form-group">
         <label class="label">Estado:</label>
-        <nb-radio-group [(ngModel)]="status" class="d-flex" (valueChange)="onStatusChange()">
+        <nb-radio-group [(ngModel)]="status" class="d-flex" (valueChange)="onStatusChange($event)">
           <nb-radio value="pending">Pendientes</nb-radio>
           <nb-radio value="approved">Aprobadas</nb-radio>
           <nb-radio value="rejected">Rechazadas</nb-radio>

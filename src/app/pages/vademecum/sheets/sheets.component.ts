@@ -158,6 +158,11 @@ export class SheetsComponent implements OnInit, OnDestroy {
     return { status: this.status, sheetTypeId: this.sheetTypeId, q: this.query.trim() };
   }
 
+  onStatusChange(status: SheetStatus | null): void {
+    this.status = status;
+    this.applyFilters();
+  }
+
   applyFilters(): void {
     this.source.setFilters(this.filters());
   }

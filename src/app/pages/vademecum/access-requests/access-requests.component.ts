@@ -150,7 +150,8 @@ export class AccessRequestsComponent implements OnInit, OnDestroy {
 
   // --- Solicitudes ---
 
-  onStatusChange(): void {
+  onStatusChange(status: AccessRequestStatus): void {
+    this.status = status;
     this.requestsSettings = this.buildRequestsSettings(this.status);
     this.reloadRequests();
   }

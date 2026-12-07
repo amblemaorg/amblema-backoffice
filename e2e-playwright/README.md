@@ -177,6 +177,8 @@ editar o borrar.
 
 ## Contenido
 
+- `tests/datepicker-flip.spec.ts`: el calendario de `ngx-bootstrap` se abre encima del input de
+  fecha de nacimiento (modal de registrar coordinador, 1366x800); no guarda nada.
 - `tests/login.spec.ts`: formulario, error de credenciales, contraseña limitada a 8
   caracteres, login y redirección de rutas protegidas.
 - `tests/navigation.spec.ts`: una captura por cada ruta del menú (`tests/data.ts`).

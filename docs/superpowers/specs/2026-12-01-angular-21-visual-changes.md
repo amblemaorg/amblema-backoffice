@@ -243,3 +243,9 @@ a la de Angular 17 salvo `cell: cell`; PDF generado con la seed: celdas amarilla
 0 %, encabezados azules y lapsos verdes) y cómo pinta la web pública las listas anidadas (bien,
 ver la fase 5 de Quill 2). La nitidez de las gráficas (resuelta con `devicePixelRatio: 2`) y el volteo del datepicker se cerraron en
 la fase 6 (ver «Nitidez» y «Datepicker» más arriba).
+
+**Punto de control de la fase 6 (2026-12-07):** Angular 21.2.27, Node 24.23.0. `master` sin
+commits nuevos. `readonly` 107 pasadas + 4 omitidas dos veces seguidas, `mutating` 41/41, `amblema_qa` sin cambios, `smoke:prod` 3/3, ESLint 1630 sin cambios. En la fase se regeneraron dos referencias (las gráficas de línea con
+`devicePixelRatio: 2`) y se añadió la prueba del volteo del datepicker; ninguna referencia de
+payload cambió. Builds de `production`, `staging` y `support` en `/tmp` correctos (con service
+worker solo en producción y staging).

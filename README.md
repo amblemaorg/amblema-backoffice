@@ -55,6 +55,14 @@ antes del pull: basta devolver ese checkout al commit anterior (por ejemplo `git
 Los scripts borrados (`build.sh`, `deploy.sh`) contenían credenciales de GitLab que siguen en el
 historial de git. Hay que rotarlas.
 
+### Prueba de humo y siguiente paso
+
+`npm run smoke:prod` (desde `e2e-playwright/`, ver su README) construye una copia en `/tmp`, la sirve
+con el nginx y el vhost de producción y comprueba el service worker y la actualización desde el
+bundle de Angular 11. El tipo de `/manifest.webmanifest` es `application/octet-stream` (propuesta de
+vhost pendiente, sin aplicar). El bundle de producción de Angular 21 en `dist/browser` está
+pendiente: se genera con `npm run build:prod` solo con el visto bueno de Fidel.
+
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.

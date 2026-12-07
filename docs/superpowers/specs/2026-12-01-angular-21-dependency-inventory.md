@@ -77,7 +77,7 @@ corregidos con ese dato: `ngx-mask`, `ngx-image-compress`, `ng-multiselect-dropd
 | builder `browser` (webpack) | `@angular-devkit/build-angular:browser` | **Hecho (fase 4):** `application` (esbuild), `outputPath: {base: "dist"}` → `dist/browser` |
 | `@types/node` | 8.10.66 | **Hecho (fase 3):** 16.18.87 (última 16.18 con TypeScript 4.6) |
 | `patch-package` | sin carpeta `patches/` | **Retirado (fase 3)** |
-| Node del contenedor | 14.15.3 | **22.23.5 desde la fase 5** (Angular 18 a 21; 18.20.8 en la fase 4, 16.20.2 en la fase 3). Imágenes anteriores etiquetadas `amblema-backoffice-node14` y `amblema-backoffice-node18`. Se pasó directamente a la 22 (la 20 ya no tiene soporte; Angular 20-21 y `@ng-select/ng-select` 20 exigen `^22.12`). La 22 deja de tener soporte en abril de 2027: valorar Node 24 en la fase 6 |
+| Node del contenedor | 14.15.3 | **22.23.5 desde la fase 5** (Angular 18 a 21; 18.20.8 en la fase 4, 16.20.2 en la fase 3). Imágenes anteriores etiquetadas `amblema-backoffice-node14` y `amblema-backoffice-node18`. Se pasó directamente a la 22 (la 20 ya no tiene soporte; Angular 20-21 y `@ng-select/ng-select` 20 exigen `^22.12`). **Fase 6: Node 24.23.0** (imagen etiquetada `amblema-backoffice-node22` para volver atrás). La 22 deja de tener soporte en abril de 2027 |
 | `@types/node` | — | — | **Fase 5:** 22.20.7 (antes 18.19) |
 | ESLint | 8.57.1 + `@angular-eslint` | — | **Fase 5:** `@angular-eslint/*` 18.4.3 → 19.8.1 → 20.7.0 → 21.4.0; `@typescript-eslint` 7.18.0 sin cambios. Recuento por salto en «Pendiente para la fase 6» |
 
@@ -88,7 +88,7 @@ corregidos con ese dato: `ngx-mask`, `ngx-image-compress`, `ng-multiselect-dropd
   librerías puede mover la ruta del CSS.
 - `angular.json > scripts` carga jQuery, Bootstrap JS, KaTeX, Quill (global), Font Awesome
   y html2canvas fuera del bundle; con el builder `application` siguen soportados.
-- `@types/googlemaps` (global) se sustituye por `@types/google.maps` cuando `@angular/google-maps` lo haga (la 12.2 aún depende de `@types/googlemaps`). En la 21.2.14 sigue compilando con `@types/googlemaps`.
+- `@types/googlemaps` (global) sustituido por `@types/google.maps` 3.67.1 en la fase 6 (`googlemaps` ya solo aparece en documentos históricos).
 - **`@angular/cdk` ↔ Nebular 17:** la cdk se queda en 21.0.6 mientras Nebular importe `_VIEW_REPEATER_STRATEGY`. Un `ng update` o un `npm install` que la suba a 21.1+ rompe el build ("No matching export").
 - **`angular2-smart-table` 4.2.0 ↔ Angular ≥ 21.2:** no bajar Angular de la 21.2 con esta versión.
 
@@ -109,21 +109,55 @@ corregidos con ese dato: `ngx-mask`, `ngx-image-compress`, `ng-multiselect-dropd
   `ng generate @angular/core:control-flow`. Quitaría los 867 errores de `prefer-control-flow`.
 - **`@angular/cdk`:** subir a 21.2 cuando Nebular publique una versión sin
   `_VIEW_REPEATER_STRATEGY`.
-- **`tsconfig.json`:** `module: commonjs` con `moduleResolution: bundler` (migración de la 20).
-  El build no se queja, pero `tsc` a secas y el IDE dan TS5095. Alinearlos.
+- **`tsconfig.json`:** *cerrado en la fase 6*: `module: preserve` con `moduleResolution: bundler` (antes `commonjs`, que daba TS5095 en `tsc` y el IDE).
 - **`src/main.ts`:** la migración de la 21 dejó una coma final en `bootstrapModule(...)`. Se deja
   tal cual (sin modernizar el estilo).
-- **NG04014 con `ng serve` (pendiente de la decisión de Fidel):** la ruta `pages/requests` tiene a
+- **NG04014 con `ng serve` (*cerrado en la fase 6*, ver más abajo):** la ruta `pages/requests` tiene a
   la vez `children` y `loadChildren`. La validación de rutas solo corre en desarrollo, así que
   no afecta a las builds de producción ni al E2E con `dist`. Es anterior a esta fase y no se ha
   corregido.
-- **`@types/googlemaps` → `@types/google.maps`** y **Node 24** (la 22 pierde soporte en abril de
-  2027).
+- **`@types/googlemaps` → `@types/google.maps`** y **Node 24:** *cerrados en la fase 6*.
 - **Comprobaciones manuales pendientes:** la leyenda y el título de las dos gráficas de línea
   con chart.js 4 se ven algo borrosos en las referencias regeneradas (`enrolled-schools-chart`,
   `sponsor-status-chart`); los colores de las celdas del PDF de PECA (en la 19 se corrigió en el
   código la pérdida de filas por `this.cell`); cómo pinta la web pública las listas anidadas
   que guarda Quill 2; el datepicker cerca del borde inferior (ningún test fija el volteo).
+
+## Cierre de la fase 6 (2026-12-07)
+
+**Cerrado en la fase 6:** NG04014 con `ng serve` (rutas `children` duplicadas de `requests`,
+`content` y `report` y `pathMatch: "full"` en la redirección de `pages`), `@types/google.maps`,
+`module: preserve`, Node 24.23.0, scripts de build reescritos y ficheros de despliegue sin uso
+eliminados (`build.sh`, `deploy.sh`, `prod.Dockerfile`, `deploy.Dockerfile`, `server/`), rollback
+del README con `git restore --source` sobre `dist/browser`, prueba de humo de producción
+(`npm run smoke:prod`, service worker y actualización desde Angular 11), prueba del volteo del
+datepicker, gráficas de línea con `devicePixelRatio: 2` y comprobaciones de la web pública y del
+PDF de PECA.
+
+**Dependencias (`npm audit`):** `crypto-js` 4.1.1 → 4.2.0 (exacta; la clave y el IV son crudos, así que el
+cambio de PBKDF2 no afecta). Avisos de runtime 10 → 9. **Propuestas abiertas para Fidel** (no
+aplicadas):
+
+- `jspdf` 2.5.1 → 4.2.1 (salto mayor, aviso crítico; limpia `dompurify`, `canvg` y `fflate`;
+  exige revisar los PDF).
+- `xlsx` 0.18.5: sin arreglo en npm (solo tarball de la CDN del autor o sustituir la librería).
+- `katex` 0.15.6 → 0.19.1: fuera del rango declarado.
+- `@nebular/theme` 17.0.0 sigue con avisos y bloquea la cdk.
+- `cryptography.ts`: clave fija y ECB con `crypto-js` (deprecada); probablemente código muerto,
+  confirmar y retirar.
+- `es5-ext`/`word-wrap` (cadena de build de `pdfmake`, bajo/moderado): no tocados.
+
+**Siguen pendientes:**
+
+- `@angular/cdk` 21.0.6 fijada por Nebular 17.0.0 (ver «Acoplamientos»).
+- Rotar las credenciales de GitLab de los antiguos `build.sh`/`deploy.sh` (siguen en el
+  historial de git) y revisar las alertas de Dependabot.
+- `/manifest.webmanifest` se sirve como `application/octet-stream` (nginx 1.17.8): propuesta
+  `location = /manifest.webmanifest { default_type application/manifest+json; }` en
+  `vhost-template.conf`, **no aplicada** (Fidel decidió no tocar el vhost).
+- Comprobaciones manuales de Fidel: `.superpowers/sdd/2026-12-07-angular-21-phase-6/manual-checks.md`.
+- Siguiente paso del despliegue: el bundle de producción (`npm run build:prod` → `dist/browser`),
+  solo con el visto bueno de Fidel.
 
 ## Pendiente para después de esta actualización
 

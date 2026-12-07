@@ -70,6 +70,7 @@ export function areaAppliesTo(area: Area, sheetTypeId: string | null): boolean {
 
 /** Grados como en Section.grade, más "Todos" (GES-02). */
 export const GRADE_OPTIONS: { value: string; label: string }[] = [
+  { value: 'all', label: 'Todos' },
   { value: '0', label: 'Preescolar' },
   { value: '1', label: '1.º' },
   { value: '2', label: '2.º' },
@@ -77,7 +78,6 @@ export const GRADE_OPTIONS: { value: string; label: string }[] = [
   { value: '4', label: '4.º' },
   { value: '5', label: '5.º' },
   { value: '6', label: '6.º' },
-  { value: 'all', label: 'Todos' },
 ];
 
 export const SHEET_STATUS_LABELS: { [status in SheetStatus]: { label: string; color: string } } = {

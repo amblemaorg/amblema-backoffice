@@ -29,6 +29,7 @@ import { SheetTypesComponent } from './catalog-settings/sheet-types.component';
 import { AreasComponent } from './catalog-settings/areas.component';
 import { SiteTextsComponent } from './catalog-settings/site-texts.component';
 import { ModerationComponent } from './moderation/moderation.component';
+import { TeachersComponent } from './teachers/teachers.component';
 
 @NgModule({
   declarations: [
@@ -41,6 +42,7 @@ import { ModerationComponent } from './moderation/moderation.component';
     AreasComponent,
     SiteTextsComponent,
     ModerationComponent,
+    TeachersComponent,
   ],
   imports: [
     CommonModule,

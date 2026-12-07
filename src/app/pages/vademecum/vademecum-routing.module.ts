@@ -6,6 +6,7 @@ import { AccessRequestsComponent } from './access-requests/access-requests.compo
 import { SheetsComponent } from './sheets/sheets.component';
 import { CatalogSettingsComponent } from './catalog-settings/catalog-settings.component';
 import { ModerationComponent } from './moderation/moderation.component';
+import { TeachersComponent } from './teachers/teachers.component';
 
 /** Rutas del módulo Vademécum (BO-01). El permiso se valida en pages-routing con VademecumGuard. */
 const routes: Routes = [
@@ -14,6 +15,7 @@ const routes: Routes = [
   { path: 'sheets', component: SheetsComponent },
   { path: 'catalog-settings', component: CatalogSettingsComponent },
   { path: 'access-requests', component: AccessRequestsComponent },
+  { path: 'teachers', component: TeachersComponent },
   { path: 'moderation', component: ModerationComponent },
   { path: 'indicators', component: IndicatorsComponent },
 ];

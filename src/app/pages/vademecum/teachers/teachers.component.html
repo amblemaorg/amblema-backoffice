@@ -1,0 +1,42 @@
+<nb-card>
+  <nb-card-header>Docentes con acceso a Vademécum</nb-card-header>
+  <nb-card-body>
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-4 form-group">
+        <label class="label">Año escolar:</label>
+        <select class="form-control" [(ngModel)]="filters.schoolYearId" (change)="onFilterChange()">
+          <option [ngValue]="null">Año vigente</option>
+          <option *ngFor="let year of schoolYears" [ngValue]="year.id">{{ year.name }}</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 form-group">
+        <label class="label">Escuela:</label>
+        <select class="form-control" [(ngModel)]="filters.schoolId" (change)="onFilterChange()"
+          [disabled]="filters.origin === 'external'">
+          <option [ngValue]="null">Todas</option>
+          <option *ngFor="let school of schools" [ngValue]="school.id">{{ school.name }}</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 form-group">
+        <label class="label">Tipo:</label>
+        <nb-radio-group [(ngModel)]="filters.origin" class="d-flex" (valueChange)="onOriginChange($event)">
+          <nb-radio [value]="null">Todos</nb-radio>
+          <nb-radio value="enrollment">Docente</nb-radio>
+          <nb-radio value="external">Externo</nb-radio>
+        </nb-radio-group>
+      </div>
+      <div class="col-12 col-md-8 form-group">
+        <label class="label">Buscar:</label>
+        <input nbInput fullWidth placeholder="Buscar por nombre, correo o cédula" [(ngModel)]="filters.q"
+          (ngModelChange)="onSearch()" />
+      </div>
+      <div class="col-12 col-md-4 form-group d-flex align-items-end">
+        <button nbButton status="basic" [disabled]="!hasFilters" (click)="clearFilters()">Limpiar</button>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <ng2-smart-table [source]="teachersSource" [settings]="teachersSettings"></ng2-smart-table>
+    </div>
+  </nb-card-body>
+</nb-card>

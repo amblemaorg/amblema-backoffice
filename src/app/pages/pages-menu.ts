@@ -268,6 +268,10 @@ export const MENU_ITEMS: NbMenuItem[] = [
         link: "/pages/vademecum/access-requests",
       },
       {
+        title: "Docentes con acceso",
+        link: "/pages/vademecum/teachers",
+      },
+      {
         title: "Moderación de comentarios",
         link: "/pages/vademecum/moderation",
       },

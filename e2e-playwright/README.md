@@ -245,7 +245,7 @@ y la imagen `devbinaural/nginx-angular:latest`) comprueba el despliegue real:
   `vhost-template.conf` de producción; `dist/browser` es un symlink que el test de actualización
   cambia de `old` a `new` (mismo origen, así se ejercita el service worker real).
 - Ejecuta el proyecto `smoke` (`tests/smoke/prod-sw.spec.ts`): ficheros y tipos que sirve nginx,
-  registro del service worker y actualización desde Angular 11. Todo corta `amblema.org`
+  registro del service worker y actualización desde Angular 11 y vuelta atrás a Angular 11. Todo corta `amblema.org`
   (`page.route` más `--host-resolver-rules`, que cubre las peticiones del propio service worker).
 - El proyecto solo existe con `SMOKE_PROD=1` (lo pone el script): no entra en `verify:dist`,
   `verify:mutating:dist` ni en un `playwright test` sin proyecto.

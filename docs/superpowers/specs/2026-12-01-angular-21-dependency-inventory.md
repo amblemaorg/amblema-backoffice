@@ -151,11 +151,19 @@ aplicadas):
 **Siguen pendientes:**
 
 - `@angular/cdk` 21.0.6 fijada por Nebular 17.0.0 (ver «Acoplamientos»).
-- Rotar las credenciales de GitLab de los antiguos `build.sh`/`deploy.sh` (siguen en el
-  historial de git) y revisar las alertas de Dependabot.
+- Rotar las credenciales de los antiguos `build.sh`/`deploy.sh` (siguen en el historial de git):
+  primero el token de Docker Hub de `devbinaural` (activo; permite publicar
+  `devbinaural/nginx-angular:latest`, la etiqueta que ejecuta producción) y después la contraseña
+  de GitLab de `gitlab.binauraldev.com` (solo en comentarios). Revisar también las alertas de
+  Dependabot. Propuesta **no aplicada**: fijar la imagen por digest en `docker-compose.yml`
+  (`devbinaural/nginx-angular@sha256:5edccf37fbdfb050cce3c0e259e303025274b4e94a14f84a087ce368e6ce398e`).
 - `/manifest.webmanifest` se sirve como `application/octet-stream` (nginx 1.17.8): propuesta
   `location = /manifest.webmanifest { default_type application/manifest+json; }` en
   `vhost-template.conf`, **no aplicada** (Fidel decidió no tocar el vhost).
+- Propuesta de vhost, **no aplicada**, pendiente de Fidel (mejor junto con la anterior):
+  `location = /index.html { add_header Cache-Control "no-cache"; }`. Un cliente sin service worker
+  puede reutilizar un `index.html` de Angular 11 de la caché HTTP y pedir un `main-es2015.*.js`
+  que ya no existe (404): página en blanco hasta forzar la recarga.
 - Comprobaciones manuales de Fidel: `.superpowers/sdd/2026-12-07-angular-21-phase-6/manual-checks.md`.
 - Siguiente paso del despliegue: el bundle de producción (`npm run build:prod` → `dist/browser`),
   solo con el visto bueno de Fidel.
@@ -166,8 +174,8 @@ aplicadas):
 avisos. `@typescript-eslint/*` queda en 8.74.0. Las plantillas usan `===` en todas partes (cada
 `==` se revisó contra el tipo y ninguno se mantuvo); en `yearbook-details` hay 24 `x != null ? x :
 y` convertidos a `x ?? y`; se quitaron 34 métodos de ciclo de vida vacíos y el `ngOnInit` vacío del
-`@Injectable` `PDFReport`; el `@Output() finish` de `ProgressComponent` pasa a `finished` (8
-enlaces en los padres).
+`@Injectable` `PDFReport`; el `@Output() finish` de `ProgressComponent` pasa a `finished` (27
+enlaces `(finished)` en los padres).
 
 **Migración del control flow hecha:** 112 ficheros (99 `.html` y 13 plantillas inline) pasan a
 `@if`/`@for` con el esquema de Angular; `admin-year.component.html` se migró a mano porque el
@@ -187,7 +195,7 @@ lista trae duplicados; en ese caso, cambiar a `track $index`.
 
 **Registro visual:** sin cambios visuales en la fase 6b (ninguna referencia regenerada).
 
-**`npm run lint:ci` (hook `prepush`):** ESLint pasa, pero `stylelint` falla con «No configuration
+**`npm run lint:ci` (lo ejecuta el script de npm `prepush`; no hay hook de git):** ESLint pasa, pero `stylelint` falla con «No configuration
 provided» porque no hay configuración de stylelint en el repositorio (ya era así antes de la
 actualización). Pendiente de decidir: añadir configuración o quitarlo de `lint:ci`.
 
@@ -203,7 +211,7 @@ actualización). Pendiente de decidir: añadir configuración o quitarlo de `lin
 - Fase 6b: control flow integrado en todas las plantillas, ESLint de 1630 a 0, reglas
   `prefer-inject` y `prefer-standalone` desactivadas, `README.md` con la sección de lint.
 - Comprobaciones al cerrar la fase 6b: `verify:dist` 107 pasados y 4 omitidos (dos veces seguidas),
-  `verify:mutating:dist` 41/41, `smoke:prod` 3/3 y `ng lint` en 0.
+  `verify:mutating:dist` 41/41, `smoke:prod` 3/3 (después, con la vuelta atrás 21 → 11, 4/4) y `ng lint` en 0.
 
 **Lo que te queda por hacer:**
 
@@ -211,10 +219,14 @@ actualización). Pendiente de decidir: añadir configuración o quitarlo de `lin
 - Decidir las propuestas abiertas de dependencias (`jspdf` 2.5.1 → 4.2.1, `xlsx` 0.18.5,
   `katex` 0.19.1, Nebular 17.0.0 que bloquea la cdk, `cryptography.ts` probablemente muerto,
   `es5-ext`/`word-wrap`).
-- Rotar las credenciales de GitLab de los antiguos `build.sh`/`deploy.sh` (siguen en el historial)
-  y revisar las alertas de Dependabot.
-- Decidir la propuesta de vhost para `/manifest.webmanifest`
-  (`location = /manifest.webmanifest { default_type application/manifest+json; }`).
+- Rotar las credenciales de los antiguos `build.sh`/`deploy.sh` (siguen en el historial): primero
+  el token de Docker Hub de `devbinaural` (activo) y después la contraseña de GitLab (comentada).
+  Revisar las alertas de Dependabot y decidir si se fija la imagen nginx por digest en
+  `docker-compose.yml` (propuesta, no aplicada).
+- Decidir las propuestas de vhost: `/manifest.webmanifest`
+  (`location = /manifest.webmanifest { default_type application/manifest+json; }`) y
+  `location = /index.html { add_header Cache-Control "no-cache"; }`.
+- Confirmar qué rama hace pull el servidor de producción antes de desplegar.
 - Decidir qué hacer con stylelint en `lint:ci` (ver arriba).
 - Generar el bundle de producción (`npm run build:prod` → `dist/browser`), hacer el push y
   desplegar, cuando des el visto bueno.

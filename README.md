@@ -47,30 +47,51 @@ git commit -m "Roll back dist/browser to <commit-anterior>"
 ```
 
 y desplegar ese commit. En el servidor, la copia previa es el `dist/browser` que tenía su checkout
-antes del pull: basta devolver ese checkout al commit anterior (por ejemplo `git reset --hard
-<commit-anterior>`) para recuperarla.
+antes del pull: basta aplicar en el servidor el mismo `git restore --source=<commit-anterior>
+--staged --worktree -- dist/browser` (sin `git reset --hard`, que además descartaría cualquier edición
+local del vhost o del compose en el servidor). El commit de vuelta atrás debe llegar a la rama que
+el servidor hace pull; si no, el siguiente `git pull` normal vuelve a aplicar el commit malo.
+
+La rama que hace pull el servidor de producción no está confirmada (`actualizacion-stack` o
+`master`): Fidel debe confirmarla antes de desplegar, para no desplegar un commit que el servidor
+nunca ve.
 
 ### Credenciales
 
-Los scripts borrados (`build.sh`, `deploy.sh`) contenían credenciales de GitLab que siguen en el
-historial de git. Hay que rotarlas.
+Los scripts borrados (`build.sh`, `deploy.sh`) contenían credenciales que siguen en el historial de
+git. Hay que rotarlas, en este orden:
+
+1. **Token de Docker Hub de la cuenta `devbinaural` (activo, líneas sin comentar).** Rotar primero:
+   con él se puede publicar `devbinaural/nginx-angular:latest`, la etiqueta mutable con la que
+   producción ejecuta nginx (`restart: always`) y que usa la prueba de humo.
+2. **Contraseña de GitLab (`gitlab.binauraldev.com`, solo en comentarios).** Rotarla también.
+
+Los valores no se escriben en ningún documento. Propuesta, **no aplicada** (pendiente de Fidel):
+fijar la imagen por digest en `docker-compose.yml`
+(`devbinaural/nginx-angular@sha256:5edccf37fbdfb050cce3c0e259e303025274b4e94a14f84a087ce368e6ce398e`, la copia local, nginx 1.17.8; se obtiene con
+`docker image inspect devbinaural/nginx-angular:latest --format '{{index .RepoDigests 0}}'`).
 
 ### Prueba de humo y siguiente paso
 
 `npm run smoke:prod` (desde `e2e-playwright/`, ver su README) construye una copia en `/tmp`, la sirve
 con el nginx y el vhost de producción y comprueba el service worker y la actualización desde el
 bundle de Angular 11. El tipo de `/manifest.webmanifest` es `application/octet-stream` (propuesta de
-vhost pendiente, sin aplicar). El bundle de producción de Angular 21 en `dist/browser` está
+vhost pendiente, sin aplicar). Segunda propuesta de vhost, también **sin aplicar** y pendiente de
+Fidel: `location = /index.html { add_header Cache-Control "no-cache"; }`. Sin ella, un cliente que
+el service worker no controla puede reutilizar un `index.html` de Angular 11 en la caché HTTP, cuyo
+`main-es2015.*.js` ya no existe tras el despliegue (404): página en blanco hasta forzar la recarga.
+Conviene cambiar el vhost una sola vez, junto con la del `manifest.webmanifest`. La prueba de humo
+también cubre la vuelta atrás de Angular 21 a Angular 11. El bundle de producción de Angular 21 en `dist/browser` está
 pendiente: se genera con `npm run build:prod` solo con el visto bueno de Fidel.
 
 ### Lint
 
 `npm run lint` (`ng lint`) vuelve a funcionar: 0 errores y 0 avisos desde la fase 6b (era 1630).
 Las reglas `prefer-inject` y `prefer-standalone` están desactivadas en `.eslintrc.json` a
-propósito (ver el inventario de dependencias, «Cierre de la fase 6b»). El hook `prepush` ejecuta
-`npm run lint:ci` (`npm run lint` y después `npm run lint:styles`): la parte de ESLint pasa, pero
+propósito (ver el inventario de dependencias, «Cierre de la fase 6b»). El script `prepush` (un script
+de npm; no hay husky ni hook de git, así que nada falla al hacer push) ejecuta `npm run lint:ci` (`npm run lint` y después `npm run lint:styles`): la parte de ESLint pasa, pero
 `stylelint` falla con «No configuration provided» porque el repositorio no tiene configuración de
-stylelint (ni `.stylelintrc` ni clave en `package.json`). Mientras no se añada, el `prepush` sigue
+stylelint (ni `.stylelintrc` ni clave en `package.json`). Mientras no se añada, `lint:ci` sigue
 fallando en ese paso y hay que decidir si se configura stylelint o se quita de `lint:ci`.
 
 ## Development server

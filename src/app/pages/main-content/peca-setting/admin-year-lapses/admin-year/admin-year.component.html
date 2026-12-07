@@ -2,10 +2,12 @@
   <nb-card-header>Años Escolares</nb-card-header>
 
   <nb-list class="w-100">
-    <nb-list-item class="d-flex justify-content-between" *ngFor="let item of (data$ | async) let i = index">
-      <span>{{ item.name }}</span>
-      <span class="font-weight-bold text-info">{{ item.status === '1' ? 'Activo' : 'Finalizado' }}</span>
-    </nb-list-item>
+    @for (item of (data$ | async); track item) {
+      <nb-list-item class="d-flex justify-content-between">
+        <span>{{ item.name }}</span>
+        <span class="font-weight-bold text-info">{{ item.status === '1' ? 'Activo' : 'Finalizado' }}</span>
+      </nb-list-item>
+    }
   </nb-list>
 </nb-card>
 

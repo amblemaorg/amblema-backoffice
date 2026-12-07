@@ -51,36 +51,6 @@ const routes: Routes = [
         path: "requests",
         loadChildren: () =>
           import("./request/request.module").then((m) => m.RequestModule),
-        children: [
-          {
-            path: "creation-requests",
-            loadChildren: () =>
-              import(
-                "./request/creation-requests/creation-requests.module"
-              ).then((m) => m.CreationRequestsModule),
-          },
-          {
-            path: "project-requests",
-            loadChildren: () =>
-              import("./request/project-requests/project-requests.module").then(
-                (m) => m.ProjectRequestsModule
-              ),
-          },
-          {
-            path: "requests-validate-information",
-            loadChildren: () =>
-              import(
-                "./request/requests-validate-information/requests-validate-information.module"
-              ).then((m) => m.RequestsValidateInformationModule),
-          },
-          {
-            path: "amblema-confirmation-request",
-            loadChildren: () =>
-              import(
-                "./request/amblema-confirmation-request/amblema-confirmation-request.module"
-              ).then((m) => m.AmblemaConfirmationRequestModule),
-          },
-        ],
       },
       {
         path: "content",
@@ -88,36 +58,6 @@ const routes: Routes = [
           import("./main-content/main-content.module").then(
             (m) => m.MainContentModule
           ),
-        children: [
-          {
-            path: "web",
-            loadChildren: () =>
-              import("./main-content/web-content/web-content.module").then(
-                (m) => m.WebContentModule
-              ),
-          },
-          {
-            path: "steps",
-            loadChildren: () =>
-              import("./main-content/steps/steps.module").then(
-                (m) => m.StepsModule
-              ),
-          },
-          {
-            path: "learning",
-            loadChildren: () =>
-              import("./main-content/learning/learning.module").then(
-                (m) => m.LearningModule
-              ),
-          },
-          {
-            path: "peca-setting",
-            loadChildren: () =>
-              import("./main-content/peca-setting/peca-setting.module").then(
-                (m) => m.PecaSettingModule
-              ),
-          },
-        ],
       },
       {
         path: "projects",
@@ -128,71 +68,6 @@ const routes: Routes = [
         path: "report",
         loadChildren: () =>
           import("./report/report.module").then((m) => m.ReportModule),
-        children: [
-          {
-            path: "diagnostic-report",
-            loadChildren: () =>
-              import(
-                "./report/diagnostic-report/diagnostic-report.module"
-              ).then((m) => m.DiagnosticReportModule),
-          },
-          {
-            path: "peca-report",
-            loadChildren: () =>
-              import("./report/peca-report/peca-report.module").then(
-                (m) => m.PecaReportModule
-              ),
-          },
-          {
-            path: "sponsor-report",
-            loadChildren: () =>
-              import("./report/sponsor-report/sponsor-report.module").then(
-                (m) => m.SponsorReportModule
-              ),
-          },
-          {
-            path: "coordinator-report",
-            loadChildren: () =>
-              import(
-                "./report/coordinator-report/coordinator-report.module"
-              ).then((m) => m.CoordinatorReportModule),
-          },
-          {
-            path: "school-report",
-            loadChildren: () =>
-              import("./report/school-report/school-report.module").then(
-                (m) => m.SchoolReportModule
-              ),
-          },
-          {
-            path: "teacher-report",
-            loadChildren: () =>
-              import("./report/teacher-report/teacher-report.module").then(
-                (m) => m.TeacherReportModule
-              ),
-          },
-          {
-            path: "math-olympics-report",
-            loadChildren: () =>
-              import(
-                "./report/math-olympics-report/math-olympics-report.module"
-              ).then((m) => m.MathOlympicsReportModule),
-          },
-          {
-            path: "enrolled-schools-report",
-            loadChildren: () =>
-              import(
-                "./report/graphics-report/enrolled-schools-report/enrolled-schools-report.module"
-              ).then((m) => m.EnrolledSchoolsReportModule),
-          },
-          {
-            path: "sponsor-status",
-            loadChildren: () =>
-              import(
-                "./report/graphics-report/sponsor-status/sponsor-status.module"
-              ).then((m) => m.SponsorStatusModule),
-          },
-        ],
       },
       // Redirect To
       {

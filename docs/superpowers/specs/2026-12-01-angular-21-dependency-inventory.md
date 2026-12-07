@@ -4,19 +4,20 @@ Datos tomados el 2026-12-01 del registro de npm (`peerDependencies` de cada vers
 y del uso real en `src/` y `angular.json`, después de retirar las dependencias muertas
 (fase 0, tarea 1). Es la entrada de los planes de las fases 1 a 6.
 
-**Estado (2026-12-07, fase 4 cerrada):** Angular 17.3.12, CLI/build-angular 17.3.17,
-CDK/google-maps 17.3.10, TypeScript 5.4.5, RxJS 7.8.1, `zone.js` 0.14.10, Node 18.20.8 (npm 10)
-en el contenedor. Builder `application` (esbuild): `ng build` deja la app en `dist/browser`, la
-ruta de nginx; build de E2E en ~1 min (antes ~6). Nebular 13.0.0, `ngx-bootstrap` 12.0.0,
-`@ng-select/ng-select` 12.0.7, `ngx-owl-carousel-o` 17.0.1, `ngx-quill` 24.0.5 (Quill 1.3.7),
-`angular2-smart-table` 3.8.0, `ngx-mask` 19.0.0, `ng-multiselect-dropdown` 1.0.0,
-`@angular-eslint/*` 17.5.3 (ESLint 8.57.1, `@typescript-eslint` 7.18.0), `@types/node` 18.19.
-Ya no queda ninguna librería View Engine (sin `ngcc`). Siguen en su versión hasta la fase 5
-(Angular 18 los exige): `@ngxs/*` 3.8.2, `ng2-charts` 3.1.2 + `chart.js` 3.9.1,
-`ngx-image-compress` 15.1.5; Quill 2 llega con `ngx-quill` 26. ESLint: 113 errores y 3 avisos
-sin corregir, los mismos que en la fase 3 (no es puerta de fase; se corrigen en la fase 6b).
-NGXS 3.8 obliga a tener `NgxsModule.forRoot` en `AppModule`. Nebular publica su Sass por
-`exports`: sus imports van sin `~`.
+**Estado (2026-12-07, fase 5 cerrada):** Angular 21.2.27, CLI/build-angular 21.2.32,
+`@angular/google-maps` 21.2.14, **`@angular/cdk` 21.0.6** (no 21.2: ver la tabla), TypeScript
+5.9.3, RxJS 7.8.1, `zone.js` 0.15.1 (con `provideZoneChangeDetection()` explícito en `main.ts`,
+migración de la 21), Node 22.23.5 (npm 10.9) en el contenedor. Nebular 17.0.0, `@ngxs/store`
+21.0.0 (sin `logger-plugin` ni `storage-plugin`; `selectorOptions` de la 3.8 fijados en
+`NgxsModule.forRoot`), `ngx-bootstrap` 21.2.2, `@ng-select/ng-select` 21.8.2,
+`ngx-owl-carousel-o` 21.0.3, `ngx-quill` 30.1.3 con Quill 2.0.3 (`valueGetter` común
+`quillHtmlValueGetter`), `ng2-charts` 10.0.0 + `chart.js` 4.6.3, `angular2-smart-table` 4.2.0 +
+`lodash-es` 4.18.1, `ngx-mask` 21.1.0, `ngx-image-compress` 18.1.7, `ng-multiselect-dropdown`
+1.0.0, `@angular-eslint/*` 21.4.0 (ESLint 8.57.1, `@typescript-eslint` 7.18.0), `@types/node`
+22.20.7. Siguen en `NgModule` con `standalone: false` (migración de la 19), inyección por
+constructor y `*ngIf`/`*ngFor`: la migración de control flow que lanza `ng update` de la 21 se
+revirtió (no objetivo; queda para la fase 6b). ESLint: **1627 errores y 3 avisos** sin corregir
+(116 en la 18 → 297 en la 19 → 764 en la 20 → 1630 en la 21; ver «Pendiente para la fase 6»).
 
 Nota: Angular 22 ya existe y varias librerías tienen su `latest` en 22. El objetivo sigue
 siendo **Angular 21** (Nebular 17, la última, exige `^21`): en cada salto se instala la
@@ -38,19 +39,19 @@ corregidos con ese dato: `ngx-mask`, `ngx-image-compress`, `ng-multiselect-dropd
 
 | Paquete | Actual | Uso | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | Acción |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `@angular/cdk` | 11.2.13 | dependencia de Nebular | 12.2 | 13.3 | 14.2 | 15.2 | 16.2 | 17.3 | 18.2 | 19.2 | 20.2 | 21.2 | actualizar con Angular (`ng update`) |
-| `@nebular/theme`, `auth`, `eva-icons` | 7.0.5 | 69 ficheros + estilos prebuilt | 8.0.0 | 9.0.3 | 10.0.0 | 11.0.1 | 12.0.0 | 13.0.0 (≥17.1) | 14.0.2 (≥18.1.2) | 15.0.0 (≥19.1.6) | 16.0.0 | 17.0.0 | actualizar en cada salto (`ng update @nebular/theme`); en 17, 18 y 19 hay que estar en la minor de Angular que exige |
-| `@ngxs/store` + plugins | 3.7.3 | 95 ficheros | 3.8.2 | 3.8.2 | 3.8.2 | 3.8.2 | 18.1.6 | 18.1.6 | 18.1.6 | 19.0.0 | 20.1.0 | 21.0.0 | 3.8 hasta Angular 15; salto a 18.x en Angular 16 (riesgo: API de selectores y `@Select` deprecado). **Fase 4:** la 3.8.2 (peer `>=12 <18`) sirve hasta la 17, así que el salto a 18.x se hace en la fase 5, con Angular 18 |
-| `ngx-bootstrap` | 7.1.2 | 35 ficheros (datepicker, modal…) | 7.1.2 | 8.0.0 | 10.0.0 | 10.3.0 | 11.0.2 | 12.0.0 | 19.0.0 | 19.0.2 | 20.0.2 | 21.2.2 | actualizar en cada salto |
-| `@ng-select/ng-select` | 6.1.0 | 12 ficheros | 7.4.0 | 10.0.4 | 10.0.4 | 10.0.4 | 11.2.0 | 12.0.7 | 13.9.1 | 15.0.0 | 20.7.0 | 23.0.0 | actualizar en cada salto. En 12, la 7.4.0 (peer `>=12 <13`): la 10.0.4 tiene peer `<16` pero no admite 12. **Hecho en 12: 7.4.0** |
-| `ngx-mask` | 12.0.0 | 1 fichero | 13.2.2 | 13.2.2 | 19.0.0 | 19.0.0 | 19.0.0 | 19.0.0 (17.0) / 21.0.0 (≥17.1) | 21.0.0 | 21.0.0 | 21.0.0 | 21.1.0 | 13.2.2 en Angular 12–13; 19.0.0 de 14 a 17.0 (última con `minVersion` 14); 21.x desde 17.1 (`minVersion` 17.1.0, aunque el peer diga `>=14`). Riesgo: `NgxMaskModule.forRoot` → `provideNgxMask`. **Hecho (fase 4): 19.0.0** |
-| `ngx-quill` + `quill` | 13.2.0 / 1.3.7 | editor de blog y contenidos | 15.0.0 | 17.0.0 | 20.0.1 | 21.0.2 | 23.0.3 | 25.3.3 | 26.0.10 | 27.1.2 | 28.0.2 | 30.1.3 | hasta 24.x usa Quill 1; **25+ exige Quill 2** (Angular 17): diff de payload previsto en el HTML guardado |
-| `ngx-owl-carousel-o` | 5.1.1 | 5 ficheros (sliders, testimonios) | 6.0.3 | 7.0.5 | 14.0.2 | 15.0.2 | 16.0.1 | 17.0.1 | 18.0.1 | 20.0.0 | 20.1.1 | 21.0.3 | actualizar en cada salto; llega a 21 (no se sustituye) |
-| `ngx-image-compress` | 11.0.3 | 1 fichero | 15.1.5 | 15.1.5 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | peer `x.x.x`: decide el `minVersion`. 15.1.5 (`minVersion` 12) en Angular 12–13; 18.1.7 (`minVersion` 14) desde 14 |
+| `@angular/cdk` | 11.2.13 | dependencia de Nebular | 12.2 | 13.3 | 14.2 | 15.2 | 16.2 | 17.3 | 18.2 | 19.2 | 20.2 | 21.0.6 | actualizar con Angular (`ng update`). **Fase 5:** 18.2.14, 19.2.19, 20.2.14 y **21.0.6** en la 21, no 21.2.14: Nebular 17.0.0 (la última) importa `_VIEW_REPEATER_STRATEGY` de `@angular/cdk/collections`, que la cdk quitó en la 21.1.0, y su peer `^21.0.0` no lo refleja. **No subir la cdk hasta que Nebular lo corrija** (la 21.0.6 admite `@angular/core` `^21 \|\| ^22`). `@angular/google-maps` no depende de la cdk y va en 21.2.14 |
+| `@nebular/theme`, `auth`, `eva-icons` | 7.0.5 | 69 ficheros + estilos prebuilt | 8.0.0 | 9.0.3 | 10.0.0 | 11.0.1 | 12.0.0 | 13.0.0 (≥17.1) | 14.0.2 (≥18.1.2) | 15.0.0 (≥19.1.6) | 16.0.0 | 17.0.0 | actualizar en cada salto (`ng update @nebular/theme`); en 17, 18 y 19 hay que estar en la minor de Angular que exige. **Hecho (fase 5):** 14.0.2, 15.0.0, 16.0.0, 17.0.0; ninguna publica migraciones |
+| `@ngxs/store` + plugins | 3.7.3 | 95 ficheros | 3.8.2 | 3.8.2 | 3.8.2 | 3.8.2 | 18.1.6 | 18.1.6 | 18.1.6 | 19.0.0 | 20.1.0 | 21.0.0 | 3.8 hasta Angular 15; salto a 18.x en Angular 16 (riesgo: API de selectores y `@Select` deprecado). **Fase 4:** la 3.8.2 (peer `>=12 <18`) sirve hasta la 17, así que el salto a 18.x se hace en la fase 5, con Angular 18. **Hecho (fase 5):** 18.1.6, 19.0.0, 20.1.0, 21.0.0; `logger-plugin` y `storage-plugin` desinstalados (sin uso); la 18 cambia `suppressErrors` e `injectContainerState` a `false` y se fijan los valores de la 3.8 en `NgxsModule.forRoot`. `@Select` sigue (deprecado) |
+| `ngx-bootstrap` | 7.1.2 | 35 ficheros (datepicker, modal…) | 7.1.2 | 8.0.0 | 10.0.0 | 10.3.0 | 11.0.2 | 12.0.0 | 19.0.0 | 19.0.2 | 20.0.2 | 21.2.2 | actualizar en cada salto. **Hecho (fase 5).** Con la 19.x (Angular 18 y 19) el datepicker no se voltea cerca del borde inferior: se arregló en el wrapper `reactive-datepicker`. La 20.0.2 ya lo hace sola, y el arreglo se retiró en la 21. La 21 quita `forRoot()` de `ModalModule` y `BsDatepickerModule`: los módulos diferidos declaran los mismos `providers` que daba `forRoot()` |
+| `@ng-select/ng-select` | 6.1.0 | 12 ficheros | 7.4.0 | 10.0.4 | 10.0.4 | 10.0.4 | 11.2.0 | 12.0.7 | 13.9.1 | 14.9.0 | 20.7.0 | 21.8.2 | actualizar en cada salto. **Hecho (fase 5):** 13.9.1, 14.9.0, 20.7.0 (exige Node `^22.12`), 21.8.2. En 12, la 7.4.0 (peer `>=12 <13`): la 10.0.4 tiene peer `<16` pero no admite 12. **Hecho en 12: 7.4.0** |
+| `ngx-mask` | 12.0.0 | 1 fichero | 13.2.2 | 13.2.2 | 19.0.0 | 19.0.0 | 19.0.0 | 19.0.0 (17.0) / 21.0.0 (≥17.1) | 19.0.0 | 19.0.0 | 19.0.0 | 21.1.0 | 13.2.2 en Angular 12–13; 19.0.0 de 14 a 17.0 (última con `minVersion` 14); 21.x desde 17.1 (`minVersion` 17.1.0, aunque el peer diga `>=14`). Riesgo: `NgxMaskModule.forRoot` → `provideNgxMask`. **Hecho (fase 4): 19.0.0. Fase 5:** 19.0.0 de la 18 a la 20 (peer `>=14`, `minVersion` 14) y 21.1.0 en la 21 (misma API) |
+| `ngx-quill` + `quill` | 13.2.0 / 1.3.7 | editor de blog y contenidos | 15.0.0 | 17.0.0 | 20.0.1 | 21.0.2 | 23.0.3 | 25.3.3 | 26.0.10 | 27.1.2 | 28.0.2 | 30.1.3 | hasta 24.x usa Quill 1; **25+ exige Quill 2** (Angular 17): diff de payload previsto en el HTML guardado. **Hecho (fase 5):** 26.0.10 + Quill 2.0.3, 27.1.2, 28.0.2, 30.1.3. Los dos editores usan `quillHtmlValueGetter` (`src/app/_helpers/quill-value.helper.ts`) para guardar el mismo HTML que Quill 1; la 30 ya no reentra en la zona de Angular y el contador de `app-textarea-editor` necesita `markForCheck()`. El script global pasa a `quill/dist/quill.js` |
+| `ngx-owl-carousel-o` | 5.1.1 | 5 ficheros (sliders, testimonios) | 6.0.3 | 7.0.5 | 14.0.2 | 15.0.2 | 16.0.1 | 17.0.1 | 18.0.1 | 19.0.2 | 20.1.1 | 21.0.3 | actualizar en cada salto; llega a 21 (no se sustituye). **Hecho (fase 5):** 18.0.1, 19.0.2, 20.1.1, 21.0.3 |
+| `ngx-image-compress` | 11.0.3 | 1 fichero | 15.1.5 | 15.1.5 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | 18.1.7 | peer `x.x.x`: decide el `minVersion`. 15.1.5 (`minVersion` 12) en Angular 12–13; 18.1.7 (`minVersion` 14) desde 14. **Hecho (fase 5): 18.1.7** en la 18 (se provee pero no se usa: las imágenes las comprime `ImageHelper`) |
 | `ng-multiselect-dropdown` | 0.3.9 | `peca-report` | — | — | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 | 1.0.0 no declara peers y es Ivy parcial con `minVersion` 14.0.0: se queda en 0.3.9 (View Engine, vía `ngcc`) en Angular 12–13 y pasa a 1.0.0 desde 14. Si 1.0.0 no compila, sustituir por `ng-select` múltiple |
-| `ng2-charts` + `chart.js` | 2.4.3 / 2.9.4 | 5 + 3 ficheros | 3.1.2 | 3.1.2 | 4.1.1 | 4.1.1 | 5.0.4 | 6.0.1 | 7.0.0 | 8.0.0 | 9.0.0 | 10.0.0 | **sustituir en fase 2** por `ng2-charts` 3 + `chart.js` 3 (opciones nuevas: `scales.x/y`, `plugins.legend`), luego actualizar en cada salto; chart.js 4 desde ng2-charts 4. **Sustituida (fase 2): `ng2-charts` 3.1.2 + `chart.js` 3.9.1** |
-| `ng2-smart-table` | 1.7.2 | 30 TS + 39 HTML/SCSS | → `angular2-smart-table` 2.0.8 | 2.4.0 | 2.10.1 | 2.10.1 | 3.8.0 | 3.8.0 | 4.2.0 | 4.2.0 | 4.2.0 | 4.2.0 | **sustituir en fase 2** (Angular 12) por `angular2-smart-table`; **Sustituida (fase 2): `angular2-smart-table` 2.0.8** (sigue siendo View Engine). `ng2-completer` 9.0.1 y `angular2-multiselect-dropdown` 5.0.4 se quedan como peers del fork hasta su 3.x (Angular 16). Tema de Nebular portado a `src/assets/scss/_angular2-smart-table.theme.scss` y `angular2-smart-table.prebuilt.css`. La clave de columna `editable` pasa a `isEditable`. **Fase 3:** 2.10.1; ninguna clave de compatibilidad funciona (`lookupSetting` compara `typeof x === undefined`): `sort` → `isSortable`, y `class` no es alias, hay que usar `classHeader`/`classContent`. **Fase 4:** 3.8.0 (adiós a `ng2-completer` y `angular2-multiselect-dropdown`); `filter: false` de columna → `isFilterable: false`, `filter.inputClass: 'form-control'` en todos los `settings`, y los renderers reciben los datos por `componentInitFunction` |
-| `@agm/core` | 1.1.0 | 5 ficheros + `geocode.service.ts` | → `@angular/google-maps` 12.2 | 13.3 | … | | | | | | | 21.2 | **Sustituida (fase 2): `@angular/google-maps` 12.2.13**; versión igual a la de Angular. Sigue con `@types/googlemaps`, que es de lo que depende la 12.2 |
+| `ng2-charts` + `chart.js` | 2.4.3 / 2.9.4 | 5 + 3 ficheros | 3.1.2 | 3.1.2 | 4.1.1 | 4.1.1 | 5.0.4 | 6.0.1 | 7.0.0 | 8.0.0 | 9.0.0 | 10.0.0 | **sustituir en fase 2** por `ng2-charts` 3 + `chart.js` 3 (opciones nuevas: `scales.x/y`, `plugins.legend`), luego actualizar en cada salto; chart.js 4 desde ng2-charts 4. **Sustituida (fase 2): `ng2-charts` 3.1.2 + `chart.js` 3.9.1. Fase 5:** 7.0.0 + `chart.js` 4.6.3 en la 18 (`NgChartsModule` → `BaseChartDirective` y `provideCharts(withDefaultRegisterables())`), 8.0.0, 9.0.0, 10.0.0 |
+| `ng2-smart-table` | 1.7.2 | 30 TS + 39 HTML/SCSS | → `angular2-smart-table` 2.0.8 | 2.4.0 | 2.10.1 | 2.10.1 | 3.8.0 | 3.8.0 | 4.1.1 | 4.1.1 | 4.1.1 | 4.2.0 | **sustituir en fase 2** (Angular 12) por `angular2-smart-table`; **Sustituida (fase 2): `angular2-smart-table` 2.0.8** (sigue siendo View Engine). `ng2-completer` 9.0.1 y `angular2-multiselect-dropdown` 5.0.4 se quedan como peers del fork hasta su 3.x (Angular 16). Tema de Nebular portado a `src/assets/scss/_angular2-smart-table.theme.scss` y `angular2-smart-table.prebuilt.css`. La clave de columna `editable` pasa a `isEditable`. **Fase 3:** 2.10.1; ninguna clave de compatibilidad funciona (`lookupSetting` compara `typeof x === undefined`): `sort` → `isSortable`, y `class` no es alias, hay que usar `classHeader`/`classContent`. **Fase 4:** 3.8.0 (adiós a `ng2-completer` y `angular2-multiselect-dropdown`); `filter: false` de columna → `isFilterable: false`, `filter.inputClass: 'form-control'` en todos los `settings`, y los renderers reciben los datos por `componentInitFunction`. **Fase 5:** 4.1.1 en la 18, 19 y 20 y 4.2.0 en la 21, con `lodash-es` 4.18.1. La 4.2.0 declara peers `18 - 22`, pero está compilada con `ChangeDetectionStrategy.Eager` y solo enlaza con Angular ≥ 21.2. De la 3.8 a la 4.x solo cambian dos selectores del tema (`_angular2-smart-table.theme.scss`, `angular2-smart-table.prebuilt.css`) |
+| `@agm/core` | 1.1.0 | 5 ficheros + `geocode.service.ts` | → `@angular/google-maps` 12.2 | 13.3 | … | | | | | | | 21.2 | **Sustituida (fase 2): `@angular/google-maps` 12.2.13**; versión igual a la de Angular. Sigue con `@types/googlemaps`, que es de lo que depende la 12.2. **Fase 5:** 21.2.14; compila sin cambiar a `@types/google.maps` (queda para la fase 6) |
 | `ng2-search-filter` | 0.5.1 | `Ng2SearchPipeModule` importado en `learning.module.ts`, **pipe sin uso en plantillas** | | | | | | | | | | | **Retirada (fase 2)**; no hace falta pipe propio |
 
 ## Librerías sin dependencia de Angular
@@ -58,10 +59,11 @@ corregidos con ese dato: `ngx-mask`, `ngx-image-compress`, `ng-multiselect-dropd
 | Paquete | Actual | Uso | Acción |
 |---|---|---|---|
 | `rxjs` | 6.6.7 | 130 ficheros | a 7.x en el salto que lo pida (Angular 14 lo admite; 16+ lo exige para NGXS 18). Migración automática de `ng update` + revisar `toPromise` |
-| `zone.js`, `tslib`, `typescript` | 0.11.6 / 2.4 / 4.0.8 | — | con cada salto, las que pida `ng update` |
+| `zone.js`, `tslib`, `typescript` | 0.11.6 / 2.4 / 4.0.8 | — | con cada salto, las que pida `ng update`. **Fase 5:** `typescript` 5.5.4 → 5.8.3 → 5.9.3, `zone.js` 0.15.1 desde la 19, `tslib` 2.9.1 instalado (rango `^2.4.0`). Zoneless no entra |
+| `lodash-es` | 4.17.21 (transitiva) | dependencia de `angular2-smart-table` | **Fase 5:** 4.18.1 en `package.json`, la que pide `angular2-smart-table` 4.2.0 |
 | `bootstrap` (CSS + JS) + `jquery` | 4.6.2 / 3.6.0 | 42 ficheros; modales Bootstrap por `data-toggle` y `$('#…').modal('show')` | se mantienen en Bootstrap 4 + jQuery: no dependen de Angular y pasar a Bootstrap 5 cambia plantillas y aspecto (ver «Pendiente de decidir») |
 | `@fortawesome/fontawesome-free`, `eva-icons`, `nebular-icons` | — | `angular.json` y `@nebular/eva-icons` | se mantienen |
-| `katex` | 0.15.6 | script global (fórmulas de Quill) | revisar con Quill 2 |
+| `katex` | 0.15.6 | script global (fórmulas de Quill) | revisar con Quill 2. **Fase 5:** se queda en 0.15.6; el build y los editores funcionan con Quill 2 |
 | `pdfmake`, `pdfmake-wrapper`, `html-to-pdfmake`, `jspdf`, `html2canvas`, `file-saver` | — | informes | sin cambio salvo que rompa el build; siempre con el E2E de exportaciones delante |
 | `xlsx`, `xlsx-js-style` | 0.17.5 / 1.2.0 | informes | ídem; `xlsx` 0.17 tiene avisos de seguridad conocidos, se valora al final |
 | `crypto-js`, `jwt-decode`, `jw-paginate` | — | 1 fichero cada uno | `jwt-decode` 4 cambia a export con nombre; actualizar solo si hace falta |
@@ -75,7 +77,9 @@ corregidos con ese dato: `ngx-mask`, `ngx-image-compress`, `ng-multiselect-dropd
 | builder `browser` (webpack) | `@angular-devkit/build-angular:browser` | **Hecho (fase 4):** `application` (esbuild), `outputPath: {base: "dist"}` → `dist/browser` |
 | `@types/node` | 8.10.66 | **Hecho (fase 3):** 16.18.87 (última 16.18 con TypeScript 4.6) |
 | `patch-package` | sin carpeta `patches/` | **Retirado (fase 3)** |
-| Node del contenedor | 14.15.3 | **18.20.8 desde la fase 4** (16.20.2 en la fase 3) (imagen anterior etiquetada `amblema-backoffice-node14`); 14 hasta Angular 13; 16 en 14–15; 18 en 16–17; 20 en 18–19; 22 LTS en 20–21 |
+| Node del contenedor | 14.15.3 | **22.23.5 desde la fase 5** (Angular 18 a 21; 18.20.8 en la fase 4, 16.20.2 en la fase 3). Imágenes anteriores etiquetadas `amblema-backoffice-node14` y `amblema-backoffice-node18`. Se pasó directamente a la 22 (la 20 ya no tiene soporte; Angular 20-21 y `@ng-select/ng-select` 20 exigen `^22.12`). La 22 deja de tener soporte en abril de 2027: valorar Node 24 en la fase 6 |
+| `@types/node` | — | — | **Fase 5:** 22.20.7 (antes 18.19) |
+| ESLint | 8.57.1 + `@angular-eslint` | — | **Fase 5:** `@angular-eslint/*` 18.4.3 → 19.8.1 → 20.7.0 → 21.4.0; `@typescript-eslint` 7.18.0 sin cambios. Recuento por salto en «Pendiente para la fase 6» |
 
 ## Acoplamientos a vigilar
 
@@ -84,7 +88,42 @@ corregidos con ese dato: `ngx-mask`, `ngx-image-compress`, `ng-multiselect-dropd
   librerías puede mover la ruta del CSS.
 - `angular.json > scripts` carga jQuery, Bootstrap JS, KaTeX, Quill (global), Font Awesome
   y html2canvas fuera del bundle; con el builder `application` siguen soportados.
-- `@types/googlemaps` (global) se sustituye por `@types/google.maps` cuando `@angular/google-maps` lo haga (la 12.2 aún depende de `@types/googlemaps`).
+- `@types/googlemaps` (global) se sustituye por `@types/google.maps` cuando `@angular/google-maps` lo haga (la 12.2 aún depende de `@types/googlemaps`). En la 21.2.14 sigue compilando con `@types/googlemaps`.
+- **`@angular/cdk` ↔ Nebular 17:** la cdk se queda en 21.0.6 mientras Nebular importe `_VIEW_REPEATER_STRATEGY`. Un `ng update` o un `npm install` que la suba a 21.1+ rompe el build ("No matching export").
+- **`angular2-smart-table` 4.2.0 ↔ Angular ≥ 21.2:** no bajar Angular de la 21.2 con esta versión.
+
+## Pendiente para la fase 6 (anotado al cerrar la fase 5)
+
+- **ESLint (fase 6b):** 116 problemas en la 18 (113 errores, 3 avisos, como en las fases 3 y 4)
+  → 297 en la 19 (+180 `prefer-standalone`, que choca con la migración oficial a
+  `standalone: false`, y +1 `no-output-native` por el `@Output() finish`) → 764 en la 20 (+467
+  `prefer-inject`) → **1630 en la 21 (1627 errores, 3 avisos)**, +867
+  `template/prefer-control-flow`. Las tres reglas nuevas del conjunto recomendado señalan las
+  migraciones opcionales que no se hicieron. Además, `@typescript-eslint` 7.18 avisa de que
+  TypeScript 5.9.3 no está entre las versiones que soporta.
+- **Control flow (fase 6b):** el `ng update` de la 21 aplica la migración a `@if`/`@for` como
+  obligatoria (112 ficheros). Se revirtió porque es un no objetivo y `*ngIf`/`*ngFor` siguen
+  funcionando. El diff descartado está en
+  `.superpowers/sdd/2026-12-07-angular-21-phase-5/task-8-control-flow-migration.diff` (carpeta
+  ignorada por git: solo existe en la máquina local); se puede regenerar con
+  `ng generate @angular/core:control-flow`. Quitaría los 867 errores de `prefer-control-flow`.
+- **`@angular/cdk`:** subir a 21.2 cuando Nebular publique una versión sin
+  `_VIEW_REPEATER_STRATEGY`.
+- **`tsconfig.json`:** `module: commonjs` con `moduleResolution: bundler` (migración de la 20).
+  El build no se queja, pero `tsc` a secas y el IDE dan TS5095. Alinearlos.
+- **`src/main.ts`:** la migración de la 21 dejó una coma final en `bootstrapModule(...)`. Se deja
+  tal cual (sin modernizar el estilo).
+- **NG04014 con `ng serve` (pendiente de la decisión de Fidel):** la ruta `pages/requests` tiene a
+  la vez `children` y `loadChildren`. La validación de rutas solo corre en desarrollo, así que
+  no afecta a las builds de producción ni al E2E con `dist`. Es anterior a esta fase y no se ha
+  corregido.
+- **`@types/googlemaps` → `@types/google.maps`** y **Node 24** (la 22 pierde soporte en abril de
+  2027).
+- **Comprobaciones manuales pendientes:** la leyenda y el título de las dos gráficas de línea
+  con chart.js 4 se ven algo borrosos en las referencias regeneradas (`enrolled-schools-chart`,
+  `sponsor-status-chart`); los colores de las celdas del PDF de PECA (en la 19 se corrigió en el
+  código la pérdida de filas por `this.cell`); cómo pinta la web pública las listas anidadas
+  que guarda Quill 2; el datepicker cerca del borde inferior (ningún test fija el volteo).
 
 ## Pendiente para después de esta actualización
 

@@ -58,6 +58,9 @@ tocar la BD) y `assets/slide.png` (imagen que sube la home web).
   sirven para detectar cualquier cambio de marcado al subir de versión de Quill. El enlace se
   prueba solo en el paso (la barra del blog no tiene botón de enlace). El paso elegido es el
   primero con editor y sin vídeo, porque con vídeo el formulario envía un nombre `Math.random()`.
+  Desde Angular 18 (Quill 2, fase 5) siguen pasando sin regenerarse gracias al `valueGetter`
+  común `quillHtmlValueGetter` (`src/app/_helpers/quill-value.helper.ts`), que convierte el HTML
+  semántico de Quill 2 al de Quill 1.
 - **Correos y contraseñas:** los usuarios que se crean por formulario usan `@example.test`
   (el `EMAIL_PATTERN` del frontend limita el TLD a 6 letras, así que `.invalid` no pasa);
   los del seed usan `@example.invalid`. Las contraseñas tienen exactamente 8 caracteres.

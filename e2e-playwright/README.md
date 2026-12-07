@@ -208,7 +208,8 @@ editar o borrar.
   acciones de fila `a.angular2-smart-action` con `rowAction`, cabeceras) y de los modales,
   en un solo sitio; los specs de `mutating` también los usan.
 - `tests/*-snapshots/`: la referencia tomada en Angular 11. Las que se han regenerado a
-  propósito durante la actualización (gráficas con chart.js 3, datos nuevos del seed)
+  propósito durante la actualización (gráficas con chart.js 3 y 4, datos nuevos del seed,
+  hora con el locale `es-VE` de Angular 21)
   están en `docs/superpowers/specs/2026-12-01-angular-21-visual-changes.md`.
 - `tests/mutating/`: ver su [README](tests/mutating/README.md) (flujos, referencias y
   bugs conocidos). Una línea por spec:

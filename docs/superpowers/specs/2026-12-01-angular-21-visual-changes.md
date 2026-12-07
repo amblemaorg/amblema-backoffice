@@ -172,8 +172,11 @@ worker cachea también `media/` (fuentes de Nebular que esbuild saca de `assets`
 - **Visual:** las dos gráficas de línea (`enrolled-schools-chart` y `sponsor-status-chart`) salen
   1 px más altas con chart.js 4 (366 a 367 y 367 a 368 px) por el nuevo cálculo del tamaño del
   lienzo, y el suavizado de la línea y del texto cambia por el desplazamiento de un píxel. No hay
-  opción de chart.js 4 que lo restituya. Referencias regeneradas (dos ejecuciones completas de
-  `readonly` posteriores). El resto de gráficas y capturas no cambia.
+  opción de chart.js 4 que lo restituya. Referencias regeneradas y verificadas con dos ejecuciones
+  completas de `readonly`: en la primera, las dos gráficas pasan y falla una prueba ajena
+  (`schools-users › register form`, la tabla tarda más de 10 s; intermitente); la segunda,
+  106/106. El resto de gráficas y capturas no cambia. Pendiente de comprobar a mano: la leyenda
+  y el título de estas dos gráficas se ven algo borrosos en las referencias nuevas.
 
 ### Fase 5 — Angular 21.2 y Nebular 17 (datos de locale `es-VE`)
 
@@ -184,6 +187,28 @@ worker cachea también `media/` (fuentes de Nebular que esbuild saca de `assets`
   Referencias `requests-project`, `requests-creation` y `requests-validate-information`
   regeneradas (dos ejecuciones completas de `readonly` posteriores). Al regenerarlas, el número
   de la campana pasa de 10 a 11 en las dos primeras: es el recuento real de solicitudes
-  pendientes del seed actual (`notifications/pending`), no un cambio del frontal.
+  pendientes del seed actual (`notifications/pending`), no un cambio del frontal. La solicitud
+  de más es la de anuario que añadió el commit `3092aa0` del backend (2026-12-01, «Seed a
+  yearbook request and a custom PECA activity»), que aún no estaba al tomar esas referencias; las demás
+  capturas con el 10 antiguo siguen dentro de la tolerancia.
 - **Exportaciones y payloads:** sin cambios (las referencias JSON de exportación y `mutating`
   coinciden sin regenerarlas).
+
+### Fase 5 — Node 22, `angular2-smart-table` 4, Angular 19.2 y 20.3 (sin cambios visuales ni de payload)
+
+- Node 22.23.5, `angular2-smart-table` 4.1.1 + `ngx-image-compress` 18.1.7, Angular 19.2 + Nebular
+  15 y Angular 20.3 + Nebular 16: `readonly` 106/106 y `mutating` 41/41 sin regenerar
+  referencias. De la 3.8 a la 4.x de la tabla solo cambian dos selectores del tema, ya
+  adaptados. En la 19, el PDF de PECA perdía filas porque Angular dejó de resolver `this.cell`
+  a la variable del bucle de la plantilla: se corrigió en el código.
+
+**Punto de control de la fase 5 (2026-12-07):** Angular 21.2.27, Nebular 17, Node 22.23.5.
+`master` sin commits nuevos (nada que integrar). `readonly` 106/106 dos veces seguidas,
+`mutating` 41/41, `amblema_qa` sin cambios; builds de producción y staging con service worker.
+En la fase se regeneraron cinco referencias de `readonly`: las dos gráficas de línea con
+chart.js 4 (1 px más altas) y las tres tablas de solicitudes con la hora de `es-VE` de Angular
+21. Ninguna referencia de payload se regeneró: el HTML de Quill 2 se normaliza en el frontal
+para guardar lo mismo que Quill 1, salvo las listas con sangría, que ahora se anidan (sin E2E).
+Pendientes de comprobar a mano: la nitidez de la leyenda de las dos gráficas de línea, los
+colores de las celdas del PDF de PECA, cómo pinta la web pública las listas anidadas y el
+volteo del datepicker cerca del borde inferior.

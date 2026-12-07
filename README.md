@@ -22,21 +22,34 @@ docker run --rm -v "$PWD":/app -w /app amblema-backoffice-node14 \
 
 ## Despliegue a producción
 
-### Build docker images
+### Cómo se construye y qué sirve nginx
 
-1. Verificar que las variables en el archivo `src/environments/environmets.prod.ts` son las correctas para producción
+El despliegue ya no usa imágenes Docker ni scripts (`build.sh`, `deploy.sh`, `prod.Dockerfile` y
+`deploy.Dockerfile` se eliminaron). `dist/browser` está versionado en git y es lo que sirve producción:
 
-2. Agregar credenciales de un usuario gitlab en el comando `docker login` en el archivo `build.sh` para poder subir imagenes al container registry del repositorio
+1. Comprobar que `src/environments/environment.prod.ts` tiene los valores de producción.
+2. Construir con `npm run build:prod` (en el contenedor de desarrollo, con Node 24).
+3. Hacer commit de `dist/browser` y desplegar ese commit en el servidor.
 
-3. Ejecutar el script `build.sh`
+`docker-compose.yml` monta el repo en `/home/amblema` y `vhost-template.conf` sirve
+`/home/amblema/dist/browser` con nginx (`try_files` con caída a `index.html` para las rutas profundas).
 
-NOTA: El paso 2 se puede reimplementar a través de variables de CI/CD y un pipeline
+### Vuelta atrás
 
-### Deploy
+Restaurar el `dist/browser` anterior, desde git o desde la copia del servidor:
 
-1. Agregar credenciales de un usuario gitlab en el comando `docker login` en el archivo `build.sh` para poder subir imagenes al container registry del repositorio
+```bash
+git checkout <commit-anterior> -- dist/browser
+git commit -m "Roll back dist/browser to <commit-anterior>"
+```
 
-2. Ejecutar el script `deploy.sh` en el servidor para recrear los contenedores
+y desplegar ese commit. Alternativa: copiar de nuevo la copia del servidor de `dist/browser` previa
+al despliegue.
+
+### Credenciales
+
+Los scripts borrados (`build.sh`, `deploy.sh`) contenían credenciales de GitLab que siguen en el
+historial de git. Hay que rotarlas.
 
 ## Development server
 

@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 
-import paginate = require('jw-paginate');
+import paginate from 'jw-paginate';
 
 @Component({
   selector: 'app-paginator',

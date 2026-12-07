@@ -113,11 +113,32 @@ export { expect };
  *    the fallback font when Montserrat arrives late (font-display: swap), which made
  *    auto-width tables differ by a pixel between runs;
  * 4. two animation frames.
+ * Before that, the document height and the number of loaded resources must stay the same
+ * for three polls in a row (~1.2 s). With the application builder the lazy route chunks
+ * load fast and the API calls can start more than 500 ms later, after networkidle; the
+ * page (e.g. the steps forms, with Quill loaded by a dynamic import) then grows late, and
+ * the full-page decision depends on that height.
  *
  * :param page: Page to settle.
  */
 export async function settle(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle');
+  await expect(page.locator('nb-spinner')).toHaveCount(0);
+  let last = '';
+  let quietPolls = 0;
+  await expect
+    .poll(
+      async () => {
+        const current = await page.evaluate(
+          () => `${document.scrollingElement!.scrollHeight}/${performance.getEntriesByType('resource').length}`,
+        );
+        quietPolls = current === last ? quietPolls + 1 : 0;
+        last = current;
+        return quietPolls;
+      },
+      { intervals: [400], timeout: 20_000 },
+    )
+    .toBeGreaterThanOrEqual(3);
   await expect(page.locator('nb-spinner')).toHaveCount(0);
   await page.evaluate(async () => {
     await document.fonts.ready;

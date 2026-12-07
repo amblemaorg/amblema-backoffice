@@ -122,3 +122,8 @@ capturas. Se corrigieron en el código para conservar el aspecto y el comportami
   queda por debajo del umbral de Playwright, así que ninguna referencia cambia.
 - **Comportamiento:** el filtro de texto de la 3.x reacciona a `keyup`/`change`, no al evento
   `input`: pegar con el ratón no filtra hasta salir del campo. Teclear funciona igual.
+
+### Fase 4 — Angular 17.3 y Nebular 13 (sin cambios visuales ni de payload)
+
+- Nebular 13, `ngx-bootstrap` 12, `@ng-select/ng-select` 12, `ngx-owl-carousel-o` 17 y `ngx-quill`
+  24 (Quill 1.3.7): `readonly` 106/106 y `mutating` 39/39 sin regenerar referencias.

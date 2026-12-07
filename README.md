@@ -46,7 +46,15 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+El proyecto usa el builder `application` (esbuild) desde la fase 4 de la actualización (Angular 17).
+`ng build` deja la app en `dist/browser/`, la ruta que sirve nginx (`vhost-template.conf`):
+
+- Producción: `npm run build:prod` (`--configuration production`; `--prod` ya no existe).
+- Staging: `npm run build:staging` → `dist/browser/`.
+- Support: `npm run build:support` → `dist/support/browser/` (el builder añade `browser/` a
+  `--output-path`).
+
+Producción y staging generan el service worker (`ngsw.json`, `ngsw-worker.js`) en esa misma carpeta.
 
 ## Running unit tests
 

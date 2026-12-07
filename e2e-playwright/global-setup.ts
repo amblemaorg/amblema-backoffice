@@ -21,9 +21,7 @@ async function assertFrontendUsesLocalApi(): Promise<void> {
   if (!scripts.length) {
     throw new Error(`No scripts found in ${BASE_URL}: is the backoffice running?`);
   }
-  const bundles = await Promise.all(
-    scripts.map(async (src) => (await fetch(new URL(src, BASE_URL))).text()),
-  );
+  const bundles = await fetchWithStaticImports(scripts.map((src) => new URL(src, BASE_URL).href));
   // Dev bundles keep comments: environment.ts has a commented-out production `api` line.
   const code = bundles
     .join('\n')
@@ -36,6 +34,35 @@ async function assertFrontendUsesLocalApi(): Promise<void> {
   if (!code.includes(new URL(API_URL).host)) {
     throw new Error(`${BASE_URL} does not use the local API ${API_URL}. Aborting.`);
   }
+}
+
+/**
+ * Fetch the entry scripts and every module they import statically, transitively. The
+ * application builder (esbuild) moves shared code such as environment.ts into chunks that
+ * main imports, so the entry scripts alone may not contain the API URL. Dynamic imports
+ * (lazy routes) are not followed.
+ *
+ * :param entries: Absolute URLs of the scripts listed in index.html.
+ * :return: Source of every fetched module.
+ */
+async function fetchWithStaticImports(entries: string[]): Promise<string[]> {
+  const staticImport = /(?:\bfrom|\bimport)\s*["'](\.{1,2}\/[^"']+\.js)["']/g;
+  const seen = new Set<string>(entries);
+  const queue = [...entries];
+  const sources: string[] = [];
+  while (queue.length) {
+    const url = queue.shift() as string;
+    const source = await (await fetch(url)).text();
+    sources.push(source);
+    for (const match of source.matchAll(staticImport)) {
+      const next = new URL(match[1], url).href;
+      if (!seen.has(next)) {
+        seen.add(next);
+        queue.push(next);
+      }
+    }
+  }
+  return sources;
 }
 
 /**

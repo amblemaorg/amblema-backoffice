@@ -1,33 +1,39 @@
 <!-- Register -->
-<div class="mb-3" *ngIf="isCan">
+@if (isCan) {
+  <div class="mb-3">
     <button nbButton status="success" class="btn btn-success col-12 col-md-auto" data-toggle="modal" [attr.data-target]="'#'+ID_FORM"
-        (click)='MODE=ACTION.CREATE'>Registrar</button>
-</div>
+    (click)='MODE=ACTION.CREATE'>Registrar</button>
+  </div>
+}
 
 <!-- Table -->
 <div class="table-responsive">
-    <angular2-smart-table (custom)="onAction($event)" [source]='data$ | async' [settings]="settings"></angular2-smart-table>
+  <angular2-smart-table (custom)="onAction($event)" [source]='data$ | async' [settings]="settings"></angular2-smart-table>
 </div>
 
 <!-- Modal -->
 <app-schools-users-form [ID]="ID_FORM" [MODE]="MODE"></app-schools-users-form>
 
 <app-modal [ID]="'school-users-view'" [size]="'lg'" [title]="'Datos del usuario escuela'">
-    <app-schools-users-view content></app-schools-users-view>
+  <app-schools-users-view content></app-schools-users-view>
 </app-modal>
 
 <!-- Loading overlay: tabla -->
-<div *ngIf="loadingTable" class="loading-overlay">
-  <div class="loading-box">
-    <div class="spinner"></div>
-    <p class="loading-text">Cargando usuarios...</p>
+@if (loadingTable) {
+  <div class="loading-overlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-text">Cargando usuarios...</p>
+    </div>
   </div>
-</div>
+}
 
 <!-- Loading overlay: ver detalles -->
-<div *ngIf="loadingView" class="loading-overlay">
-  <div class="loading-box">
-    <div class="spinner"></div>
-    <p class="loading-text">Cargando usuario...</p>
+@if (loadingView) {
+  <div class="loading-overlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-text">Cargando usuario...</p>
+    </div>
   </div>
-</div>
+}

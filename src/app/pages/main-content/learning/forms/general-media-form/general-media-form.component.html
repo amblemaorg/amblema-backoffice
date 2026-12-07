@@ -1,126 +1,137 @@
 
 <form [formGroup]="formMedia">
-    <div class="row form-group">
+  <div class="row form-group">
 
-        <!-- Radio media -->
-        <div class="col-12">
-            <label class="label">Tipo de archivo</label>
-        </div>
-        <div 
-            class="col-12 form-group">
-            <nb-radio-group 
-                name="disabled" 
-                formControlName="type" 
-                class="d-inline-flex">
-                <nb-radio
-                    (click)="changeTypeFile()"
-                    *ngFor="let option of options"
-                    [value]="option.value">{{ option.label }}</nb-radio>
-            </nb-radio-group>
-        </div>
+    <!-- Radio media -->
+    <div class="col-12">
+      <label class="label">Tipo de archivo</label>
+    </div>
+    <div
+      class="col-12 form-group">
+      <nb-radio-group
+        name="disabled"
+        formControlName="type"
+        class="d-inline-flex">
+        @for (option of options; track option) {
+          <nb-radio
+            (click)="changeTypeFile()"
+          [value]="option.value">{{ option.label }}</nb-radio>
+        }
+      </nb-radio-group>
+    </div>
 
-        <!-- Media fields -->
-        <div 
+    <!-- Media fields -->
+    <div
             [ngClass]="{
                 'col-lg-5': formMedia.controls['type'].value == options[1].value, 
                 'col-lg-4': formMedia.controls['type'].value == options[0].value}"
-            class="col-12">
-            <app-input-custom 
-                *ngIf="formMedia.controls['type'].value == options[1].value"
-                [id]="'url-video'" 
-                [label]="'URL del video'"
-                [submitted]="false" 
-                [control]="formMedia.get('url')"
-                [placeholder]="'URL del video'">
-            </app-input-custom>
-            <label 
-                *ngIf="formMedia.controls['type'].value == options[0].value"
-                class="label text-center w-100">Imagen</label>
-            <div *ngIf="formMedia.controls['type'].value == options[0].value" class="form-group">
-                <app-input-img 
-                    [control]="formMedia.get('url')"
-                    [align]="'center'"
-                    *ngIf="formMedia.controls['type'].value == options[0].value"
-                    [id]="'image-learning-step-two'"></app-input-img>
-            </div>
+      class="col-12">
+      @if (formMedia.controls['type'].value == options[1].value) {
+        <app-input-custom
+          [id]="'url-video'"
+          [label]="'URL del video'"
+          [submitted]="false"
+          [control]="formMedia.get('url')"
+          [placeholder]="'URL del video'">
+        </app-input-custom>
+      }
+      @if (formMedia.controls['type'].value == options[0].value) {
+        <label
+        class="label text-center w-100">Imagen</label>
+      }
+      @if (formMedia.controls['type'].value == options[0].value) {
+        <div class="form-group">
+          @if (formMedia.controls['type'].value == options[0].value) {
+            <app-input-img
+              [control]="formMedia.get('url')"
+              [align]="'center'"
+            [id]="'image-learning-step-two'"></app-input-img>
+          }
         </div>
+      }
+    </div>
 
-        <!-- Textarea -->
-        <div class="col-12"
+    <!-- Textarea -->
+    <div class="col-12"
             [ngClass]="{
                 'col-lg-7': formMedia.controls['type'].value == options[1].value, 
                 'col-lg-8': formMedia.controls['type'].value == options[0].value}">
-            <app-text-area-custom
-                [label]="'Descripción'"
-                [placeholder]="'Descripción'" 
-                [max]="71"
-                [control]="formMedia.get('description')"
-                [submitted]="false"></app-text-area-custom>
-        </div>
+      <app-text-area-custom
+        [label]="'Descripción'"
+        [placeholder]="'Descripción'"
+        [max]="71"
+        [control]="formMedia.get('description')"
+      [submitted]="false"></app-text-area-custom>
+    </div>
 
-        <!-- Button -->
-        <div class="col-12 text-right mt-3">
-            <button nbButton 
-                status="basic"
+    <!-- Button -->
+    <div class="col-12 text-right mt-3">
+      @if (formMedia.controls['url'].valid || MODE === ACTION.EDIT ? true : null) {
+        <button nbButton
+          status="basic"
                 (click)="   
                     MODE = ACTION.CREATE; 
                     fileBackUp = null; 
                     formMedia.controls['url'].reset();
                     formMedia.controls['description'].reset()"
-                *ngIf="formMedia.controls['url'].valid || MODE === ACTION.EDIT ? true : null"
-                class="btn btn-outline-info mr-2">
-                <span>Cancelar</span>
-            </button>
-            <button 
-                status="MODE == ACTION.CREATE ? 'success' : 'primary'"
-                nbButton 
-                (click)="onMedia()" 
-                class="btn"
-                [ngClass]="{'btn-success': MODE == ACTION.CREATE, 'btn-primary': MODE == ACTION.EDIT}" 
-                [attr.disabled]="formMedia.invalid ? true : null">
-                <span *ngIf="MODE == ACTION.CREATE">Registrar</span>
-                <span *ngIf="MODE == ACTION.EDIT">Editar</span>
-            </button>
-        </div>
+          class="btn btn-outline-info mr-2">
+          <span>Cancelar</span>
+        </button>
+      }
+      <button
+        status="MODE == ACTION.CREATE ? 'success' : 'primary'"
+        nbButton
+        (click)="onMedia()"
+        class="btn"
+        [ngClass]="{'btn-success': MODE == ACTION.CREATE, 'btn-primary': MODE == ACTION.EDIT}"
+        [attr.disabled]="formMedia.invalid ? true : null">
+        @if (MODE == ACTION.CREATE) {
+          <span>Registrar</span>
+        }
+        @if (MODE == ACTION.EDIT) {
+          <span>Editar</span>
+        }
+      </button>
     </div>
+  </div>
 
-    <!-- Table -->
-    <div class="row form-group">
-        <div class="col-12 form-group">
-            <div class="table-responsive">
-                <angular2-smart-table 
-                    (custom)="onAction($event)" 
-                    [source]='sliders' 
-                    [settings]="settings"></angular2-smart-table>
-            </div>
-        </div>    
+  <!-- Table -->
+  <div class="row form-group">
+    <div class="col-12 form-group">
+      <div class="table-responsive">
+        <angular2-smart-table
+          (custom)="onAction($event)"
+          [source]='sliders'
+        [settings]="settings"></angular2-smart-table>
+      </div>
     </div>
-    
-    <!-- Buttons stepper -->
-    <div class="row">
-        <div class="col-12">
-            <div class="text-center row d-flex justify-content-center">
-                <div class="col-6 col-lg-auto">
-                    <button 
-                        status="basic"
-                        outline
-                        class="btn-block btn btn-outline-secondary" nbButton nbStepperPrevious>
-                        <nb-icon icon="arrow-back-outline"></nb-icon>
-                        <span class="d-none d-sm-inline">Atrás</span>
-                    </button>
-                </div>
-                <div class="col-6 col-lg-auto">
-                    <button 
-                        nbButton
-                        [attr.disabled]="sliders.length === 0 ? true : null" 
-                        class="next-button btn-block btn btn-primary"
-                        nbStepperNext  
-                        (click)="onSaveStepTwo()">
-                        <span class="d-none d-sm-inline">Siguiente</span>
-                        <nb-icon icon="arrow-forward-outline"></nb-icon>
-                    </button>
-                </div>
-            </div>
+  </div>
+
+  <!-- Buttons stepper -->
+  <div class="row">
+    <div class="col-12">
+      <div class="text-center row d-flex justify-content-center">
+        <div class="col-6 col-lg-auto">
+          <button
+            status="basic"
+            outline
+            class="btn-block btn btn-outline-secondary" nbButton nbStepperPrevious>
+            <nb-icon icon="arrow-back-outline"></nb-icon>
+            <span class="d-none d-sm-inline">Atrás</span>
+          </button>
         </div>
+        <div class="col-6 col-lg-auto">
+          <button
+            nbButton
+            [attr.disabled]="sliders.length === 0 ? true : null"
+            class="next-button btn-block btn btn-primary"
+            nbStepperNext
+            (click)="onSaveStepTwo()">
+            <span class="d-none d-sm-inline">Siguiente</span>
+            <nb-icon icon="arrow-forward-outline"></nb-icon>
+          </button>
+        </div>
+      </div>
     </div>
+  </div>
 </form>

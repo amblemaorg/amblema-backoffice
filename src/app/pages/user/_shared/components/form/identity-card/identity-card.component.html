@@ -5,10 +5,12 @@
       class="form-control"
       [formControl]="cardType"
       (change)="updateValidation($event.target.value)"
-    >
-      <option *ngFor="let item of types" [value]="item.VALUE">{{
-        item.LABEL
-      }}</option>
+      >
+      @for (item of types; track item) {
+        <option [value]="item.VALUE">{{
+          item.LABEL
+        }}</option>
+      }
     </select>
   </div>
   <div class="col-7">

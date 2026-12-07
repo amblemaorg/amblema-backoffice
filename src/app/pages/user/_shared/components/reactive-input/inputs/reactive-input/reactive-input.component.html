@@ -1,5 +1,7 @@
 <div class="form-group">
-  <label [for]="label" *ngIf="label" class="label"> {{ label }} </label>
+  @if (label) {
+    <label [for]="label" class="label"> {{ label }} </label>
+  }
   <input
     [formControl]="control"
     [id]="id"
@@ -21,7 +23,7 @@
       'is-valid': this.control.touched && this.control.valid
     }"
     class="form-control form-group"
-  />
+    />
   <app-reactive-validation
     [alternMessage]="patternMessage"
     [validationErrors]="validationErrors"

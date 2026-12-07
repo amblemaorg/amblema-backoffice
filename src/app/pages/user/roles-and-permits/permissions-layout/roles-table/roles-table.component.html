@@ -1,9 +1,11 @@
 <!-- Create a role -->
-<div *ngIf="itCan">
-  <p class="font-weight-bold">Registrar roles</p>
-  <app-roles-form [MODE]="MODE"></app-roles-form>
-  <hr />
-</div>
+@if (itCan) {
+  <div>
+    <p class="font-weight-bold">Registrar roles</p>
+    <app-roles-form [MODE]="MODE"></app-roles-form>
+    <hr />
+  </div>
+}
 
 <!-- List roles -->
 <p class="font-weight-bold">Lista de roles</p>

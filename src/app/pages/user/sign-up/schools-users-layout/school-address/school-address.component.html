@@ -3,7 +3,7 @@
   [municipality]="municipality"
   [submitted]="submitted"
   [address]="address"
->
+  >
   <div class="col-12 col-lg-6">
     <app-input-custom
       [control]="addressCity"
@@ -20,16 +20,19 @@
         <label class="label">Tipo de zona</label>
         <select [formControl]="addressZoneType" class="form-control form-group">
           <option value="null" disabled>- Seleccione una zona -</option>
-          <option *ngFor="let item of zoneType" [value]="item.value">
-            {{ item.label }}
-          </option>
+          @for (item of zoneType; track item) {
+            <option [value]="item.value">
+              {{ item.label }}
+            </option>
+          }
         </select>
-        <div
-          class="alert alert-primary"
-          *ngIf="submitted && !addressZoneType.value"
-        >
-          <strong> Selección requerida </strong>
-        </div>
+        @if (submitted && !addressZoneType.value) {
+          <div
+            class="alert alert-primary"
+            >
+            <strong> Selección requerida </strong>
+          </div>
+        }
       </div>
       <div class="col">
         <app-input-custom

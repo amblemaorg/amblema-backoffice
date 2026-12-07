@@ -1,3 +1,5 @@
 
 <nb-progress-bar [value]="loadingService.porcent$ | async" status="primary" [displayValue]="true" class="form-group"></nb-progress-bar>
-<nb-alert *ngIf="(loadingService.porcent$ | async) === 100" status="primary" class="mb-3">Finalizando registro, espere...</nb-alert>
+@if ((loadingService.porcent$ | async) === 100) {
+  <nb-alert status="primary" class="mb-3">Finalizando registro, espere...</nb-alert>
+}

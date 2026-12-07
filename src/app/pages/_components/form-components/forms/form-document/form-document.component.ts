@@ -8,7 +8,9 @@ import { Utility } from 'src/app/_helpers/utility';
     template: `
     <div class="row">
       <div class="col-12">
-        <label class="label" *ngIf="onlyCompany">RIF de la empresa</label>
+        @if (onlyCompany) {
+          <label class="label">RIF de la empresa</label>
+        }
       </div>
       <div class="col">
         <app-select-type
@@ -19,7 +21,7 @@ import { Utility } from 'src/app/_helpers/utility';
           (onselected)="onChangeDocument($event)"
         ></app-select-type>
       </div>
-
+    
       <div class="col-7">
         <app-input-document
           [label]="labelDocument"
@@ -30,7 +32,7 @@ import { Utility } from 'src/app/_helpers/utility';
         ></app-input-document>
       </div>
     </div>
-  `,
+    `,
     standalone: false
 })
 export class FormDocumentComponent extends AbstractReactive

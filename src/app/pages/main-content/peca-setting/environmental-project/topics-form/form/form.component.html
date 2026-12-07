@@ -4,39 +4,43 @@
       <div>
         <nb-icon icon="bookmark-outline" class="mr-2"></nb-icon>
         {{ form.get("name").value ? form.get("name").value : "Tema" }} #{{
-          index + 1
+        index + 1
         }}
       </div>
     </nb-accordion-item-header>
     <nb-accordion-item-body>
       <form [formGroup]="form" (ngSubmit)="onUpdateTopic()" class="row">
         <div class="col-12">
-          <app-progress *ngIf="showProgress"></app-progress>
+          @if (showProgress) {
+            <app-progress></app-progress>
+          }
         </div>
 
-        <div class="col-12 form-group text-right" *ngIf="canEdit">
-          <button
-            (click)="deleteHimself()"
-            class="col-12 col-lg-auto mr-0 mr-lg-3 mb-3 mb-lg-0"
-            nbButton
-            size="small"
-            outline
-            status="danger"
-            type="button"
-            nbTooltip="Eliminar tema"
-          >
-            Eliminar tema<nb-icon icon="trash-2-outline"></nb-icon>
-          </button>
-          <button
-            class="col-12 col-lg-auto"
-            size="small"
-            nbButton
-            type="submit"
-            status="primary"
-          >
-            Guardar datos del tema<nb-icon icon="save-outline"></nb-icon>
-          </button>
-        </div>
+        @if (canEdit) {
+          <div class="col-12 form-group text-right">
+            <button
+              (click)="deleteHimself()"
+              class="col-12 col-lg-auto mr-0 mr-lg-3 mb-3 mb-lg-0"
+              nbButton
+              size="small"
+              outline
+              status="danger"
+              type="button"
+              nbTooltip="Eliminar tema"
+              >
+              Eliminar tema<nb-icon icon="trash-2-outline"></nb-icon>
+            </button>
+            <button
+              class="col-12 col-lg-auto"
+              size="small"
+              nbButton
+              type="submit"
+              status="primary"
+              >
+              Guardar datos del tema<nb-icon icon="save-outline"></nb-icon>
+            </button>
+          </div>
+        }
 
         <div class="col-12">
           <app-input-custom
@@ -53,7 +57,7 @@
             (delete)="objectives = $event"
             [list]="objectives"
             [title]="'Lista de objetivos'"
-          >
+            >
           </app-list-items>
         </div>
 
@@ -62,7 +66,7 @@
             (delete)="strategies = $event"
             [list]="strategies"
             [title]="'Lista de estrategias'"
-          >
+            >
           </app-list-items>
         </div>
 
@@ -71,7 +75,7 @@
             (delete)="contents = $event"
             [list]="contents"
             [title]="'Lista de contenido'"
-          >
+            >
           </app-list-items>
         </div>
       </form>
@@ -79,64 +83,71 @@
       <div class="row">
         <div class="col-12">
           <hr />
-          <button
-            *ngIf="canEdit"
-            [disabled]="!optionsSelected.length"
-            size="small"
-            nbButton
-            type="button"
-            status="success"
-            (click)="addLevel()"
-            class="form-group"
-          >
-            CREAR NIVEL <nb-icon icon="plus-outline"></nb-icon>
-          </button>
-
-          <div *ngIf="canEdit" class="row">
-            <div class="col-12 form-group">
-              <label class="label">Grados escolares</label>
-              <ng-select
-                *ngIf="lapse$ | async"
-                [placeholder]="'Grados escolares'"
-                [multiple]="true"
-                [(ngModel)]="optionsSelected"
+          @if (canEdit) {
+            <button
+              [disabled]="!optionsSelected.length"
+              size="small"
+              nbButton
+              type="button"
+              status="success"
+              (click)="addLevel()"
+              class="form-group"
               >
-                <ng-option
-                  *ngFor="let item of options"
-                  [disabled]="item.value"
-                  [value]="item"
-                  >{{
-                    item.label === "0"
-                      ? "Prescolar"
-                      : item.label === "1"
-                      ? "Primer grado"
-                      : item.label === "2"
-                      ? "Segundo grado"
-                      : item.label === "3"
-                      ? "Tercer grado"
-                      : item.label === "4"
-                      ? "Cuarto grado"
-                      : item.label === "5"
-                      ? "Quinto grado"
-                      : "Sexto grado"
-                  }}
-                </ng-option>
-              </ng-select>
+              CREAR NIVEL <nb-icon icon="plus-outline"></nb-icon>
+            </button>
+          }
+
+          @if (canEdit) {
+            <div class="row">
+              <div class="col-12 form-group">
+                <label class="label">Grados escolares</label>
+                @if (lapse$ | async) {
+                  <ng-select
+                    [placeholder]="'Grados escolares'"
+                    [multiple]="true"
+                    [(ngModel)]="optionsSelected"
+                    >
+                    @for (item of options; track item) {
+                      <ng-option
+                        [disabled]="item.value"
+                        [value]="item"
+                        >{{
+                        item.label === "0"
+                        ? "Prescolar"
+                        : item.label === "1"
+                        ? "Primer grado"
+                        : item.label === "2"
+                        ? "Segundo grado"
+                        : item.label === "3"
+                        ? "Tercer grado"
+                        : item.label === "4"
+                        ? "Cuarto grado"
+                        : item.label === "5"
+                        ? "Quinto grado"
+                        : "Sexto grado"
+                        }}
+                      </ng-option>
+                    }
+                  </ng-select>
+                }
+              </div>
             </div>
-          </div>
+          }
 
           <div class="row">
-            <div
-              class="col-12 form-group"
-              *ngFor="let item of levels; let i = index"
-            >
-              <app-levels-form
-                *ngIf="lapse$ | async"
-                [index]="i"
-                [options]="options"
-                [indexTopic]="index"
-              ></app-levels-form>
-            </div>
+            @for (item of levels; track item; let i = $index) {
+              <div
+                class="col-12 form-group"
+                >
+                @if (lapse$ | async) {
+                  <app-levels-form
+                    [index]="i"
+                    [options]="options"
+                    [indexTopic]="index"
+                  ></app-levels-form>
+                }
+              </div>
+            }
           </div>
         </div>
       </div>

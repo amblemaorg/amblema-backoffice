@@ -1,28 +1,32 @@
 <nb-card>
-    <nb-card-header>
-        <div class="row justify-content-between align-items-center">
-            <div class="col-12 col-lg-auto mb-3 mb-lg-0">
-                Coordinador
-            </div >
-            <div class="col-12 col-lg-auto d-none" *ngIf="canCreate">
-
-            <button nbButton status="success" (click)="modalService.open(modal)"
-            class="btn btn-success col-12 col-lg-auto">Agregar paso</button>
-            </div>
+  <nb-card-header>
+    <div class="row justify-content-between align-items-center">
+      <div class="col-12 col-lg-auto mb-3 mb-lg-0">
+        Coordinador
+      </div >
+      @if (canCreate) {
+        <div class="col-12 col-lg-auto d-none">
+          <button nbButton status="success" (click)="modalService.open(modal)"
+          class="btn btn-success col-12 col-lg-auto">Agregar paso</button>
         </div>
-    </nb-card-header>
+      }
+    </div>
+  </nb-card-header>
 
-    <nb-card-body>
+  <nb-card-body>
 
-        <div *ngIf="steps$ | async">
-            <div *ngFor="let item of steps$ | async" class="border p-3 rounded mb-4">
-                <h6 class="mb-3">{{ item.name }}</h6>
-                <app-form-simple-step [data]="item" [edit]='canEdit' [remove]="canRemove"></app-form-simple-step>
+    @if (steps$ | async) {
+      <div>
+        @for (item of steps$ | async; track item) {
+          <div class="border p-3 rounded mb-4">
+            <h6 class="mb-3">{{ item.name }}</h6>
+            <app-form-simple-step [data]="item" [edit]='canEdit' [remove]="canRemove"></app-form-simple-step>
+          </div>
+        }
+      </div>
+    }
 
-            </div>
-        </div>
-
-    </nb-card-body>
+  </nb-card-body>
 </nb-card>
 
 <!-- Modal -->

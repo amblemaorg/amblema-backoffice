@@ -1,103 +1,126 @@
 <div class="row">
-    <div class="col-12 form-group">
-        <p class="request-section-title">Datos personales</p>
-        <div class="row">
-            <div class="col-12 request-fields">
+  <div class="col-12 form-group">
+    <p class="request-section-title">Datos personales</p>
+    <div class="row">
+      <div class="col-12 request-fields">
+        <p class="request-field"><span
+          class="request-field-label">Nombre:</span><span>{{ data.firstName }}</span></p>
+          <p class="request-field"><span
+            class="request-field-label">Apellido:</span><span>{{ data.lastName }}</span></p>
+            <p class="request-field"><span
+              class="request-field-label">Teléfono:</span><span>{{ data.phone }}</span></p>
+              <p class="request-field"><span class="request-field-label">Teléfono de
+                habitación:</span><span>{{ data.homePhone }}</span></p>
                 <p class="request-field"><span
-                        class="request-field-label">Nombre:</span><span>{{ data.firstName }}</span></p>
-                <p class="request-field"><span
-                        class="request-field-label">Apellido:</span><span>{{ data.lastName }}</span></p>
-                <p class="request-field"><span
-                        class="request-field-label">Teléfono:</span><span>{{ data.phone }}</span></p>
-                <p class="request-field"><span class="request-field-label">Teléfono de
-                        habitación:</span><span>{{ data.homePhone }}</span></p>
-                <p class="request-field"><span
-                        class="request-field-label">Correo:</span><span>{{ data.email }}</span></p>
-                <p class="request-field"><span class="request-field-label">Documento de
-                        identidad:</span><span>{{ data.cardType }}-{{ data.cardId }}</span></p>
-                <p class="request-field"><span class="request-field-label">Fecha de
-                        nacimiento:</span><span>{{ data.birthdate | date: 'dd/MM/yyyy' }}</span></p>
-                <p class="request-field"><span
+                  class="request-field-label">Correo:</span><span>{{ data.email }}</span></p>
+                  <p class="request-field"><span class="request-field-label">Documento de
+                    identidad:</span><span>{{ data.cardType }}-{{ data.cardId }}</span></p>
+                    <p class="request-field"><span class="request-field-label">Fecha de
+                      nacimiento:</span><span>{{ data.birthdate | date: 'dd/MM/yyyy' }}</span></p>
+                      <p class="request-field"><span
                         class="request-field-label">Genero:</span><span>{{ data.gender }}</span></p>
-                <p *ngIf="data.profession" class="request-field"><span
-                        class="request-field-label">Profesión:</span> <span>{{ data.profession }}</span> </p>
-            </div>
-        </div>
-    </div>
+                        @if (data.profession) {
+                          <p class="request-field"><span
+                            class="request-field-label">Profesión:</span> <span>{{ data.profession }}</span> </p>
+                          }
+                        </div>
+                      </div>
+                    </div>
 
-    <div class="col-12 form-group">
-        <p class="request-section-title">Datos de usuario</p>
-        <div class="row">
-            <div class="col-12 request-fields">
-                <p class="request-field"><span class="request-field-label">Es referido:</span>
-                    <span>{{data.isReferred}}</span> </p>
-                <p *ngIf="data.isReferred == 'Si'" class="request-field"><span class="request-field-label">Nombre
-                        del referidor:</span>
-                    <span>{{data.referredName}}</span> </p>
-                <p class="request-field"><span class="request-field-label">Tipo de usuario:</span>
-                    <span>Coordinador</span> </p>
-                <p class="request-field"><span class="request-field-label">Rol de usuario:</span>
-                    <span>{{ data.role.name }}</span></p>
-                <p class="request-field"><span class="request-field-label">Fecha de creación:</span>
-                    <span>{{ data.createdAt | date:'dd/MM/yyyy'}}</span></p>
-                <p class="request-field"><span class="request-field-label">Última actualización:</span>
-                    <span>{{ data.updatedAt | date:'dd/MM/yyyy'}}</span></p>
-                <p class="request-field"><span class="request-field-label">Puntuación:</span>
-                    <span>{{ data.nCoins }}</span> </p>
-                <p class="request-field"><span class="request-field-label">Fase:</span>
+                    <div class="col-12 form-group">
+                      <p class="request-section-title">Datos de usuario</p>
+                      <div class="row">
+                        <div class="col-12 request-fields">
+                          <p class="request-field"><span class="request-field-label">Es referido:</span>
+                          <span>{{data.isReferred}}</span> </p>
+                          @if (data.isReferred == 'Si') {
+                            <p class="request-field"><span class="request-field-label">Nombre
+                            del referidor:</span>
+                            <span>{{data.referredName}}</span> </p>
+                          }
+                          <p class="request-field"><span class="request-field-label">Tipo de usuario:</span>
+                          <span>Coordinador</span> </p>
+                          <p class="request-field"><span class="request-field-label">Rol de usuario:</span>
+                          <span>{{ data.role.name }}</span></p>
+                          <p class="request-field"><span class="request-field-label">Fecha de creación:</span>
+                          <span>{{ data.createdAt | date:'dd/MM/yyyy'}}</span></p>
+                          <p class="request-field"><span class="request-field-label">Última actualización:</span>
+                          <span>{{ data.updatedAt | date:'dd/MM/yyyy'}}</span></p>
+                          <p class="request-field"><span class="request-field-label">Puntuación:</span>
+                          <span>{{ data.nCoins }}</span> </p>
+                          <p class="request-field"><span class="request-field-label">Fase:</span>
                     <nb-alert class="d-inline-block mb-0 px-2 py-0" [status]="data.phase === 'Inicio' ? 'basic' : 
                     data.phase === 'Interesado' ? 'basic' : data.phase === 'Instruido' ? 'info' : 
                     data.phase === 'Aprobado' ? 'primary' : 'success'">{{ data.phase }}</nb-alert>
-                </p>
+                        </p>
 
-                <p class="request-field"><span class="request-field-label">Estatus:</span>
-                    <nb-alert [status]="data.status === 'Activo' ? 'success' : 'danger'" class="d-inline-block mb-0 px-2 py-0">
+                        <p class="request-field"><span class="request-field-label">Estatus:</span>
+                        <nb-alert [status]="data.status === 'Activo' ? 'success' : 'danger'" class="d-inline-block mb-0 px-2 py-0">
                         {{ data.status }}</nb-alert>
-                </p>
-            </div>
-        </div>
-    </div>
+                      </p>
+                    </div>
+                  </div>
+                </div>
 
-    <div class="col-12 form-group">
-        <p class="request-section-title">Datos de dirección</p>
-        <div class="row">
-            <div class="col-12 request-fields">
-                <p class="request-field"><span class="request-field-label">Estado:</span>
-                    <span>{{ data.addressState.name }}</span> </p>
-                <p class="request-field"><span class="request-field-label">Municipio:</span>
-                    <span>{{ data.addressMunicipality.name }}</span></p>
-                <p class="request-field"><span class="request-field-label">Dirección:</span>
-                    <span>{{ data.address }}</span></p>
-                <p class="request-field"><span class="request-field-label">Ciudad:</span>
-                    <span>{{ data.addressCity }}</span></p>
-                <p class="request-field"><span class="request-field-label">Casa / Edificio:</span>
-                    <span>{{ data.addressHome }}</span></p>
-            </div>
-        </div>
-    </div>
+                <div class="col-12 form-group">
+                  <p class="request-section-title">Datos de dirección</p>
+                  <div class="row">
+                    <div class="col-12 request-fields">
+                      <p class="request-field"><span class="request-field-label">Estado:</span>
+                      <span>{{ data.addressState.name }}</span> </p>
+                      <p class="request-field"><span class="request-field-label">Municipio:</span>
+                      <span>{{ data.addressMunicipality.name }}</span></p>
+                      <p class="request-field"><span class="request-field-label">Dirección:</span>
+                      <span>{{ data.address }}</span></p>
+                      <p class="request-field"><span class="request-field-label">Ciudad:</span>
+                      <span>{{ data.addressCity }}</span></p>
+                      <p class="request-field"><span class="request-field-label">Casa / Edificio:</span>
+                      <span>{{ data.addressHome }}</span></p>
+                    </div>
+                  </div>
+                </div>
 
-    <div class="col-12" *ngIf="data.projects">
-        <p class="request-section-title">Proyectos</p>
-        <table class="table table-bordered">
-            <thead>
-                <tr>
-                    <th class=" font-weight-light border-bottom" scope="col">Código del proyecto</th>
-                    <th class=" font-weight-light border-bottom" scope="col">Escuela</th>
-                    <th class=" font-weight-light border-bottom" scope="col">Padrino</th>
-                </tr>
-            </thead>
-            <tbody>
-
-                <tr *ngFor="let item of data.projects; let i = index;">
-                    <th *ngIf="i >= 0" scope="row">{{ item.code }}</th>
-                    <td *ngIf="i >= 0"><span *ngIf="item.school">{{ item.school.name }}</span> <span *ngIf="!item.school">No hay escuela asociada</span></td>
-                    <td *ngIf="i >= 0"><span *ngIf="item.sponsor">{{ item.sponsor.name }}</span><span *ngIf="!item.sponsor">No hay
-                            padrino asociado</span></td>
-                </tr>
-                <tr *ngIf="data.projects.length == 0">
-                    <td colspan="3">No hay proyectos asociados a este usuario</td>    
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
+                @if (data.projects) {
+                  <div class="col-12">
+                    <p class="request-section-title">Proyectos</p>
+                    <table class="table table-bordered">
+                      <thead>
+                        <tr>
+                          <th class=" font-weight-light border-bottom" scope="col">Código del proyecto</th>
+                          <th class=" font-weight-light border-bottom" scope="col">Escuela</th>
+                          <th class=" font-weight-light border-bottom" scope="col">Padrino</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (item of data.projects; track item; let i = $index) {
+                          <tr>
+                            @if (i >= 0) {
+                              <th scope="row">{{ item.code }}</th>
+                            }
+                            @if (i >= 0) {
+                              <td>@if (item.school) {
+                                <span>{{ item.school.name }}</span>
+                                } @if (!item.school) {
+                                <span>No hay escuela asociada</span>
+                              }</td>
+                            }
+                            @if (i >= 0) {
+                              <td>@if (item.sponsor) {
+                                <span>{{ item.sponsor.name }}</span>
+                                }@if (!item.sponsor) {
+                                <span>No hay
+                                padrino asociado</span>
+                              }</td>
+                            }
+                          </tr>
+                        }
+                        @if (data.projects.length == 0) {
+                          <tr>
+                            <td colspan="3">No hay proyectos asociados a este usuario</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
+              </div>

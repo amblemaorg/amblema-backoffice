@@ -3,7 +3,7 @@
     [formGroup]="form"
     (ngSubmit)="onSubmit()"
     class="order-lg-0 col-12 col-lg-6 form-group"
-  >
+    >
     <app-input-custom
       [control]="form.get('name')"
       [submitted]="submitted"
@@ -20,28 +20,30 @@
         [control]="form.get('description')"
         [label]="'Descripción web'"
         [placeholder]="'Descripción web'"
-      >
+        >
       </app-text-area-custom>
     </div>
 
     <div [ngClass]="{ 'mb-3': showProgress }">
-      <app-progress
-        *ngIf="showProgress"
-        (finish)="showProgress = false"
-      ></app-progress>
+      @if (showProgress) {
+        <app-progress
+          (finish)="showProgress = false"
+        ></app-progress>
+      }
     </div>
 
-    <button
-      *ngIf="canEdit"
-      [attr.disabled]="form.invalid || showProgress ? true : null"
-      size="small"
-      type="submit"
-      nbButton
-      class="col-12 col-lg-auto"
-      status="primary"
-    >
-      Guardar <nb-icon icon="save-outline"></nb-icon>
-    </button>
+    @if (canEdit) {
+      <button
+        [attr.disabled]="form.invalid || showProgress ? true : null"
+        size="small"
+        type="submit"
+        nbButton
+        class="col-12 col-lg-auto"
+        status="primary"
+        >
+        Guardar <nb-icon icon="save-outline"></nb-icon>
+      </button>
+    }
   </form>
   <div class="order-0 col-12 col-lg-6">
     <nb-alert outline accent="info">
@@ -50,55 +52,58 @@
         <span class="ml-2"
           >Recuerda que editas el contenido de acuerdo al lapso
           seleccionado</span
-        >
-      </p>
-      <nb-radio-group [(ngModel)]="option" status="primary" class="d-flex">
-        <nb-radio
-          *ngFor="let option of options"
-          (click)="onSelectLapse(option.value)"
-          [value]="option.value"
-        >
-          {{ option.label }}
-        </nb-radio>
-      </nb-radio-group>
-    </nb-alert>
-  </div>
-
-  <div class="col-12 text-center">
-    <nb-alert outline="basic">Configurando el lapso: {{ option }}</nb-alert>
-  </div>
-
-  <form
-    [formGroup]="formGeneralObjective"
-    (ngSubmit)="onUpdateGeneralObjective()"
-    class="col-12 col-lg-6"
-  >
-    <app-input-custom
-      [submitted]="false"
-      [control]="formGeneralObjective.get('generalObjective')"
-      [label]="'Objectivo general'"
-      [max]="90"
-      [placeholder]="'Objectivo general'"
-      [id]="'general-objective'"
-    >
-    </app-input-custom>
-    <div [ngClass]="{ 'mb-3': submittedObjective }">
-      <app-progress
-        *ngIf="submittedObjective"
-        (finish)="submittedObjective = false"
-      ></app-progress>
+          >
+        </p>
+        <nb-radio-group [(ngModel)]="option" status="primary" class="d-flex">
+          @for (option of options; track option) {
+            <nb-radio
+              (click)="onSelectLapse(option.value)"
+              [value]="option.value"
+              >
+              {{ option.label }}
+            </nb-radio>
+          }
+        </nb-radio-group>
+      </nb-alert>
     </div>
-    <button
-      *ngIf="canEdit"
+
+    <div class="col-12 text-center">
+      <nb-alert outline="basic">Configurando el lapso: {{ option }}</nb-alert>
+    </div>
+
+    <form
+      [formGroup]="formGeneralObjective"
+      (ngSubmit)="onUpdateGeneralObjective()"
+      class="col-12 col-lg-6"
+      >
+      <app-input-custom
+        [submitted]="false"
+        [control]="formGeneralObjective.get('generalObjective')"
+        [label]="'Objectivo general'"
+        [max]="90"
+        [placeholder]="'Objectivo general'"
+        [id]="'general-objective'"
+        >
+      </app-input-custom>
+      <div [ngClass]="{ 'mb-3': submittedObjective }">
+        @if (submittedObjective) {
+          <app-progress
+            (finish)="submittedObjective = false"
+          ></app-progress>
+        }
+      </div>
+      @if (canEdit) {
+        <button
       [attr.disabled]="
         formGeneralObjective.invalid || submittedObjective ? true : null
       "
-      type="submit"
-      size="small"
-      nbButton
-      state="primary"
-    >
-      Guardar <nb-icon icon="save-outline"></nb-icon>
-    </button>
-  </form>
-</div>
+          type="submit"
+          size="small"
+          nbButton
+          state="primary"
+          >
+          Guardar <nb-icon icon="save-outline"></nb-icon>
+        </button>
+      }
+    </form>
+  </div>

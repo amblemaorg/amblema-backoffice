@@ -34,311 +34,335 @@
           <span class="font-weight-bold">Coordinador: </span>
           <span>
             {{
-              (data$ | async)?.project.coordinator.name
-                ? (data$ | async)?.project.coordinator.name
-                : "Sin coordinador"
+            (data$ | async)?.project.coordinator.name
+            ? (data$ | async)?.project.coordinator.name
+            : "Sin coordinador"
             }}</span
-          >
-        </li>
-        <li>
-          <span class="font-weight-bold">Escuela: </span>
-          <span>
-            {{
+            >
+          </li>
+          <li>
+            <span class="font-weight-bold">Escuela: </span>
+            <span>
+              {{
               (data$ | async)?.project.school.name
-                ? (data$ | async)?.project.school.name
-                : "Sin escuela"
-            }}</span
-          >
-        </li>
-      </ul>
+              ? (data$ | async)?.project.school.name
+              : "Sin escuela"
+              }}</span
+              >
+            </li>
+          </ul>
 
-      <ul class="list-unstyled d-inline-block">
-        <li>
-          <span class="font-weight-bold">Padrino: </span>
-          <span>
-            {{
-              (data$ | async)?.project.sponsor.name
+          <ul class="list-unstyled d-inline-block">
+            <li>
+              <span class="font-weight-bold">Padrino: </span>
+              <span>
+                {{
+                (data$ | async)?.project.sponsor.name
                 ? (data$ | async)?.project.sponsor.name
                 : "Sin padrino"
-            }}</span
-          >
-        </li>
+                }}</span
+                >
+              </li>
 
-        <!-- Tag -->
-        <li>
-          <span class="font-weight-bold">Etiqueta</span>
-          <span>{{
-            (data$ | async)?.detail.stepTag === "1"
-              ? "General"
-              : (data$ | async)?.detail.stepTag === "2"
-              ? "Coordinador"
-              : (data$ | async)?.detail.stepTag === "3"
-              ? "Padrino"
-              : "Escuela"
-          }}</span>
-        </li>
-      </ul>
-    </div>
-  </div>
-
-  <hr />
-
-  <!-- General info school -->
-  <div id="container-school-info">
-    <p class="request-section-title">Datos de la escuela</p>
-    <div>
-      <div
-        class="school-subsection"
-        *ngIf="
-          (data$ | async)?.detail.principalFirstName ||
-          (data$ | async)?.detail.principalLastName ||
-          (data$ | async)?.detail.principalEmail ||
-          (data$ | async)?.detail.principalPhone
-        "
-      >
-        <p class="text-info">Datos del director</p>
-        <ul class="list-unstyled school-subsection-fields">
-          <li
-            *ngIf="(data$ | async)?.detail.principalFirstName"
-          >
-            <span class="font-weight-bold">Nombre:</span>
-            <span>{{ (data$ | async)?.detail.principalFirstName }}</span>
-          </li>
-          <li
-            *ngIf="(data$ | async)?.detail.principalLastName"
-          >
-            <span class="font-weight-bold">Apellido:</span>
-            <span>{{ (data$ | async)?.detail.principalLastName }}</span>
-          </li>
-          <li
-            *ngIf="(data$ | async)?.detail.principalEmail"
-          >
-            <span class="font-weight-bold">Correo:</span>
-            <span>{{ (data$ | async)?.detail.principalEmail }}</span>
-          </li>
-          <li
-            *ngIf="(data$ | async)?.detail.principalPhone"
-          >
-            <span class="font-weight-bold">Teléfono:</span>
-            <span>{{ (data$ | async)?.detail.principalPhone }}</span>
-          </li>
-        </ul>
-      </div>
-
-      <div
-        class="school-subsection"
-        *ngIf="
-          (data$ | async)?.detail.subPrincipalFirstName ||
-          (data$ | async)?.detail.subPrincipalLastName ||
-          (data$ | async)?.detail.subPrincipalEmail ||
-          (data$ | async)?.detail.subPrincipalPhone
-        "
-      >
-        <p class="text-info">Datos del sub director</p>
-        <ul class="list-unstyled school-subsection-fields">
-          <li
-            *ngIf="(data$ | async)?.detail.subPrincipalFirstName"
-          >
-            <span class="font-weight-bold">Nombre:</span>
-            <span>{{ (data$ | async)?.detail.subPrincipalFirstName }}</span>
-          </li>
-          <li
-            *ngIf="(data$ | async)?.detail.subPrincipalLastName"
-          >
-            <span class="font-weight-bold">Apellido:</span>
-            <span>{{ (data$ | async)?.detail.subPrincipalLastName }}</span>
-          </li>
-          <li
-            *ngIf="(data$ | async)?.detail.subPrincipalEmail"
-          >
-            <span class="font-weight-bold">Correo:</span>
-            <span>{{ (data$ | async)?.detail.subPrincipalEmail }}</span>
-          </li>
-          <li
-            *ngIf="(data$ | async)?.detail.subPrincipalPhone"
-          >
-            <span class="font-weight-bold">Teléfono:</span>
-            <span>{{ (data$ | async)?.detail.subPrincipalPhone }}</span>
-          </li>
-        </ul>
-      </div>
-
-      <div
-        class="school-subsection"
-        *ngIf="
-          (data$ | async)?.detail.facebook ||
-          (data$ | async)?.detail.instagram ||
-          (data$ | async)?.detail.twitter
-        "
-      >
-        <p class="text-info">Redes sociales</p>
-        <ul class="list-unstyled school-subsection-fields">
-          <li
-            *ngIf="(data$ | async)?.detail.facebook"
-          >
-            <span class="font-weight-bold">Facebook:</span>
-            <span>
-              <a [href]="(data$ | async)?.detail.facebook">
-                {{ (data$ | async)?.detail.facebook }}
-              </a></span
-            >
-          </li>
-          <li
-            *ngIf="(data$ | async)?.detail.instagram"
-          >
-            <span class="font-weight-bold">Instagram:</span>
-            <span>
-              <a [href]="(data$ | async)?.detail.instagram">
-                {{ (data$ | async)?.detail.instagram }}
-              </a></span
-            >
-          </li>
-
-          <li
-            *ngIf="(data$ | async)?.detail.twitter"
-          >
-            <span class="font-weight-bold">Twitter:</span>
-            <span>
-              <a [href]="(data$ | async)?.detail.twitter">
-                {{ (data$ | async)?.detail.twitter }}
-              </a></span
-            >
-          </li>
-        </ul>
-      </div>
-      <div
-        class="list-unstyled d-inline-block"
-        *ngIf="(data$ | async)?.comments"
-      >
-        <li class="">
-          <p class="font-weight-bold">Comentario de rechazo:</p>
-          <p>
-            {{
-              (data$ | async)?.comments
-                ? (data$ | async)?.comments
-                : "Sin comentario"
-            }}
-          </p>
-        </li>
-      </div>
-    </div>
-
-    <hr />
-    <!-- Sliders -->
-    <div>
-      <p class="request-section-title text-center">Diapositivas</p>
-
-      <div class="position-relative">
-        <owl-carousel-o [options]="customOptions" *ngIf="show">
-          <ng-template
-            carouselSlide
-            *ngFor="let item of (data$ | async)?.detail.slider"
-          >
-            <div class="card">
-              <img
-                class="card-img-top p-1"
-                [src]="item.image"
-                [alt]="item.description"
-              />
-              <div class="card-body">
-                <p class="card-text">{{ item.description }}</p>
-              </div>
-            </div>
-          </ng-template>
-        </owl-carousel-o>
-      </div>
-    </div>
-  </div>
-
-  <div>
-    <div *ngIf="(data$ | async)?.status === '1' && canEdit">
-      <hr />
-      <div *ngIf="confirmAction">
-        <label class="label"> Acciones para la solicitud</label>
-        <select
-          [(ngModel)]="statusSelected"
-          (change)="statusSelected = $event.target.value"
-          class="form-control form-group"
-        >
-          <option value="2">Aceptar</option>
-          <option value="3">Rechazar</option>
-        </select>
-      </div>
-
-      <app-progress
-        *ngIf="showProgress"
-        (finish)="showProgress = false"
-      ></app-progress>
-
-      <div class="w-100 text-right justify-content-end">
-        <button
-          class="col-12 col-lg-auto"
-          nbButton
-          *ngIf="confirmAction"
-          status="primary"
-          (click)="confirmAction = false"
-        >
-          Proceder
-        </button>
-
-        <div *ngIf="!confirmAction">
-          <nb-alert status="info" class="text-left"
-            >Confirmar acción, al aprobar o rechazar esta solicitud no se podrá
-            cambiar de estatus.</nb-alert
-          >
-
-          <div *ngIf="statusSelected === '3'" class="text-left">
-            <label class="label">Comentario</label>
-            <textarea
-              fullWidth
-              class="form-group"
-              placeholder="Comentario"
-              rows="5"
-              [(ngModel)]="comment"
-              nbInput
-            ></textarea>
-          </div>
-
-          <div class="row justify-content-end">
-            <div class="col-6 col-lg-auto">
-              <button
-                (click)="onApprovedRequest()"
-                nbButton
-                fullWidth
-                *ngIf="!confirmAction"
-                status="danger"
-              >
-                Confirmar
-              </button>
-            </div>
-            <div class="col-6 col-lg-auto">
-              <button
-                nbButton
-                outline
-                fullWidth
-                *ngIf="!confirmAction"
-                status="basic"
-                (click)="confirmAction = true"
-              >
-                Cancelar
-              </button>
-            </div>
+              <!-- Tag -->
+              <li>
+                <span class="font-weight-bold">Etiqueta</span>
+                <span>{{
+                  (data$ | async)?.detail.stepTag === "1"
+                  ? "General"
+                  : (data$ | async)?.detail.stepTag === "2"
+                  ? "Coordinador"
+                  : (data$ | async)?.detail.stepTag === "3"
+                  ? "Padrino"
+                  : "Escuela"
+                }}</span>
+              </li>
+            </ul>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="modal-footer">
-  <button
-    aria-label="Close"
-    nbButton
-    outline
-    type="button"
-    status="basic"
-    (click)="bsModalRef.hide()"
-    class="col-12 col-lg-auto"
-  >
-    Cerrar
-  </button>
-</div>
+
+        <hr />
+
+        <!-- General info school -->
+        <div id="container-school-info">
+          <p class="request-section-title">Datos de la escuela</p>
+          <div>
+            @if (
+              (data$ | async)?.detail.principalFirstName ||
+              (data$ | async)?.detail.principalLastName ||
+              (data$ | async)?.detail.principalEmail ||
+              (data$ | async)?.detail.principalPhone
+              ) {
+              <div
+                class="school-subsection"
+                >
+                <p class="text-info">Datos del director</p>
+                <ul class="list-unstyled school-subsection-fields">
+                  @if ((data$ | async)?.detail.principalFirstName) {
+                    <li
+                      >
+                      <span class="font-weight-bold">Nombre:</span>
+                      <span>{{ (data$ | async)?.detail.principalFirstName }}</span>
+                    </li>
+                  }
+                  @if ((data$ | async)?.detail.principalLastName) {
+                    <li
+                      >
+                      <span class="font-weight-bold">Apellido:</span>
+                      <span>{{ (data$ | async)?.detail.principalLastName }}</span>
+                    </li>
+                  }
+                  @if ((data$ | async)?.detail.principalEmail) {
+                    <li
+                      >
+                      <span class="font-weight-bold">Correo:</span>
+                      <span>{{ (data$ | async)?.detail.principalEmail }}</span>
+                    </li>
+                  }
+                  @if ((data$ | async)?.detail.principalPhone) {
+                    <li
+                      >
+                      <span class="font-weight-bold">Teléfono:</span>
+                      <span>{{ (data$ | async)?.detail.principalPhone }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+
+            @if (
+              (data$ | async)?.detail.subPrincipalFirstName ||
+              (data$ | async)?.detail.subPrincipalLastName ||
+              (data$ | async)?.detail.subPrincipalEmail ||
+              (data$ | async)?.detail.subPrincipalPhone
+              ) {
+              <div
+                class="school-subsection"
+                >
+                <p class="text-info">Datos del sub director</p>
+                <ul class="list-unstyled school-subsection-fields">
+                  @if ((data$ | async)?.detail.subPrincipalFirstName) {
+                    <li
+                      >
+                      <span class="font-weight-bold">Nombre:</span>
+                      <span>{{ (data$ | async)?.detail.subPrincipalFirstName }}</span>
+                    </li>
+                  }
+                  @if ((data$ | async)?.detail.subPrincipalLastName) {
+                    <li
+                      >
+                      <span class="font-weight-bold">Apellido:</span>
+                      <span>{{ (data$ | async)?.detail.subPrincipalLastName }}</span>
+                    </li>
+                  }
+                  @if ((data$ | async)?.detail.subPrincipalEmail) {
+                    <li
+                      >
+                      <span class="font-weight-bold">Correo:</span>
+                      <span>{{ (data$ | async)?.detail.subPrincipalEmail }}</span>
+                    </li>
+                  }
+                  @if ((data$ | async)?.detail.subPrincipalPhone) {
+                    <li
+                      >
+                      <span class="font-weight-bold">Teléfono:</span>
+                      <span>{{ (data$ | async)?.detail.subPrincipalPhone }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+
+            @if (
+              (data$ | async)?.detail.facebook ||
+              (data$ | async)?.detail.instagram ||
+              (data$ | async)?.detail.twitter
+              ) {
+              <div
+                class="school-subsection"
+                >
+                <p class="text-info">Redes sociales</p>
+                <ul class="list-unstyled school-subsection-fields">
+                  @if ((data$ | async)?.detail.facebook) {
+                    <li
+                      >
+                      <span class="font-weight-bold">Facebook:</span>
+                      <span>
+                        <a [href]="(data$ | async)?.detail.facebook">
+                          {{ (data$ | async)?.detail.facebook }}
+                        </a></span
+                        >
+                      </li>
+                    }
+                    @if ((data$ | async)?.detail.instagram) {
+                      <li
+                        >
+                        <span class="font-weight-bold">Instagram:</span>
+                        <span>
+                          <a [href]="(data$ | async)?.detail.instagram">
+                            {{ (data$ | async)?.detail.instagram }}
+                          </a></span
+                          >
+                        </li>
+                      }
+                      @if ((data$ | async)?.detail.twitter) {
+                        <li
+                          >
+                          <span class="font-weight-bold">Twitter:</span>
+                          <span>
+                            <a [href]="(data$ | async)?.detail.twitter">
+                              {{ (data$ | async)?.detail.twitter }}
+                            </a></span
+                            >
+                          </li>
+                        }
+                      </ul>
+                    </div>
+                  }
+                  @if ((data$ | async)?.comments) {
+                    <div
+                      class="list-unstyled d-inline-block"
+                      >
+                      <li class="">
+                        <p class="font-weight-bold">Comentario de rechazo:</p>
+                        <p>
+                          {{
+                          (data$ | async)?.comments
+                          ? (data$ | async)?.comments
+                          : "Sin comentario"
+                          }}
+                        </p>
+                      </li>
+                    </div>
+                  }
+                </div>
+
+                <hr />
+                <!-- Sliders -->
+                <div>
+                  <p class="request-section-title text-center">Diapositivas</p>
+
+                  <div class="position-relative">
+                    @if (show) {
+                      <owl-carousel-o [options]="customOptions">
+                        @for (item of (data$ | async)?.detail.slider; track item) {
+                          <ng-template
+                            carouselSlide
+                            >
+                            <div class="card">
+                              <img
+                                class="card-img-top p-1"
+                                [src]="item.image"
+                                [alt]="item.description"
+                                />
+                              <div class="card-body">
+                                <p class="card-text">{{ item.description }}</p>
+                              </div>
+                            </div>
+                          </ng-template>
+                        }
+                      </owl-carousel-o>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                @if ((data$ | async)?.status === '1' && canEdit) {
+                  <div>
+                    <hr />
+                    @if (confirmAction) {
+                      <div>
+                        <label class="label"> Acciones para la solicitud</label>
+                        <select
+                          [(ngModel)]="statusSelected"
+                          (change)="statusSelected = $event.target.value"
+                          class="form-control form-group"
+                          >
+                          <option value="2">Aceptar</option>
+                          <option value="3">Rechazar</option>
+                        </select>
+                      </div>
+                    }
+                    @if (showProgress) {
+                      <app-progress
+                        (finish)="showProgress = false"
+                      ></app-progress>
+                    }
+                    <div class="w-100 text-right justify-content-end">
+                      @if (confirmAction) {
+                        <button
+                          class="col-12 col-lg-auto"
+                          nbButton
+                          status="primary"
+                          (click)="confirmAction = false"
+                          >
+                          Proceder
+                        </button>
+                      }
+                      @if (!confirmAction) {
+                        <div>
+                          <nb-alert status="info" class="text-left"
+                            >Confirmar acción, al aprobar o rechazar esta solicitud no se podrá
+                            cambiar de estatus.</nb-alert
+                            >
+                            @if (statusSelected === '3') {
+                              <div class="text-left">
+                                <label class="label">Comentario</label>
+                                <textarea
+                                  fullWidth
+                                  class="form-group"
+                                  placeholder="Comentario"
+                                  rows="5"
+                                  [(ngModel)]="comment"
+                                  nbInput
+                                ></textarea>
+                              </div>
+                            }
+                            <div class="row justify-content-end">
+                              <div class="col-6 col-lg-auto">
+                                @if (!confirmAction) {
+                                  <button
+                                    (click)="onApprovedRequest()"
+                                    nbButton
+                                    fullWidth
+                                    status="danger"
+                                    >
+                                    Confirmar
+                                  </button>
+                                }
+                              </div>
+                              <div class="col-6 col-lg-auto">
+                                @if (!confirmAction) {
+                                  <button
+                                    nbButton
+                                    outline
+                                    fullWidth
+                                    status="basic"
+                                    (click)="confirmAction = true"
+                                    >
+                                    Cancelar
+                                  </button>
+                                }
+                              </div>
+                            </div>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button
+                  aria-label="Close"
+                  nbButton
+                  outline
+                  type="button"
+                  status="basic"
+                  (click)="bsModalRef.hide()"
+                  class="col-12 col-lg-auto"
+                  >
+                  Cerrar
+                </button>
+              </div>

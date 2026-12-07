@@ -7,55 +7,62 @@
     </nb-alert>
 
     <nb-accordion multi>
-      <nb-accordion-item *ngFor="let lapse of lapses; let first = first" [expanded]="first">
-        <nb-accordion-item-header>
-          <div class="lapse-header">
-            <span>Lapso {{ lapse }}</span>
-            <span class="lapse-count">
-              {{ items[lapse].length }} {{ items[lapse].length === 1 ? 'elemento' : 'elementos' }}
-            </span>
-          </div>
-        </nb-accordion-item-header>
-        <nb-accordion-item-body>
-          <div class="table-responsive">
-            <table class="table table-striped table-hover yearbook-order-table">
-              <thead>
-                <tr>
-                  <th class="col-order">Orden</th>
-                  <th>Contenido</th>
-                  <th class="col-type">Tipo</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let item of items[lapse]">
-                  <td class="col-order">
-                    <input nbInput fieldSize="small" type="number" min="0" step="1" class="order-input"
-                      [(ngModel)]="item.order" [disabled]="!canEdit || saving[lapse]">
-                  </td>
-                  <td class="item-name">{{ item.name }}</td>
-                  <td class="col-type">
-                    <span class="badge type-badge" [ngClass]="item.type === 'graphic' ? 'badge-info' : 'badge-success'">
-                      {{ item.type === 'graphic' ? 'Gráfico' : 'Actividad' }}
-                    </span>
-                  </td>
-                </tr>
-                <tr *ngIf="!items[lapse].length" class="empty-row">
-                  <td colspan="3">Sin contenido para este lapso</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="table-actions" *ngIf="canEdit">
-            <button nbButton status="basic" [disabled]="saving[lapse]" (click)="reset(lapse)">
-              Restablecer orden por defecto
-            </button>
-            <button nbButton status="success" [disabled]="saving[lapse] || !isValid(lapse)" (click)="save(lapse)">
-              {{ saving[lapse] ? 'Guardando...' : 'Guardar orden' }}
-            </button>
-          </div>
-        </nb-accordion-item-body>
-      </nb-accordion-item>
+      @for (lapse of lapses; track lapse; let first = $first) {
+        <nb-accordion-item [expanded]="first">
+          <nb-accordion-item-header>
+            <div class="lapse-header">
+              <span>Lapso {{ lapse }}</span>
+              <span class="lapse-count">
+                {{ items[lapse].length }} {{ items[lapse].length === 1 ? 'elemento' : 'elementos' }}
+              </span>
+            </div>
+          </nb-accordion-item-header>
+          <nb-accordion-item-body>
+            <div class="table-responsive">
+              <table class="table table-striped table-hover yearbook-order-table">
+                <thead>
+                  <tr>
+                    <th class="col-order">Orden</th>
+                    <th>Contenido</th>
+                    <th class="col-type">Tipo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (item of items[lapse]; track item) {
+                    <tr>
+                      <td class="col-order">
+                        <input nbInput fieldSize="small" type="number" min="0" step="1" class="order-input"
+                          [(ngModel)]="item.order" [disabled]="!canEdit || saving[lapse]">
+                      </td>
+                      <td class="item-name">{{ item.name }}</td>
+                      <td class="col-type">
+                        <span class="badge type-badge" [ngClass]="item.type === 'graphic' ? 'badge-info' : 'badge-success'">
+                          {{ item.type === 'graphic' ? 'Gráfico' : 'Actividad' }}
+                        </span>
+                      </td>
+                    </tr>
+                  }
+                  @if (!items[lapse].length) {
+                    <tr class="empty-row">
+                      <td colspan="3">Sin contenido para este lapso</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            @if (canEdit) {
+              <div class="table-actions">
+                <button nbButton status="basic" [disabled]="saving[lapse]" (click)="reset(lapse)">
+                  Restablecer orden por defecto
+                </button>
+                <button nbButton status="success" [disabled]="saving[lapse] || !isValid(lapse)" (click)="save(lapse)">
+                  {{ saving[lapse] ? 'Guardando...' : 'Guardar orden' }}
+                </button>
+              </div>
+            }
+          </nb-accordion-item-body>
+        </nb-accordion-item>
+      }
     </nb-accordion>
   </nb-card-body>
 </nb-card>

@@ -1,32 +1,34 @@
 
-<form *ngIf="active">
-  <div class="modal-header">
-    <h6 class="modal-title pull-left">
-      {{ title }}
-    </h6>
-    <button
-      type="button"
-      class="close pull-right"
-      (click)="hideConfirmationModal()"
-      aria-label="Close"
-    >
-      <span aria-hidden="true">&times;</span>
-    </button>
-  </div>
-  <div class="modal-body">
-
-    <nb-alert status="info" *ngIf="info">
-      {{ info }}
-    </nb-alert>
-    <h6 [ngClass]="neutral ? 'body-neutral' : 'text-danger font-weight-light'">{{ body }}</h6>
-    
-  </div>
-  <div class="modal-footer">
-    <button type="button" (click)="onConfirm()" nbButton status="danger">
-      Confirmar
-    </button>
-    <button type="button" nbButton outline status="basic" (click)="onCancel()">
-      Cancelar
-    </button>
-  </div>
-</form>
+@if (active) {
+  <form>
+    <div class="modal-header">
+      <h6 class="modal-title pull-left">
+        {{ title }}
+      </h6>
+      <button
+        type="button"
+        class="close pull-right"
+        (click)="hideConfirmationModal()"
+        aria-label="Close"
+        >
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      @if (info) {
+        <nb-alert status="info">
+          {{ info }}
+        </nb-alert>
+      }
+      <h6 [ngClass]="neutral ? 'body-neutral' : 'text-danger font-weight-light'">{{ body }}</h6>
+    </div>
+    <div class="modal-footer">
+      <button type="button" (click)="onConfirm()" nbButton status="danger">
+        Confirmar
+      </button>
+      <button type="button" nbButton outline status="basic" (click)="onCancel()">
+        Cancelar
+      </button>
+    </div>
+  </form>
+}

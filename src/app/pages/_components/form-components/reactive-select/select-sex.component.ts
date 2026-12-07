@@ -7,17 +7,19 @@ import { SEX } from '../../../../_helpers/convention/sex-type';
     template: `
     <div class="form-group">
       <label for="sex" class="label">Sexo</label>
-        <select
-          name="sex"
-          id="sex"
-          class="form-control form-group"
-          [formControl]="control">
-            <option disabled value="null">- Seleccione el sexo -</option>
-            <option *ngFor="let item of data" [value]="item.value">{{ item.data }}</option>
-        </select>
+      <select
+        name="sex"
+        id="sex"
+        class="form-control form-group"
+        [formControl]="control">
+        <option disabled value="null">- Seleccione el sexo -</option>
+        @for (item of data; track item) {
+          <option [value]="item.value">{{ item.data }}</option>
+        }
+      </select>
       <app-reactive-validation [validationErrors]="validationErrors"></app-reactive-validation>
     </div>
-  `,
+    `,
     styles: [],
     standalone: false
 })

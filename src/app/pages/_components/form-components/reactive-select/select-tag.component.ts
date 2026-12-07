@@ -7,17 +7,19 @@ import { Validators } from '@angular/forms';
     template: `
     <div class="form-group">
       <label for="tag" class="label">Etiqueta</label>
-        <select
-          name="tag"
-          id="tag"
-          [formControl]="control"
-          class="form-control form-group"
-          (change)="onChange($event.target.value)">
-            <option *ngFor="let item of tags" [value]="item.value">{{ item.label }}</option>
-        </select>
+      <select
+        name="tag"
+        id="tag"
+        [formControl]="control"
+        class="form-control form-group"
+        (change)="onChange($event.target.value)">
+        @for (item of tags; track item) {
+          <option [value]="item.value">{{ item.label }}</option>
+        }
+      </select>
       <app-reactive-validation [validationErrors]="validationErrors"></app-reactive-validation>
     </div>
-  `,
+    `,
     styles: [],
     standalone: false
 })

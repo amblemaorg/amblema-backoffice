@@ -23,7 +23,7 @@
               [math]="579"
               [aulaActiva]="579"
               [form]="form"
-            >
+              >
             </app-content-text>
           </div>
 
@@ -58,16 +58,17 @@
               (edit)="onEditAward($event)"
               (register)="onRegisterAward($event)"
               [awards]="awards"
-            >
+              >
             </app-award-form>
           </div>
 
           <div class="col-12 text-right">
             <hr />
-            <app-progress
-              *ngIf="showProgress"
-              class="form-group text-left"
-            ></app-progress>
+            @if (showProgress) {
+              <app-progress
+                class="form-group text-left"
+              ></app-progress>
+            }
 
             <button
               nbButton
@@ -77,7 +78,7 @@
               nbSpinnerStatus="success"
               (click)="onSaveWebAbout()"
               class="btn btn-primary col-12 col-lg-auto"
-            >
+              >
               Guardar cambios
             </button>
           </div>

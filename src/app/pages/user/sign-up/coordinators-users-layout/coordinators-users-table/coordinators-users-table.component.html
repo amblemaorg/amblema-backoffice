@@ -1,38 +1,44 @@
 <!-- Register -->
-<div class="mb-3" *ngIf="itCan">
+@if (itCan) {
+  <div class="mb-3">
     <button nbButton  status="success" class="btn btn-success col-12 col-md-auto" data-toggle="modal" [attr.data-target]="'#'+ID_FORM"
-        (click)='MODE=ACTION.CREATE'>Registrar</button>
-</div>
+    (click)='MODE=ACTION.CREATE'>Registrar</button>
+  </div>
+}
 
 <!-- Table -->
 <div class="table-responsive">
-    <angular2-smart-table (custom)="onAction($event)" [source]='data$ | async' [settings]="settings"></angular2-smart-table>
+  <angular2-smart-table (custom)="onAction($event)" [source]='data$ | async' [settings]="settings"></angular2-smart-table>
 </div>
 
 <!-- Modal -->
-<app-coordinators-users-form 
-    [ID]="ID_FORM"
-    [MODE]="MODE"></app-coordinators-users-form>
+<app-coordinators-users-form
+  [ID]="ID_FORM"
+[MODE]="MODE"></app-coordinators-users-form>
 
-<app-modal 
-    [ID]="'coordinators-users-view'" 
-    [size]="'lg'" 
-    [title]="'Datos del usuario coordinador'">
-    <app-coordinators-users-view content></app-coordinators-users-view>
+<app-modal
+  [ID]="'coordinators-users-view'"
+  [size]="'lg'"
+  [title]="'Datos del usuario coordinador'">
+  <app-coordinators-users-view content></app-coordinators-users-view>
 </app-modal>
 
 <!-- Loading overlay: tabla -->
-<div *ngIf="loadingTable" class="loading-overlay">
-  <div class="loading-box">
-    <div class="spinner"></div>
-    <p class="loading-text">Cargando coordinadores...</p>
+@if (loadingTable) {
+  <div class="loading-overlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-text">Cargando coordinadores...</p>
+    </div>
   </div>
-</div>
+}
 
 <!-- Loading overlay: ver detalles -->
-<div *ngIf="loadingView" class="loading-overlay">
-  <div class="loading-box">
-    <div class="spinner"></div>
-    <p class="loading-text">Cargando coordinador...</p>
+@if (loadingView) {
+  <div class="loading-overlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-text">Cargando coordinador...</p>
+    </div>
   </div>
-</div>
+}

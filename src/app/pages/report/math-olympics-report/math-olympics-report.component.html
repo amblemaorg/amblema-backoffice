@@ -19,9 +19,11 @@
         <select class="form-control form-group" (change)="onChangeDateInit($event.target.value)"
           [(ngModel)]="dateInitSelected">
           <option [value]="null" disabled>- Inicio Período académico -</option>
-          <option [value]="item.id" *ngFor="let item of datesInit">{{
-            item.name
+          @for (item of datesInit; track item) {
+            <option [value]="item.id">{{
+              item.name
             }}</option>
+          }
         </select>
       </div>
 
@@ -30,9 +32,11 @@
         <select [attr.disabled]="!dateInitSelected ? true : null" class="form-control form-group"
           [(ngModel)]="dateEndSelected">
           <option [value]="null" disabled>- Fin Período académico -</option>
-          <option [value]="item.id" *ngFor="let item of datesEnd">{{
-            item.name
+          @for (item of datesEnd; track item) {
+            <option [value]="item.id">{{
+              item.name
             }}</option>
+          }
         </select>
       </div>
     </div>
@@ -41,8 +45,12 @@
     <button [nbSpinner]="disabledBtn" [attr.disabled]="
         disabledBtn || (!dateInitSelected || !dateEndSelected )  ? true : null
       " class="col-12 col-lg-auto" nbButton status="success" (click)="onGenerateReport()">
-      <span *ngIf="!disabledBtn">Generar reporte </span>
-      <span *ngIf="disabledBtn">Restableciendo... </span><nb-icon icon="download-outline"></nb-icon>
-    </button>
-  </nb-card-footer>
-</nb-card>
+      @if (!disabledBtn) {
+        <span>Generar reporte </span>
+      }
+      @if (disabledBtn) {
+        <span>Restableciendo... </span>
+        }<nb-icon icon="download-outline"></nb-icon>
+      </button>
+    </nb-card-footer>
+  </nb-card>

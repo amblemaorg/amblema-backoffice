@@ -7,7 +7,7 @@
     class="close pull-right"
     aria-label="Close"
     (click)="bsModalRef.hide()"
-  >
+    >
     <span aria-hidden="true">&times;</span>
   </button>
 </div>
@@ -108,11 +108,12 @@
   </form>
 </div>
 <div class="modal-footer">
-  <app-progress
-    class="w-100"
-    *ngIf="showProgress"
-    (finish)="showProgress = false"
-  ></app-progress>
+  @if (showProgress) {
+    <app-progress
+      class="w-100"
+      (finish)="showProgress = false"
+    ></app-progress>
+  }
 
   <button
     nbButton
@@ -126,32 +127,36 @@
     [nbSpinner]="showProgress"
     [disabled]="showProgress"
     class="col-12 col-lg-auto"
-  >
-    <span *ngIf="showProgress">Guardando...</span>
-    <span
-      *ngIf="
-        !showProgress &&
-        formModality.CREATE.value === (formModeService.getMode() | async)?.value
-      "
-      >Registrar</span
     >
+    @if (showProgress) {
+      <span>Guardando...</span>
+    }
+    @if (
+      !showProgress &&
+      formModality.CREATE.value === (formModeService.getMode() | async)?.value
+      ) {
+      <span
+        >Registrar</span
+        >
+      }
 
-    <span
-      *ngIf="
+      @if (
         !showProgress &&
         formModality.CREATE.value !== (formModeService.getMode() | async)?.value
-      "
-      >Actualizar</span
-    >
-  </button>
-  <button
-    nbButton
-    outline
-    type="button"
-    status="basic"
-    (click)="bsModalRef.hide()"
-    class="col-12 col-lg-auto"
-  >
-    Cerrar
-  </button>
-</div>
+        ) {
+        <span
+          >Actualizar</span
+          >
+        }
+      </button>
+      <button
+        nbButton
+        outline
+        type="button"
+        status="basic"
+        (click)="bsModalRef.hide()"
+        class="col-12 col-lg-auto"
+        >
+        Cerrar
+      </button>
+    </div>

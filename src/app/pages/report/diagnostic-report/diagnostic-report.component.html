@@ -19,52 +19,60 @@
             </nb-radio-group>
           </div>
 
-          <div class="col-12 col-lg-6 form-group" *ngIf="reportType === 'diagnostics'">
-            <label class="label">Escuela</label>
-            <ng-select
-              *ngIf="schools$ | async"
-              [items]="schools$ | async"
-              bindLabel="name"
-              placeholder="Buscar escuela"
-              [(ngModel)]="selectedSchool"
-            >
-            </ng-select>
-          </div>
-
-          <div class="col-12 col-lg-6 form-group" *ngIf="reportType === 'diagnostics'">
-            <label class="label d-block">Diagnóstico</label>
-            <div class="d-inline">
-              <nb-checkbox
-                (change)="item.value = !item.value"
-                class="mr-4 mb-2"
-                status="primary"
-                [checked]="item.value"
-                *ngFor="let item of diagnostics"
-              >
-                {{ item.label }}</nb-checkbox
-              >
+          @if (reportType === 'diagnostics') {
+            <div class="col-12 col-lg-6 form-group">
+              <label class="label">Escuela</label>
+              @if (schools$ | async) {
+                <ng-select
+                  [items]="schools$ | async"
+                  bindLabel="name"
+                  placeholder="Buscar escuela"
+                  [(ngModel)]="selectedSchool"
+                  >
+                </ng-select>
+              }
             </div>
-          </div>
-          <div class="col-12 col-lg-6 form-group">
-            <label class="label">Período academico</label>
-            <ng-select
-              *ngIf="data$ | async"
-              [items]="data$ | async"
-              bindLabel="name"
-              placeholder="Seleccionar el periodo escolar"
-              [(ngModel)]="selectedSchoolYears"
-            >
-            </ng-select>
+          }
+
+          @if (reportType === 'diagnostics') {
+            <div class="col-12 col-lg-6 form-group">
+              <label class="label d-block">Diagnóstico</label>
+              <div class="d-inline">
+                @for (item of diagnostics; track item) {
+                  <nb-checkbox
+                    (change)="item.value = !item.value"
+                    class="mr-4 mb-2"
+                    status="primary"
+                    [checked]="item.value"
+                    >
+                    {{ item.label }}</nb-checkbox
+                    >
+                  }
+                </div>
+              </div>
+            }
+            <div class="col-12 col-lg-6 form-group">
+              <label class="label">Período academico</label>
+              @if (data$ | async) {
+                <ng-select
+                  [items]="data$ | async"
+                  bindLabel="name"
+                  placeholder="Seleccionar el periodo escolar"
+                  [(ngModel)]="selectedSchoolYears"
+                  >
+                </ng-select>
+              }
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </nb-card-body>
-  <nb-card-footer class="w-100 text-right" *ngIf="reportType === 'diagnostics'">
-    <button
-      (click)="onGenerateReport()"
-      class="col-12 col-lg-auto"
-      [nbSpinner]="disabledBtn"
+    </nb-card-body>
+    @if (reportType === 'diagnostics') {
+      <nb-card-footer class="w-100 text-right">
+        <button
+          (click)="onGenerateReport()"
+          class="col-12 col-lg-auto"
+          [nbSpinner]="disabledBtn"
       [attr.disabled]="
         !disabledBtn &&
         selectedSchool &&
@@ -73,38 +81,53 @@
           ? null
           : true
       "
-      nbButton
-      status="success"
-    >
-      <span *ngIf="!disabledBtn">Generar reporte </span>
-      <span *ngIf="disabledBtn">Generando... </span>
-      <nb-icon icon="download-outline"></nb-icon>
-    </button>
-  </nb-card-footer>
-  <nb-card-footer class="w-100 text-right" *ngIf="reportType === 'pins'">
-    <button
-      (click)="onGeneratePinsReport('pdf')"
-      class="col-12 col-lg-auto mr-lg-3 mb-2 mb-lg-0"
-      [nbSpinner]="disabledBtn"
-      [attr.disabled]="!disabledBtn && selectedSchoolYears ? null : true"
-      nbButton
-      status="danger"
-    >
-      <span *ngIf="!disabledBtn">Exportar a PDF </span>
-      <span *ngIf="disabledBtn">Generando... </span>
-      <nb-icon icon="file-text-outline"></nb-icon>
-    </button>
-    <button
-      (click)="onGeneratePinsReport('xls')"
-      class="col-12 col-lg-auto"
-      [nbSpinner]="disabledBtn"
-      [attr.disabled]="!disabledBtn && selectedSchoolYears ? null : true"
-      nbButton
-      status="success"
-    >
-      <span *ngIf="!disabledBtn">Exportar a Excel </span>
-      <span *ngIf="disabledBtn">Generando... </span>
-      <nb-icon icon="grid-outline"></nb-icon>
-    </button>
-  </nb-card-footer>
-</nb-card>
+          nbButton
+          status="success"
+          >
+          @if (!disabledBtn) {
+            <span>Generar reporte </span>
+          }
+          @if (disabledBtn) {
+            <span>Generando... </span>
+          }
+          <nb-icon icon="download-outline"></nb-icon>
+        </button>
+      </nb-card-footer>
+    }
+    @if (reportType === 'pins') {
+      <nb-card-footer class="w-100 text-right">
+        <button
+          (click)="onGeneratePinsReport('pdf')"
+          class="col-12 col-lg-auto mr-lg-3 mb-2 mb-lg-0"
+          [nbSpinner]="disabledBtn"
+          [attr.disabled]="!disabledBtn && selectedSchoolYears ? null : true"
+          nbButton
+          status="danger"
+          >
+          @if (!disabledBtn) {
+            <span>Exportar a PDF </span>
+          }
+          @if (disabledBtn) {
+            <span>Generando... </span>
+          }
+          <nb-icon icon="file-text-outline"></nb-icon>
+        </button>
+        <button
+          (click)="onGeneratePinsReport('xls')"
+          class="col-12 col-lg-auto"
+          [nbSpinner]="disabledBtn"
+          [attr.disabled]="!disabledBtn && selectedSchoolYears ? null : true"
+          nbButton
+          status="success"
+          >
+          @if (!disabledBtn) {
+            <span>Exportar a Excel </span>
+          }
+          @if (disabledBtn) {
+            <span>Generando... </span>
+          }
+          <nb-icon icon="grid-outline"></nb-icon>
+        </button>
+      </nb-card-footer>
+    }
+  </nb-card>

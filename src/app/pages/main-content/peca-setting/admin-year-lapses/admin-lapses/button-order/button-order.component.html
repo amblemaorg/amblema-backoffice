@@ -1,4 +1,6 @@
 
-<div class="w-100 text-center" *ngIf="!rowData.isStandard">
+@if (!rowData.isStandard) {
+  <div class="w-100 text-center">
     <a (click)="onclick()" class="angular2-smart-action angular2-smart-action-custom-custom ng-star-inserted btn-order"><i class="nb-edit"></i></a>
-</div>
+  </div>
+}

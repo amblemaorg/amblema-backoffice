@@ -14,12 +14,12 @@ import { ImageHelper, IMAGE_MAX_SIDE } from 'src/app/_helpers/image.helper';
         'justify-content-lg-center': align == 'center',
         'justify-content-lg-end': align == 'right'
       }"
-    >
+      >
       <label
         for="file"
         class="mb-0 btn btn-tertiary js-labelFile
       border border-info d-flex align-items-center justify-content-center"
-      >
+        >
         <input
           type="file"
           [name]="id"
@@ -27,17 +27,18 @@ import { ImageHelper, IMAGE_MAX_SIDE } from 'src/app/_helpers/image.helper';
           class="input-file"
           (change)="onLoadPicture($event)"
           (click)="onClick($event)"
-        />
-        <img
-          *ngIf="control.value"
-          [src]="control.value"
-          class="img-fluid position-absolute w-100 h-100"
-          alt=""
-        />
+          />
+        @if (control.value) {
+          <img
+            [src]="control.value"
+            class="img-fluid position-absolute w-100 h-100"
+            alt=""
+            />
+        }
         <i class="text-info fa fa-camera fa-2x"></i>
       </label>
     </div>
-  `,
+    `,
     styleUrls: ['./input-img.component.scss'],
     standalone: false
 })

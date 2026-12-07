@@ -34,279 +34,293 @@
           <span class="font-weight-bold">Coordinador: </span>
           <span>
             {{
-              (data$ | async)?.project.coordinator.name
-                ? (data$ | async)?.project.coordinator.name
-                : "Sin coordinador"
+            (data$ | async)?.project.coordinator.name
+            ? (data$ | async)?.project.coordinator.name
+            : "Sin coordinador"
             }}</span
-          >
-        </li>
-        <li>
-          <span class="font-weight-bold">Escuela: </span>
-          <span>
-            {{
+            >
+          </li>
+          <li>
+            <span class="font-weight-bold">Escuela: </span>
+            <span>
+              {{
               (data$ | async)?.project.school.name
-                ? (data$ | async)?.project.school.name
-                : "Sin escuela"
-            }}</span
-          >
-        </li>
-      </ul>
+              ? (data$ | async)?.project.school.name
+              : "Sin escuela"
+              }}</span
+              >
+            </li>
+          </ul>
 
-      <ul class="list-unstyled d-inline-block">
-        <li>
-          <span class="font-weight-bold">Padrino: </span>
-          <span>
-            {{
-              (data$ | async)?.project.sponsor.name
+          <ul class="list-unstyled d-inline-block">
+            <li>
+              <span class="font-weight-bold">Padrino: </span>
+              <span>
+                {{
+                (data$ | async)?.project.sponsor.name
                 ? (data$ | async)?.project.sponsor.name
                 : "Sin padrino"
-            }}</span
-          >
-        </li>
+                }}</span
+                >
+              </li>
 
-        <!-- Tag -->
-        <!-- <li>
-          <span class="font-weight-bold">Etiqueta</span>
-          <span>{{
-            (data$ | async)?.detail.stepTag === "1"
-              ? "General"
-              : (data$ | async)?.detail.stepTag === "2"
-              ? "Coordinador"
-              : (data$ | async)?.detail.stepTag === "3"
-              ? "Padrino"
-              : "Escuela"
-          }}</span>
-        </li> -->
-      </ul>
-    </div>
-    <div class="list-unstyled d-inline-block" *ngIf="(data$ | async)?.comments">
-      <li class="">
-        <p class="font-weight-bold">Comentario de rechazo:</p>
-        <p>
-          {{
-            (data$ | async)?.comments
-              ? (data$ | async)?.comments
-              : "Sin comentario"
-          }}
-        </p>
-      </li>
-    </div>
-  </div>
-
-  <hr />
-
-  <!-- General info step -->
-  <div id="container-step-info">
-    <p class="request-section-title">Información del paso</p>
-    <div class="d-lg-flex">
-      <ul class="list-unstyled d-inline-block">
-        <!-- Name -->
-        <li>
-          <span class="font-weight-bold"> Nombre: </span>
-          <span> {{ (data$ | async)?.detail.stepName }}</span>
-        </li>
-
-        <!-- Date -->
-        <li
-          *ngIf="(data$ | async)?.detail.stepHasDate"
-
-        >
-          <span class="font-weight-bold"> Campo fecha: </span>
-          <span>
-            {{ (data$ | async)?.detail.stepDate | date: "dd/MM/yyyy" }}</span
-          >
-        </li>
-        <li
-          *ngIf="!(data$ | async)?.detail.stepHasDate"
-          class="font-weight-bold"
-        >
-          Sin campo fecha
-        </li>
-
-        <!-- File - field -->
-        <li
-          *ngIf="(data$ | async)?.detail.stepHasFile"
-
-        >
-          <span class="font-weight-bold"> Campo archivo: </span>
-          <span>
-            <a
-              target="_blank"
-              [attr.href]="(data$ | async)?.detail.stepFile.url"
-              >{{ (data$ | async)?.detail.stepFile.name }}</a
-            ></span
-          >
-        </li>
-        <li
-          *ngIf="!(data$ | async)?.detail.stepHasFile"
-          class="font-weight-bold"
-        >
-          Sin campo carga de archivo
-        </li>
-      </ul>
-
-      <ul class="list-unstyled d-inline-block">
-        <!-- Text: se muestra en fila completa debajo de las listas -->
-        <li
-          *ngIf="!(data$ | async)?.detail.stepHasText"
-
-        >
-          <span class="font-weight-bold"> Sin campo texto </span>
-        </li>
-
-        <!-- Uploaded file -->
-        <li
-          *ngIf="(data$ | async)?.detail.stepHasUpload"
-
-        >
-          <span class="font-weight-bold"> Campo - Archivo adjunto: </span>
-          <span>
-            <a
-              target="_blank"
-              [attr.href]="(data$ | async)?.detail.stepUploadedFile.url"
-              >{{ (data$ | async)?.detail.stepUploadedFile.name }}</a
-            ></span
-          >
-        </li>
-        <li
-          *ngIf="!(data$ | async)?.detail.stepHasUpload"
-
-        >
-          <span class="font-weight-bold"> Sin campo </span>
-        </li>
-
-        <!-- Video -->
-        <li
-          *ngIf="(data$ | async)?.detail.stepHasVideo"
-
-        >
-          <span class="font-weight-bold"> Video: </span>
-          <a [href]="(data$ | async)?.detail.stepVideo.url">
-            {{ (data$ | async)?.detail.stepVideo.name }}</a
-          >
-        </li>
-        <li
-          *ngIf="!(data$ | async)?.detail.stepHasVideo"
-
-        >
-          <span class="font-weight-bold"> Sin campo video </span>
-        </li>
-      </ul>
-
-      <!-- Check list -->
-      <ul class="list-unstyled d-inline-block">
-        <li
-          *ngFor="let item of (data$ | async)?.detail.stepChecklist"
-
-        >
-          <span class="font-weight-bold"> {{ item.name }} : </span>
-          <span> {{ item.checked ? "Seleccionado" : "Sin marcar" }}</span>
-        </li>
-        <li
-          *ngIf="!(data$ | async)?.detail.stepHasChecklist"
-          class="font-weight-bold"
-        >
-          Sin campo de lista
-        </li>
-      </ul>
-    </div>
-
-    <!-- Text -->
-    <div class="mt-3" *ngIf="(data$ | async)?.detail.stepHasText">
-      <span class="font-weight-bold"> Texto: </span>
-      <div class="rich-text-content" [innerHTML]="(data$ | async)?.detail.stepText"></div>
-    </div>
-  </div>
-
-  <div>
-    <div *ngIf="(data$ | async)?.status === '1' && canEdit">
-      <hr />
-      <div *ngIf="confirmAction">
-        <label class="label"> Acciones para la solicitud</label>
-        <select
-          [(ngModel)]="statusSelected"
-          (change)="statusSelected = $event.target.value"
-          class="form-control form-group"
-        >
-          <option value="2">Aceptar</option>
-          <option value="3">Rechazar</option>
-        </select>
-      </div>
-
-      <app-progress
-        *ngIf="showProgress"
-        (finish)="showProgress = false"
-      ></app-progress>
-
-      <div class="w-100 text-right justify-content-end">
-        <button
-          class="col-12 col-lg-auto"
-          nbButton
-          *ngIf="confirmAction"
-          status="primary"
-          (click)="confirmAction = false"
-        >
-          Proceder
-        </button>
-
-        <div *ngIf="!confirmAction">
-          <nb-alert status="info" class="text-left"
-            >Confirmar acción, al aprobar o rechazar esta solicitud no se podrá
-            cambiar de estatus.</nb-alert
-          >
-
-          <div *ngIf="statusSelected === '3'" class="text-left">
-            <label class="label">Comentario</label>
-            <textarea
-              fullWidth
-              class="form-group"
-              placeholder="Comentario"
-              rows="5"
-              [(ngModel)]="comment"
-              nbInput
-            ></textarea>
-          </div>
-
-          <div class="row justify-content-end">
-            <div class="col-6 col-lg-auto">
-              <button
-                (click)="onApprovedRequest()"
-                nbButton
-                fullWidth
-                *ngIf="!confirmAction"
-                status="danger"
-              >
-                Confirmar
-              </button>
-            </div>
-            <div class="col-6 col-lg-auto">
-              <button
-                nbButton
-                outline
-                fullWidth
-                *ngIf="!confirmAction"
-                status="basic"
-                (click)="confirmAction = true"
-              >
-                Cancelar
-              </button>
-            </div>
-          </div>
+              <!-- Tag -->
+              <!-- <li>
+              <span class="font-weight-bold">Etiqueta</span>
+              <span>{{
+                (data$ | async)?.detail.stepTag === "1"
+                ? "General"
+                : (data$ | async)?.detail.stepTag === "2"
+                ? "Coordinador"
+                : (data$ | async)?.detail.stepTag === "3"
+                ? "Padrino"
+                : "Escuela"
+              }}</span>
+            </li> -->
+          </ul>
         </div>
+        @if ((data$ | async)?.comments) {
+          <div class="list-unstyled d-inline-block">
+            <li class="">
+              <p class="font-weight-bold">Comentario de rechazo:</p>
+              <p>
+                {{
+                (data$ | async)?.comments
+                ? (data$ | async)?.comments
+                : "Sin comentario"
+                }}
+              </p>
+            </li>
+          </div>
+        }
       </div>
-    </div>
-  </div>
-</div>
-<div class="modal-footer">
-  <button
-    aria-label="Close"
-    nbButton
-    outline
-    type="button"
-    status="basic"
-    (click)="bsModalRef.hide()"
-    class="col-12 col-lg-auto"
-  >
-    Cerrar
-  </button>
-</div>
+
+      <hr />
+
+      <!-- General info step -->
+      <div id="container-step-info">
+        <p class="request-section-title">Información del paso</p>
+        <div class="d-lg-flex">
+          <ul class="list-unstyled d-inline-block">
+            <!-- Name -->
+            <li>
+              <span class="font-weight-bold"> Nombre: </span>
+              <span> {{ (data$ | async)?.detail.stepName }}</span>
+            </li>
+
+            <!-- Date -->
+            @if ((data$ | async)?.detail.stepHasDate) {
+              <li
+                >
+                <span class="font-weight-bold"> Campo fecha: </span>
+                <span>
+                  {{ (data$ | async)?.detail.stepDate | date: "dd/MM/yyyy" }}</span
+                  >
+                </li>
+              }
+              @if (!(data$ | async)?.detail.stepHasDate) {
+                <li
+                  class="font-weight-bold"
+                  >
+                  Sin campo fecha
+                </li>
+              }
+
+              <!-- File - field -->
+              @if ((data$ | async)?.detail.stepHasFile) {
+                <li
+                  >
+                  <span class="font-weight-bold"> Campo archivo: </span>
+                  <span>
+                    <a
+                      target="_blank"
+                      [attr.href]="(data$ | async)?.detail.stepFile.url"
+                      >{{ (data$ | async)?.detail.stepFile.name }}</a
+                      ></span
+                      >
+                    </li>
+                  }
+                  @if (!(data$ | async)?.detail.stepHasFile) {
+                    <li
+                      class="font-weight-bold"
+                      >
+                      Sin campo carga de archivo
+                    </li>
+                  }
+                </ul>
+
+                <ul class="list-unstyled d-inline-block">
+                  <!-- Text: se muestra en fila completa debajo de las listas -->
+                  @if (!(data$ | async)?.detail.stepHasText) {
+                    <li
+                      >
+                      <span class="font-weight-bold"> Sin campo texto </span>
+                    </li>
+                  }
+
+                  <!-- Uploaded file -->
+                  @if ((data$ | async)?.detail.stepHasUpload) {
+                    <li
+                      >
+                      <span class="font-weight-bold"> Campo - Archivo adjunto: </span>
+                      <span>
+                        <a
+                          target="_blank"
+                          [attr.href]="(data$ | async)?.detail.stepUploadedFile.url"
+                          >{{ (data$ | async)?.detail.stepUploadedFile.name }}</a
+                          ></span
+                          >
+                        </li>
+                      }
+                      @if (!(data$ | async)?.detail.stepHasUpload) {
+                        <li
+                          >
+                          <span class="font-weight-bold"> Sin campo </span>
+                        </li>
+                      }
+
+                      <!-- Video -->
+                      @if ((data$ | async)?.detail.stepHasVideo) {
+                        <li
+                          >
+                          <span class="font-weight-bold"> Video: </span>
+                          <a [href]="(data$ | async)?.detail.stepVideo.url">
+                            {{ (data$ | async)?.detail.stepVideo.name }}</a
+                            >
+                          </li>
+                        }
+                        @if (!(data$ | async)?.detail.stepHasVideo) {
+                          <li
+                            >
+                            <span class="font-weight-bold"> Sin campo video </span>
+                          </li>
+                        }
+                      </ul>
+
+                      <!-- Check list -->
+                      <ul class="list-unstyled d-inline-block">
+                        @for (item of (data$ | async)?.detail.stepChecklist; track item) {
+                          <li
+                            >
+                            <span class="font-weight-bold"> {{ item.name }} : </span>
+                            <span> {{ item.checked ? "Seleccionado" : "Sin marcar" }}</span>
+                          </li>
+                        }
+                        @if (!(data$ | async)?.detail.stepHasChecklist) {
+                          <li
+                            class="font-weight-bold"
+                            >
+                            Sin campo de lista
+                          </li>
+                        }
+                      </ul>
+                    </div>
+
+                    <!-- Text -->
+                    @if ((data$ | async)?.detail.stepHasText) {
+                      <div class="mt-3">
+                        <span class="font-weight-bold"> Texto: </span>
+                        <div class="rich-text-content" [innerHTML]="(data$ | async)?.detail.stepText"></div>
+                      </div>
+                    }
+                  </div>
+
+                  <div>
+                    @if ((data$ | async)?.status === '1' && canEdit) {
+                      <div>
+                        <hr />
+                        @if (confirmAction) {
+                          <div>
+                            <label class="label"> Acciones para la solicitud</label>
+                            <select
+                              [(ngModel)]="statusSelected"
+                              (change)="statusSelected = $event.target.value"
+                              class="form-control form-group"
+                              >
+                              <option value="2">Aceptar</option>
+                              <option value="3">Rechazar</option>
+                            </select>
+                          </div>
+                        }
+                        @if (showProgress) {
+                          <app-progress
+                            (finish)="showProgress = false"
+                          ></app-progress>
+                        }
+                        <div class="w-100 text-right justify-content-end">
+                          @if (confirmAction) {
+                            <button
+                              class="col-12 col-lg-auto"
+                              nbButton
+                              status="primary"
+                              (click)="confirmAction = false"
+                              >
+                              Proceder
+                            </button>
+                          }
+                          @if (!confirmAction) {
+                            <div>
+                              <nb-alert status="info" class="text-left"
+                                >Confirmar acción, al aprobar o rechazar esta solicitud no se podrá
+                                cambiar de estatus.</nb-alert
+                                >
+                                @if (statusSelected === '3') {
+                                  <div class="text-left">
+                                    <label class="label">Comentario</label>
+                                    <textarea
+                                      fullWidth
+                                      class="form-group"
+                                      placeholder="Comentario"
+                                      rows="5"
+                                      [(ngModel)]="comment"
+                                      nbInput
+                                    ></textarea>
+                                  </div>
+                                }
+                                <div class="row justify-content-end">
+                                  <div class="col-6 col-lg-auto">
+                                    @if (!confirmAction) {
+                                      <button
+                                        (click)="onApprovedRequest()"
+                                        nbButton
+                                        fullWidth
+                                        status="danger"
+                                        >
+                                        Confirmar
+                                      </button>
+                                    }
+                                  </div>
+                                  <div class="col-6 col-lg-auto">
+                                    @if (!confirmAction) {
+                                      <button
+                                        nbButton
+                                        outline
+                                        fullWidth
+                                        status="basic"
+                                        (click)="confirmAction = true"
+                                        >
+                                        Cancelar
+                                      </button>
+                                    }
+                                  </div>
+                                </div>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button
+                      aria-label="Close"
+                      nbButton
+                      outline
+                      type="button"
+                      status="basic"
+                      (click)="bsModalRef.hide()"
+                      class="col-12 col-lg-auto"
+                      >
+                      Cerrar
+                    </button>
+                  </div>

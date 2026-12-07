@@ -30,24 +30,26 @@
           <div class="col-12 form-group">
             <hr />
             <p class="font-weight-bold">¿Cómo ser un Coordinador?</p>
-            <app-text-area-custom
+            @for (item of steps.controls; track item; let i = $index) {
+              <app-text-area-custom
                 [max]="231"
-              *ngFor="let item of steps.controls; let i = index"
-              [control]="form.get('steps').get('' + i)"
-              label="Paso {{ i + 1 }}"
-              placeholder="Paso {{ i + 1 }}"
-              [submitted]="submitted"
-              id="step-{{ i }}"
-            ></app-text-area-custom>
+                [control]="form.get('steps').get('' + i)"
+                label="Paso {{ i + 1 }}"
+                placeholder="Paso {{ i + 1 }}"
+                [submitted]="submitted"
+                id="step-{{ i }}"
+              ></app-text-area-custom>
+            }
           </div>
 
           <!-- Save changes -->
           <div class="col-12 text-right">
             <hr />
-            <app-progress
-              *ngIf="showProgress"
-              class="form-group text-left"
-            ></app-progress>
+            @if (showProgress) {
+              <app-progress
+                class="form-group text-left"
+              ></app-progress>
+            }
 
             <button
               [ngClass]="{ 'mt-3': showProgress }"
@@ -57,7 +59,7 @@
               nbButton
               class="btn btn-primary col-12 col-lg-auto"
               (click)="onSave()"
-            >
+              >
               Guardar cambios
             </button>
           </div>

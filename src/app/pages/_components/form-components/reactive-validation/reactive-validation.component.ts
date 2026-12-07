@@ -4,12 +4,12 @@ import { MESSAGES } from '../shared/constant/validation-messages-list';
 @Component({
     selector: 'app-reactive-validation',
     template: `
-    <ng-container *ngIf="errorMessage">
+    @if (errorMessage) {
       <div class="alert alert-primary">
         <strong> {{errorMessage}} </strong>
       </div>
-    </ng-container>
-  `,
+    }
+    `,
     standalone: false
 })
 export class ReactiveValidationComponent implements OnChanges {

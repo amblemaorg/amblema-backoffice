@@ -4,10 +4,10 @@
   [ID]="'modal-add-activity' + lapse"
   [title]="'Nueva actividad'"
   extra="true"
->
+  >
   <form content [formGroup]="form" class="row">
     <div class="col-12 col-md-6">
-    
+
       <!-- Name activity -->
       <app-input-custom
         [submitted]="submitted"
@@ -17,26 +17,28 @@
         [label]="'Nombre de la actividad'"
       ></app-input-custom>
     </div>
-  
+
     <div class="col-12 col-md-6">
       <!-- Type approval -->
       <label class="label">Tipo de aprobación</label>
       <select
-      (change)="onSelectedApproval($event.target.value)"
+        (change)="onSelectedApproval($event.target.value)"
         formControlName="approvalType"
         [id]="'type-aprobate' + lapse"
         class="form-control"
-      >
+        >
         <option value="null" disabled>
           - Seleccione el tipo de aprobación -
         </option>
-        <option *ngFor="let item of APPROVAL_TYPE" [value]="item.CODE">{{
-          item.VALUE
-        }}</option>
+        @for (item of APPROVAL_TYPE; track item) {
+          <option [value]="item.CODE">{{
+            item.VALUE
+          }}</option>
+        }
       </select>
     </div>
     <div class="col-12 col-md-6">
-    
+
       <!-- Name activity -->
       <app-input-custom
         [submitted]="submitted"
@@ -46,259 +48,273 @@
         [label]="'Orden de la actividad'"
       ></app-input-custom>
     </div>
-  
+
     <div class="col-12 form-group">
       <hr />
       <label class="label">Elementos de la actividad</label>
     </div>
     <div class="col-12 col-md-6">
       <!-- Text -->
-      <nb-checkbox
-        formControlName="hasText"
-        (change)="changeText()"
-        *ngIf="
-          selectedApproval === '1' ||
-          selectedApproval === '2' ||
-          selectedApproval === '3' ||
-          selectedApproval === '4' ||
-          selectedApproval === '5'
-        "
-        class="d-block form-group"
-        >Texto
-      </nb-checkbox>
-      <app-text-area-custom
-        *ngIf="form.get('hasText').value"
-        [id]="'description'"
-        [label]="'Descripción'"
-        [submitted]="submitted"
-        [control]="form.get('text')"
-        [placeholder]="'Descripción'"
-      >
-      </app-text-area-custom>
+      @if (
+        selectedApproval === '1' ||
+        selectedApproval === '2' ||
+        selectedApproval === '3' ||
+        selectedApproval === '4' ||
+        selectedApproval === '5'
+        ) {
+        <nb-checkbox
+          formControlName="hasText"
+          (change)="changeText()"
+          class="d-block form-group"
+          >Texto
+        </nb-checkbox>
+      }
+      @if (form.get('hasText').value) {
+        <app-text-area-custom
+          [id]="'description'"
+          [label]="'Descripción'"
+          [submitted]="submitted"
+          [control]="form.get('text')"
+          [placeholder]="'Descripción'"
+          >
+        </app-text-area-custom>
+      }
 
       <!--Has file -->
-      <nb-checkbox
-        *ngIf="
-          selectedApproval === '1' ||
-          selectedApproval === '2' ||
-          selectedApproval === '4' ||
-          selectedApproval === '3' ||
-          selectedApproval === '5'
-        "
-        (change)="changeFile()"
-        formControlName="hasFile"
-        class="d-block form-group"
-      >
-        Adjuntar archivo - BackOffice
-      </nb-checkbox>
-      <app-input-file
-        *ngIf="form.get('hasFile').value"
-        [submitted]="submitted"
-        [control]="form.get('file')"
-      >
-      </app-input-file>
+      @if (
+        selectedApproval === '1' ||
+        selectedApproval === '2' ||
+        selectedApproval === '4' ||
+        selectedApproval === '3' ||
+        selectedApproval === '5'
+        ) {
+        <nb-checkbox
+          (change)="changeFile()"
+          formControlName="hasFile"
+          class="d-block form-group"
+          >
+          Adjuntar archivo - BackOffice
+        </nb-checkbox>
+      }
+      @if (form.get('hasFile').value) {
+        <app-input-file
+          [submitted]="submitted"
+          [control]="form.get('file')"
+          >
+        </app-input-file>
+      }
 
       <!-- Has Upload -->
-      <nb-checkbox
-        *ngIf="selectedApproval === '3'"
-        formControlName="hasUpload"
-        class="d-block form-group"
-        >Adjuntar archivo - PECA
-      </nb-checkbox>
+      @if (selectedApproval === '3') {
+        <nb-checkbox
+          formControlName="hasUpload"
+          class="d-block form-group"
+          >Adjuntar archivo - PECA
+        </nb-checkbox>
+      }
     </div>
 
     <div class="col-12 col-md-6">
       <!-- Video -->
-      <nb-checkbox
-        *ngIf="
-          selectedApproval === '1' ||
-          selectedApproval === '3' ||
-          selectedApproval === '2' ||
-          selectedApproval === '4' ||
-          selectedApproval === '5'
-        "
-        formControlName="hasVideo"
-        class="d-block form-group"
-        >Video</nb-checkbox
-      >
-      <app-input-custom
-        *ngIf="form.get('hasVideo').value"
-        [id]="'url-video'"
-        [submitted]="submitted"
-        [control]="form.get('video')"
-        [placeholder]="'URL del video'"
-        [label]="'URL del video'"
-      ></app-input-custom>
+      @if (
+        selectedApproval === '1' ||
+        selectedApproval === '3' ||
+        selectedApproval === '2' ||
+        selectedApproval === '4' ||
+        selectedApproval === '5'
+        ) {
+        <nb-checkbox
+          formControlName="hasVideo"
+          class="d-block form-group"
+          >Video</nb-checkbox
+          >
+        }
+        @if (form.get('hasVideo').value) {
+          <app-input-custom
+            [id]="'url-video'"
+            [submitted]="submitted"
+            [control]="form.get('video')"
+            [placeholder]="'URL del video'"
+            [label]="'URL del video'"
+          ></app-input-custom>
+        }
 
-      <!-- Has a date -->
-      <nb-checkbox
-        *ngIf="selectedApproval === '3' || selectedApproval === '5'"
-        formControlName="hasDate"
-        (change)="onChangeToGeneteThirdOption()"
-        class="d-block form-group"
-        >Fecha</nb-checkbox
-      >
-      <!-- <app-datepicker *ngIf="form.get('checkedDate').value" [label]="'Fecha'" [today]="false"></app-datepicker> -->
+        <!-- Has a date -->
+        @if (selectedApproval === '3' || selectedApproval === '5') {
+          <nb-checkbox
+            formControlName="hasDate"
+            (change)="onChangeToGeneteThirdOption()"
+            class="d-block form-group"
+            >Fecha</nb-checkbox
+            >
+          }
+          <!-- <app-datepicker *ngIf="form.get('checkedDate').value" [label]="'Fecha'" [today]="false"></app-datepicker> -->
 
-      <!-- Check loader -->
-      <nb-checkbox
-        *ngIf="selectedApproval === '2' || selectedApproval === '5'"
-        formControlName="hasChecklist"
-        (change)="onCheckList()"
-        class="d-block form-group"
-        >Checklist
-      </nb-checkbox>
+          <!-- Check loader -->
+          @if (selectedApproval === '2' || selectedApproval === '5') {
+            <nb-checkbox
+              formControlName="hasChecklist"
+              (change)="onCheckList()"
+              class="d-block form-group"
+              >Checklist
+            </nb-checkbox>
+          }
 
-      <nb-alert
-        status="info"
-        class="form-group py-2"
-        *ngIf="form.get('hasChecklist').value && checklist.length === 0"
-      >
-        Recuerda registrar por lo menos un elemento en la lista
-      </nb-alert>
-
-      <!-- Dynamic list -->
-
-      <div class="row" *ngIf="form.get('hasChecklist').value">
-        <div class="col-12 form-group">
-          <div class="row">
-            <div class="col">
-              <app-input-custom
-                [id]="'checklist'"
-                [label]="'Opciones'"
-                [control]="form.get('checklist')"
-                [placeholder]="'Opciones'"
-                [submitted]="submitted"
+          @if (form.get('hasChecklist').value && checklist.length === 0) {
+            <nb-alert
+              status="info"
+              class="form-group py-2"
               >
-              </app-input-custom>
-            </div>
-            <div class="col-auto">
-              <button
-                nbButton
-                status="primary"
-                style="padding-top: 0.6rem; padding-bottom: 0.6rem;"
-                *ngIf="MODE_LIST === ACTION.CREATE"
+              Recuerda registrar por lo menos un elemento en la lista
+            </nb-alert>
+          }
+
+          <!-- Dynamic list -->
+
+          @if (form.get('hasChecklist').value) {
+            <div class="row">
+              <div class="col-12 form-group">
+                <div class="row">
+                  <div class="col">
+                    <app-input-custom
+                      [id]="'checklist'"
+                      [label]="'Opciones'"
+                      [control]="form.get('checklist')"
+                      [placeholder]="'Opciones'"
+                      [submitted]="submitted"
+                      >
+                    </app-input-custom>
+                  </div>
+                  <div class="col-auto">
+                    @if (MODE_LIST === ACTION.CREATE) {
+                      <button
+                        nbButton
+                        status="primary"
+                        style="padding-top: 0.6rem; padding-bottom: 0.6rem;"
                 [attr.disabled]="
                   !form.controls['checklist'].value ? true : null
                 "
-                (click)="addObjective()"
-                class="btn btn-outline-info m-inline-form"
-              >
-                <nb-icon icon="plus"></nb-icon>
-              </button>
-
-              <div
-                class="btn-group m-inline-parcial"
-                role="group"
-                *ngIf="MODE_LIST === ACTION.EDIT"
-              >
-                <button
-                  style="padding-top: 0.6rem; padding-bottom: 0.6rem;"
-                  outline
-                  nbButton
-                  status="info"
-                  type="button"
-                  class="btn btn-outline-info"
-                  (click)="confirmAction()"
-                >
-                  Confirmar
-                </button>
-                <button
-                  nbButton
+                        (click)="addObjective()"
+                        class="btn btn-outline-info m-inline-form"
+                        >
+                        <nb-icon icon="plus"></nb-icon>
+                      </button>
+                    }
+                    @if (MODE_LIST === ACTION.EDIT) {
+                      <div
+                        class="btn-group m-inline-parcial"
+                        role="group"
+                        >
+                        <button
+                          style="padding-top: 0.6rem; padding-bottom: 0.6rem;"
+                          outline
+                          nbButton
+                          status="info"
+                          type="button"
+                          class="btn btn-outline-info"
+                          (click)="confirmAction()"
+                          >
+                          Confirmar
+                        </button>
+                        <button
+                          nbButton
                   style="
                     padding-top: 0.6rem;
                     padding-bottom: 0.6rem;
                     border-bottom-left-radius: 0;
                     border-top-left-radius: 0;
                   "
-                  outline
-                  status="danger"
-                  type="button"
-                  class="btn btn-outline-danger"
+                          outline
+                          status="danger"
+                          type="button"
+                          class="btn btn-outline-danger"
                   (click)="
                     MODE_LIST = ACTION.CREATE;
                     form.controls['checklist'].enable();
                     form.controls['checklist'].reset();
                   "
-                >
-                  Cancelar
-                </button>
+                          >
+                          Cancelar
+                        </button>
+                      </div>
+                    }
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 form-group">
-          <nb-list>
-            <nb-list-item
-              *ngFor="let item of checklist; let i = index"
-              class="d-flex w-100 justify-content-between"
-            >
-              <span>{{ item.name }}</span>
-              <div class="btn-group" role="group" aria-label="Basic example">
-                <button
-                  nbButton
-                  status="info"
-                  style="padding-top: 0.6rem; padding-bottom: 0.6rem;"
-                  outline
-                  type="button"
-                  class="btn btn-outline-info"
-                  (click)="onEditObjective(i)"
-                >
-                  <nb-icon icon="edit-outline"></nb-icon>
-                </button>
-                <button
-                  nbButton
-                  status="danger"
+              <div class="col-12 form-group">
+                <nb-list>
+                  @for (item of checklist; track item; let i = $index) {
+                    <nb-list-item
+                      class="d-flex w-100 justify-content-between"
+                      >
+                      <span>{{ item.name }}</span>
+                      <div class="btn-group" role="group" aria-label="Basic example">
+                        <button
+                          nbButton
+                          status="info"
+                          style="padding-top: 0.6rem; padding-bottom: 0.6rem;"
+                          outline
+                          type="button"
+                          class="btn btn-outline-info"
+                          (click)="onEditObjective(i)"
+                          >
+                          <nb-icon icon="edit-outline"></nb-icon>
+                        </button>
+                        <button
+                          nbButton
+                          status="danger"
                   style="
                     border-bottom-left-radius: 0;
                     border-top-left-radius: 0;
                     padding-top: 0.6rem;
                     padding-bottom: 0.6rem;
                   "
-                  outline
-                  type="button"
-                  class="btn btn-outline-danger"
-                  (click)="onDeleteObjective2(i)"
-                >
-                  <nb-icon icon="trash-2-outline"></nb-icon>
-                </button>
+                          outline
+                          type="button"
+                          class="btn btn-outline-danger"
+                          (click)="onDeleteObjective2(i)"
+                          >
+                          <nb-icon icon="trash-2-outline"></nb-icon>
+                        </button>
+                      </div>
+                    </nb-list-item>
+                  }
+                </nb-list>
               </div>
-            </nb-list-item>
-          </nb-list>
+            </div>
+          }
+          <!-- / Dynamic list -->
+
+          <!-- / Check loader -->
         </div>
-      </div>
-      <!-- / Dynamic list -->
 
-      <!-- / Check loader -->
-    </div>
-
-    <div class="col-12">
-      <app-progress
-        *ngIf="showProgress"
-        (finish)="showProgress = false"
-      ></app-progress>
-    </div>
-  </form>
-  <button
-    (click)="onClean()"
-    nbButton
-    status="danger"
-    button
-    class="col-6 col-md-auto"
-  >
-    Limpiar
-  </button>
-  <button
-    [nbSpinner]="showProgress"
-    nbSpinnerStatus="success"
-    [disabled]="showProgress"
-    (click)="onSubmit()"
-    nbButton
-    status="success"
-    button
-    class="col-6 col-md-auto"
-  >
-    Registrar
-  </button>
-</app-modal>
+        <div class="col-12">
+          @if (showProgress) {
+            <app-progress
+              (finish)="showProgress = false"
+            ></app-progress>
+          }
+        </div>
+      </form>
+      <button
+        (click)="onClean()"
+        nbButton
+        status="danger"
+        button
+        class="col-6 col-md-auto"
+        >
+        Limpiar
+      </button>
+      <button
+        [nbSpinner]="showProgress"
+        nbSpinnerStatus="success"
+        [disabled]="showProgress"
+        (click)="onSubmit()"
+        nbButton
+        status="success"
+        button
+        class="col-6 col-md-auto"
+        >
+        Registrar
+      </button>
+    </app-modal>

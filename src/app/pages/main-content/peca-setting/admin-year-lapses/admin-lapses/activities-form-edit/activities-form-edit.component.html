@@ -4,10 +4,10 @@
   [ID]="'modal-edit-activity' + lapse"
   [title]="'Editar actividad'"
   extra="true"
->
+  >
   <form content [formGroup]="form" class="row">
     <div class="col-12 col-md-6">
-    
+
       <!-- Name activity -->
       <app-input-custom
         [submitted]="submitted"
@@ -18,7 +18,7 @@
       ></app-input-custom>
     </div>
     <div class="col-12 col-md-6">
-    
+
       <!-- Name activity -->
       <app-input-custom
         [submitted]="submitted"
@@ -28,13 +28,14 @@
         [label]="'Orden de la actividad'"
       ></app-input-custom>
     </div>
-  
-    
+
+
     <div class="col-12">
-      <app-progress
-        *ngIf="showProgress"
-        (finish)="showProgress = false"
-      ></app-progress>
+      @if (showProgress) {
+        <app-progress
+          (finish)="showProgress = false"
+        ></app-progress>
+      }
     </div>
   </form>
   <button
@@ -43,7 +44,7 @@
     status="danger"
     button
     class="col-6 col-md-auto"
-  >
+    >
     Limpiar
   </button>
   <button
@@ -55,7 +56,7 @@
     status="success"
     button
     class="col-6 col-md-auto"
-  >
+    >
     Guardar
   </button>
 </app-modal>

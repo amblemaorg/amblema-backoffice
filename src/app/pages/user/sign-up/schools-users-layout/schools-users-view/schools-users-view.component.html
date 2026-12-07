@@ -1,196 +1,219 @@
-<div class="row" *ngIf="data$ | async">
-        <!-- Normal data -->
-        <div class="col-12 form-group">
-                <p class="request-section-title">Datos de la escuela</p>
-                <div class="row">
-                        <div class="col-12 request-fields">
-                                <p class="request-field"><span
-                                                class="request-field-label">Nombre:</span><span>{{ data.name }}</span>
-                                </p>
-                                <p class="request-field"><span
-                                                class="request-field-label">Correo:</span><span>{{ data.email }}</span>
-                                </p>
-
-                                <p class="request-field"><span
-                                                class="request-field-label">Teléfono:</span><span>{{ data.phone }}</span>
-                                </p>
-
-                                <p class="request-field"><span class="request-field-label">Código del
-                                                plantel:</span><span>{{ data.code }}</span></p>
-                                <p *ngIf="data.schoolType" class="request-field"><span
-                                                class="request-field-label">Tipo de
-                                                escuela:</span><span>{{ data.schoolType }}</span></p>
-                        </div>
-                </div>
+@if (data$ | async) {
+  <div class="row">
+    <!-- Normal data -->
+    <div class="col-12 form-group">
+      <p class="request-section-title">Datos de la escuela</p>
+      <div class="row">
+        <div class="col-12 request-fields">
+          <p class="request-field"><span
+            class="request-field-label">Nombre:</span><span>{{ data.name }}</span>
+          </p>
+          <p class="request-field"><span
+            class="request-field-label">Correo:</span><span>{{ data.email }}</span>
+          </p>
+          <p class="request-field"><span
+            class="request-field-label">Teléfono:</span><span>{{ data.phone }}</span>
+          </p>
+          <p class="request-field"><span class="request-field-label">Código del
+            plantel:</span><span>{{ data.code }}</span></p>
+            @if (data.schoolType) {
+              <p class="request-field"><span
+                class="request-field-label">Tipo de
+                escuela:</span><span>{{ data.schoolType }}</span></p>
+              }
+            </div>
+          </div>
         </div>
-
         <!-- User data -->
         <div class="col-12 form-group">
-                <p class="request-section-title">Datos de usuario</p>
-                <div class="row">
-                        <div class="col-12 request-fields">
-
-                                <p class="request-field"><span class="request-field-label">Tipo de
-                                                usuario:</span>
-                                        <span>Escuela</span> </p>
-                                <p class="request-field"><span class="request-field-label">Rol de usuario:</span>
-                                        <span>{{ data.role.name }}</span></p> 
-                                <p class="request-field"><span class="request-field-label">Fecha de
-                                                creación:</span>
-                                        <span>{{ data.createdAt | date:'dd/MM/yyyy'}}</span></p>
-                                <p class="request-field"><span class="request-field-label">Última
-                                                actualización:</span>
-                                        <span>{{ data.updatedAt | date:'dd/MM/yyyy'}}</span></p>
-                                <p class="request-field"><span class="request-field-label">Fase:</span>
+          <p class="request-section-title">Datos de usuario</p>
+          <div class="row">
+            <div class="col-12 request-fields">
+              <p class="request-field"><span class="request-field-label">Tipo de
+              usuario:</span>
+              <span>Escuela</span> </p>
+              <p class="request-field"><span class="request-field-label">Rol de usuario:</span>
+              <span>{{ data.role.name }}</span></p>
+              <p class="request-field"><span class="request-field-label">Fecha de
+              creación:</span>
+              <span>{{ data.createdAt | date:'dd/MM/yyyy'}}</span></p>
+              <p class="request-field"><span class="request-field-label">Última
+              actualización:</span>
+              <span>{{ data.updatedAt | date:'dd/MM/yyyy'}}</span></p>
+              <p class="request-field"><span class="request-field-label">Fase:</span>
                                         <nb-alert class="d-inline-block mb-0 px-2 py-0" [status]="data.phase === 'Inicio' ? 'basic' : 
                             data.phase === 'Interesado' ? 'basic' : data.phase === 'Instruido' ? 'info' : 
                             data.phase === 'Aprobado' ? 'primary' : 'success'">{{ data.phase }}</nb-alert>
-                                </p>
-
-                                <p class="request-field"><span class="request-field-label">Estatus:</span>
-                                        <nb-alert [status]="data.status === 'Activo' ? 'success' : 'danger'"
-                                                class="d-inline-block mb-0 px-2 py-0">
-                                                {{ data.status }}</nb-alert>
-                                </p>
-                        </div>
-                </div>
+            </p>
+            <p class="request-field"><span class="request-field-label">Estatus:</span>
+            <nb-alert [status]="data.status === 'Activo' ? 'success' : 'danger'"
+              class="d-inline-block mb-0 px-2 py-0">
+            {{ data.status }}</nb-alert>
+          </p>
         </div>
-
-        <!-- address -->
-        <div class="col-12 form-group">
-                <p class="request-section-title">Datos de dirección</p>
-                <div class="row">
-                        <div class="col-12 request-fields">
-                                <p class="request-field"><span class="request-field-label">Estado:</span>
-                                        <span>{{ data.addressState.name }}</span> </p>
-                                <p class="request-field"><span class="request-field-label">Municipio:</span>
-                                        <span>{{ data.addressMunicipality.name }}</span></p>
-                                <p class="request-field"><span class="request-field-label">Dirección:</span>
-                                        <span>{{ data.address }}</span></p>
-                                <p class="request-field"><span class="request-field-label">Ciudad:</span>
-                                        <span>{{ data.addressCity }}</span></p>
-
-
-                                <p class="request-field"><span class="request-field-label">Tipo de zona:</span>
-                                        <span>{{ data.addressZoneType === '1' ? 'Sector' : 
-                                                data.addressZoneType === '2' ? 'Barrio' : 'Caserio' }}</span></p>
-
-                                        <p class="request-field"><span class="request-field-label">Dirección de la zona:</span>
-                                                <span>{{ data.addressZone }}</span></p>
-        
-                                                
-                        </div>
-                </div>
+      </div>
+    </div>
+    <!-- address -->
+    <div class="col-12 form-group">
+      <p class="request-section-title">Datos de dirección</p>
+      <div class="row">
+        <div class="col-12 request-fields">
+          <p class="request-field"><span class="request-field-label">Estado:</span>
+          <span>{{ data.addressState.name }}</span> </p>
+          <p class="request-field"><span class="request-field-label">Municipio:</span>
+          <span>{{ data.addressMunicipality.name }}</span></p>
+          <p class="request-field"><span class="request-field-label">Dirección:</span>
+          <span>{{ data.address }}</span></p>
+          <p class="request-field"><span class="request-field-label">Ciudad:</span>
+          <span>{{ data.addressCity }}</span></p>
+          <p class="request-field"><span class="request-field-label">Tipo de zona:</span>
+          <span>{{ data.addressZoneType === '1' ? 'Sector' :
+          data.addressZoneType === '2' ? 'Barrio' : 'Caserio' }}</span></p>
+          <p class="request-field"><span class="request-field-label">Dirección de la zona:</span>
+          <span>{{ data.addressZone }}</span></p>
         </div>
-
-        <!-- Principal data -->
-        <div class="col-12 form-group">
-                <p class="request-section-title">Datos del director</p>
-                <div class="row">
-                        <div class="col-12 request-fields">
-                                <p class="request-field"><span
-                                                class="request-field-label">Nombre:</span><span>{{ data.principalFirstName }}</span>
-                                </p>
-                                <p class="request-field"><span
-                                                class="request-field-label">Apellido:</span><span>{{ data.principalLastName }}</span>
-                                </p>
-                                <p class="request-field"><span
-                                                class="request-field-label">Correo:</span><span>{{ data.principalEmail }}</span>
-                                </p>
-                                <p class="request-field"><span
-                                                class="request-field-label">Teléfono:</span><span>{{ data.principalPhone }}</span>
-                                </p>
-                        </div>
-                </div>
+      </div>
+    </div>
+    <!-- Principal data -->
+    <div class="col-12 form-group">
+      <p class="request-section-title">Datos del director</p>
+      <div class="row">
+        <div class="col-12 request-fields">
+          <p class="request-field"><span
+            class="request-field-label">Nombre:</span><span>{{ data.principalFirstName }}</span>
+          </p>
+          <p class="request-field"><span
+            class="request-field-label">Apellido:</span><span>{{ data.principalLastName }}</span>
+          </p>
+          <p class="request-field"><span
+            class="request-field-label">Correo:</span><span>{{ data.principalEmail }}</span>
+          </p>
+          <p class="request-field"><span
+            class="request-field-label">Teléfono:</span><span>{{ data.principalPhone }}</span>
+          </p>
         </div>
-
-        <!-- Sub Principal Data -->
-        <div class="col-12 form-group"
-                *ngIf="data.subPrincipalFirstName || data.subPrincipalLastName || data.subPrincipalEmail || data.subPrincipalPhone">
-                <p class="request-section-title">Datos del subdirector</p>
-                <div class="row">
-                        <div class="col-12 request-fields">
-                                <p *ngIf="data.subPrincipalFirstName" class="request-field"><span
-                                                class="request-field-label">Nombre:</span><span>{{ data.subPrincipalFirstName }}</span>
-                                </p>
-                                <p *ngIf="data.subPrincipalLastName" class="request-field"><span
-                                                class="request-field-label">Apellido:</span><span>{{ data.subPrincipalLastName }}</span>
-                                </p>
-                                <p *ngIf="data.subPrincipalEmail" class="request-field"><span
-                                                class="request-field-label">Correo:</span><span>{{ data.subPrincipalEmail }}</span>
-                                </p>
-                                <p *ngIf="data.subPrincipalPhone" class="request-field"><span
-                                                class="request-field-label">Teléfono:</span><span>{{ data.subPrincipalPhone }}</span>
-                                </p>
-                        </div>
-                </div>
+      </div>
+    </div>
+    <!-- Sub Principal Data -->
+    @if (data.subPrincipalFirstName || data.subPrincipalLastName || data.subPrincipalEmail || data.subPrincipalPhone) {
+      <div class="col-12 form-group"
+        >
+        <p class="request-section-title">Datos del subdirector</p>
+        <div class="row">
+          <div class="col-12 request-fields">
+            @if (data.subPrincipalFirstName) {
+              <p class="request-field"><span
+                class="request-field-label">Nombre:</span><span>{{ data.subPrincipalFirstName }}</span>
+              </p>
+            }
+            @if (data.subPrincipalLastName) {
+              <p class="request-field"><span
+                class="request-field-label">Apellido:</span><span>{{ data.subPrincipalLastName }}</span>
+              </p>
+            }
+            @if (data.subPrincipalEmail) {
+              <p class="request-field"><span
+                class="request-field-label">Correo:</span><span>{{ data.subPrincipalEmail }}</span>
+              </p>
+            }
+            @if (data.subPrincipalPhone) {
+              <p class="request-field"><span
+                class="request-field-label">Teléfono:</span><span>{{ data.subPrincipalPhone }}</span>
+              </p>
+            }
+          </div>
         </div>
-
-        <!-- Additional data -->
-        <div class="col-12 form-group"
-                *ngIf="data.schoolShift || data.nTeachers || data.nAdministrativeStaff || data.nLaborStaff || data.nStudents || data.nGrades || data.nSections">
-                <p class="request-section-title">Datos adicionales</p>
-                <div class="row">
-                        <div class="col-12 request-fields">
-                                <p *ngIf="data.nTeachers" class="request-field"><span
-                                                class="request-field-label">Cantidad de
-                                                docentes:</span><span>{{ data.nTeachers }}</span>
-                                </p>
-                                <p *ngIf="data.nAdministrativeStaff" class="request-field"><span
-                                                class="request-field-label">Cantidad de personal
-                                                administrativo:</span><span>{{ data.nAdministrativeStaff }}</span>
-                                </p>
-                                <p *ngIf="data.nLaborStaff" class="request-field"><span
-                                                class="request-field-label">Cantidad de personal
-                                                obrero:</span><span>{{ data.nLaborStaff }}</span>
-                                </p>
-                                <p *ngIf="data.nStudents" class="request-field"><span
-                                                class="request-field-label">Cantidad de
-                                                estudiantes:</span><span>{{ data.nStudents }}</span>
-                                </p>
-                                <p *ngIf="data.nGrades" class="request-field"><span
-                                                class="request-field-label">Cantidad de
-                                                grados:</span><span>{{ data.nGrades }}</span>
-                                </p>
-                                <p *ngIf="data.nSections" class="request-field"><span
-                                                class="request-field-label">Cantidad de
-                                                secciones:</span><span>{{ data.nSections }}</span>
-                                </p>
-                                <p *ngIf="data.schoolShift" class="request-field"><span
-                                                class="request-field-label">Turno de
-                                                clases:</span><span>{{ data.schoolShift }}</span>
-                                </p>
-                        </div>
-                </div>
+      </div>
+    }
+    <!-- Additional data -->
+    @if (data.schoolShift || data.nTeachers || data.nAdministrativeStaff || data.nLaborStaff || data.nStudents || data.nGrades || data.nSections) {
+      <div class="col-12 form-group"
+        >
+        <p class="request-section-title">Datos adicionales</p>
+        <div class="row">
+          <div class="col-12 request-fields">
+            @if (data.nTeachers) {
+              <p class="request-field"><span
+                class="request-field-label">Cantidad de
+                docentes:</span><span>{{ data.nTeachers }}</span>
+              </p>
+            }
+            @if (data.nAdministrativeStaff) {
+              <p class="request-field"><span
+                class="request-field-label">Cantidad de personal
+                administrativo:</span><span>{{ data.nAdministrativeStaff }}</span>
+              </p>
+            }
+            @if (data.nLaborStaff) {
+              <p class="request-field"><span
+                class="request-field-label">Cantidad de personal
+                obrero:</span><span>{{ data.nLaborStaff }}</span>
+              </p>
+            }
+            @if (data.nStudents) {
+              <p class="request-field"><span
+                class="request-field-label">Cantidad de
+                estudiantes:</span><span>{{ data.nStudents }}</span>
+              </p>
+            }
+            @if (data.nGrades) {
+              <p class="request-field"><span
+                class="request-field-label">Cantidad de
+                grados:</span><span>{{ data.nGrades }}</span>
+              </p>
+            }
+            @if (data.nSections) {
+              <p class="request-field"><span
+                class="request-field-label">Cantidad de
+                secciones:</span><span>{{ data.nSections }}</span>
+              </p>
+            }
+            @if (data.schoolShift) {
+              <p class="request-field"><span
+                class="request-field-label">Turno de
+                clases:</span><span>{{ data.schoolShift }}</span>
+              </p>
+            }
+          </div>
         </div>
-
-        <!-- Proyect data -->
-        <div class="col-12" *ngIf="data.project">
-                <p class="request-section-title">Proyectos</p>
-                <table class="table table-bordered">
-                        <thead>
-                                <tr>
-                                        <th class=" font-weight-light border-bottom" scope="col">Código del proyecto
-                                        </th>
-                                        <th class=" font-weight-light border-bottom" scope="col">Coordinador</th>
-                                        <th class=" font-weight-light border-bottom" scope="col">Padrino</th>
-                                </tr>
-                        </thead>
-                        <tbody>
-
-                                <tr>
-                                        <th scope="row">{{ data.project.code }}</th>
-                                        <td><span
-                                                        *ngIf="data.project.coordinator">{{ data.project.coordinator.name }}</span>
-                                                <span *ngIf="!data.project.coordinator">No hay coordinador
-                                                        asociada</span></td>
-                                        <td><span
-                                                        *ngIf="data.project.sponsor">{{ data.project.sponsor.name }}</span><span
-                                                        *ngIf="!data.project.sponsor">No hay
-                                                        padrino asociado</span></td>
-                                </tr>
-
-                        </tbody>
-                </table>
-        </div>
-</div>
+      </div>
+    }
+    <!-- Proyect data -->
+    @if (data.project) {
+      <div class="col-12">
+        <p class="request-section-title">Proyectos</p>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th class=" font-weight-light border-bottom" scope="col">Código del proyecto
+              </th>
+              <th class=" font-weight-light border-bottom" scope="col">Coordinador</th>
+              <th class=" font-weight-light border-bottom" scope="col">Padrino</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">{{ data.project.code }}</th>
+              <td>@if (data.project.coordinator) {
+                <span
+                >{{ data.project.coordinator.name }}</span>
+              }
+              @if (!data.project.coordinator) {
+                <span>No hay coordinador
+                asociada</span>
+              }</td>
+              <td>@if (data.project.sponsor) {
+                <span
+                >{{ data.project.sponsor.name }}</span>
+                }@if (!data.project.sponsor) {
+                <span
+                  >No hay
+                padrino asociado</span>
+              }</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+}

@@ -12,19 +12,23 @@
 </nb-card>
 
 <!-- Loading overlay: tabla -->
-<div *ngIf="loadingTable" class="loading-overlay">
-  <div class="loading-box">
-    <div class="spinner"></div>
-    <p class="loading-text">Cargando solicitudes...</p>
+@if (loadingTable) {
+  <div class="loading-overlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-text">Cargando solicitudes...</p>
+    </div>
   </div>
-</div>
+}
 
 <!-- Loading overlay: ver detalles -->
-<div *ngIf="loadingView" class="loading-overlay">
-  <div class="loading-box">
-    <div class="spinner"></div>
-    <p class="loading-text">Cargando solicitud...</p>
+@if (loadingView) {
+  <div class="loading-overlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-text">Cargando solicitud...</p>
+    </div>
   </div>
-</div>
+}
 
 

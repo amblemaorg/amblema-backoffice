@@ -6,1119 +6,1239 @@
         (custom)="onAction($event)"
         [settings]="settings"
         [source]="data$ | async"
-      >
+        >
       </angular2-smart-table>
     </div>
   </nb-card-body>
 </nb-card>
 
-<app-modal
-  [ID]="modal"
-  [title]="'Solicitud de proyecto'"
-  [size]="'lg'"
-  *ngIf="data$ | async"
->
-  <div content>
-    <div class="row">
-      <div class="col-12">
-        <!-- General data of the request -->
-        <div class="row">
-          <div class="col-12 form-group">
-            <p class="request-section-title">General</p>
-            <div class="request-fields">
-              <p *ngIf="requestSelected.requestCode" class="request-field">
-                <span class="request-field-label"
-                  >N° de la solicitud:</span
-                >
-                {{ requestSelected.requestCode }}
-              </p>
-              <p *ngIf="requestSelected.name" class="request-field">
-                <span class="request-field-label">Nombre:</span>
-                {{ requestSelected.name }}
-              </p>
-              <p *ngIf="requestSelected.email" class="request-field">
-                <span class="request-field-label"
-                  >Correo electrónico:</span
-                >
-                {{ requestSelected.email }}
-              </p>
-  
-              <p *ngIf="requestSelected.email" class="request-field">
-                <span class="request-field-label"
-                  >Fecha de la solicitud:</span
-                >
-                {{ requestSelected.createdAt | date: "dd/MM/yyyy" }}
-              </p>
-              <p *ngIf="requestSelected.email" class="request-field">
-                <span class="request-field-label"
-                  >Fecha de actualización:</span
-                >
-                {{ requestSelected.updatedAt | date: "dd/MM/yyyy" }}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ============================================= -->
-        <!-- Info sponsor -->
-        <!-- ============================================= -->
-        <div *ngIf="requestSelected.type === type.SPONSOR.ORIGINAL">
+@if (data$ | async) {
+  <app-modal
+    [ID]="modal"
+    [title]="'Solicitud de proyecto'"
+    [size]="'lg'"
+    >
+    <div content>
+      <div class="row">
+        <div class="col-12">
+          <!-- General data of the request -->
           <div class="row">
             <div class="col-12 form-group">
-              <p class="request-section-title">Datos de la empresa</p>
-              <div class="row">
-                <div class="col-12 request-fields">
-                  <p class="request-field">
-                    <span class="request-field-label">Nombre:</span
-                    ><span>{{ requestSelected.name }}</span>
-                  </p>
-
-                  <p class="request-field">
-                    <span class="request-field-label">Teléfono:</span
-                    ><span>{{ requestSelected.companyPhone }}</span>
-                  </p>
-
-                  <p class="request-field">
-                    <span class="request-field-label">Correo:</span
-                    ><span>{{ requestSelected.email }}</span>
-                  </p>
+              <p class="request-section-title">General</p>
+              <div class="request-fields">
+                @if (requestSelected.requestCode) {
                   <p class="request-field">
                     <span class="request-field-label"
-                      >Documento de identidad:</span
-                    ><span>J-{{ requestSelected.rif }}</span>
-                  </p>
-                  <p class="request-field" *ngIf="requestSelected.webSite">
-                    <span class="request-field-label">Sitio web:</span
-                    ><a [href]="requestSelected.webSite">{{
-                      requestSelected.webSite
-                    }}</a>
-                  </p>
-                  <p
-                    class="request-field"
-                    *ngIf="requestSelected.companyType !== '0'"
-                  >
-                    <span class="request-field-label"
-                      >Tipo de empresa:</span
-                    ><span>{{
-                      requestSelected.companyType === "1"
-                        ? "Fabrica"
-                        : requestSelected.companyType === "2"
-                        ? "Tienda"
-                        : requestSelected.companyType === "3"
-                        ? "Negocio personal"
-                        : requestSelected.companyType === "4"
-                        ? "Hacienda"
-                        : "Otro"
-                    }}</span>
-                  </p>
-
-                  <p
-                    *ngIf="requestSelected.companyType === '0'"
-                    class="request-field"
-                  >
-                    <span class="request-field-label"
-                      >Otro tipo de empresa:</span
-                    ><span>{{ requestSelected.companyOtherType }}</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-12 form-group">
-              <p class="request-section-title">
-                Datos de la persona de contacto
-              </p>
-              <div class="row">
-                <div class="col-12 request-fields">
-                  <p class="request-field">
-                    <span class="request-field-label">Nombre:</span>
-                    <span>{{ requestSelected.contactFirstName }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label">Apellido:</span>
-                    <span>{{ requestSelected.contactLastName }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label">Teléfono:</span>
-                    <span>{{ requestSelected.contactPhone }}</span>
-                  </p>
-
-                  <p class="request-field">
-                    <span class="request-field-label">Correo:</span>
-                    <span>{{ requestSelected.contactEmail }}</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-12 form-group">
-              <p class="request-section-title">Datos de dirección</p>
-              <div class="row">
-                <div class="col-12 request-fields">
-                  <p class="request-field">
-                    <span class="request-field-label">Estado:</span>
-                    <span>{{ requestSelected.addressState.name }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label">Municipio:</span>
-                    <span>{{ requestSelected.addressMunicipality.name }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label">Dirección:</span>
-                    <span>{{ requestSelected.address }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label">Ciudad:</span>
-                    <span>{{ requestSelected.addressCity }}</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Sponsor has School -->
-            <div *ngIf="requestSelected.hasSchool" class="col-12 form-group">
-              <p class="request-field">
-                <span class="request-field-label">¿El padrino tiene escuela?</span>
-                Sí
-                <span *ngIf="requestSelected.hasSchoolRegistered" class="badge badge-success ml-2">Escuela Registrada</span>
-              </p>
-            </div>
-
-            <!-- Sponsor has School -->
-            <div *ngIf="requestSelected.hasSchool" class="col-12 form-group">
-              <div class="row">
-                <!-- Normal data -->
-                <div class="col-12 form-group">
-                  <div>
-                    <p class="request-section-title">
-                      Datos de la escuela
-                    </p>
-                    <div class="row">
-                      <div class="col-12 request-fields">
-                        <p
-                          *ngIf="requestSelected.schoolName"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Nombre:</span
-                          ><span>{{ requestSelected.schoolName }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolPhone"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Teléfono:</span
-                          ><span>{{ requestSelected.schoolPhone }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolCode"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Código del plantel:</span
-                          ><span>{{ requestSelected.schoolCode }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolType"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Tipo de escuela:</span
-                          >
-                          <span *ngIf="requestSelected.schoolType === '3'"
-                            >Municipal</span
-                          >
-
-                          <span *ngIf="requestSelected.schoolType === '2'"
-                            >Estadal</span
-                          >
-                          <span *ngIf="requestSelected.schoolType === '1'"
-                            >Nacional</span
-                          >
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- address -->
-                <div class="col-12 form-group">
-                  <div>
-                    <p class="request-subtitle">
-                      Datos de dirección
-                    </p>
-                    <div class="row">
-                      <div class="col-12 request-fields">
-                        <p
-                          *ngIf="requestSelected.schoolAddressState.name"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Estado:</span
-                          >
-                          <span>{{
-                            requestSelected.schoolAddressState.name
-                          }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolAddressMunicipality.name"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Municipio:</span
-                          >
-                          <span>{{
-                            requestSelected.schoolAddressMunicipality.name
-                          }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolAddress"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Dirección:</span
-                          >
-                          <span>{{ requestSelected.schoolAddress }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolAddressCity"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Ciudad:</span
-                          >
-                          <span>{{ requestSelected.schoolAddressCity }}</span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Principal data -->
-                <div class="col-12 form-group">
-                  <div>
-                    <p class="request-subtitle">
-                      Datos del director
-                    </p>
-                    <div class="row">
-                      <div class="col-12 request-fields">
-                        <p
-                          *ngIf="requestSelected.schoolPrincipalFirstName"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Nombre:</span
-                          ><span>{{
-                            requestSelected.schoolPrincipalFirstName
-                          }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolPrincipalLastName"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Apellido:</span
-                          ><span>{{
-                            requestSelected.schoolPrincipalLastName
-                          }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolPrincipalEmail"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Correo:</span
-                          ><span>{{
-                            requestSelected.schoolPrincipalEmail
-                          }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolPrincipalPhone"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Teléfono:</span
-                          ><span>{{
-                            requestSelected.schoolPrincipalPhone
-                          }}</span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Sub Principal Data -->
-                <div
-                  class="col-12 form-group"
-                  *ngIf="
-                    requestSelected.schoolSubPrincipalFirstName ||
-                    requestSelected.schoolSubPrincipalLastName ||
-                    requestSelected.schoolSubPrincipalEmail ||
-                    requestSelected.schoolSubPrincipalPhone
-                  "
-                >
-                  <div>
-                    <p class="request-subtitle">
-                      Datos del subdirector
-                    </p>
-                    <div class="row">
-                      <div class="col-12 request-fields">
-                        <p
-                          *ngIf="requestSelected.schoolSubPrincipalFirstName"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Nombre:</span
-                          ><span>{{
-                            requestSelected.schoolSubPrincipalFirstName
-                          }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolSubPrincipalLastName"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Apellido:</span
-                          ><span>{{
-                            requestSelected.schoolSubPrincipalLastName
-                          }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolSubPrincipalEmail"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Correo:</span
-                          ><span>{{
-                            requestSelected.schoolSubPrincipalEmail
-                          }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolSubPrincipalPhone"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Teléfono:</span
-                          ><span>{{
-                            requestSelected.schoolSubPrincipalPhone
-                          }}</span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Additional data -->
-                <div
-                  class="col-12 form-group"
-                  *ngIf="
-                    requestSelected.schoolShift ||
-                    requestSelected.schoolNTeachers ||
-                    requestSelected.schoolNAdministrativeStaff ||
-                    requestSelected.schoolNLaborStaff ||
-                    requestSelected.schoolNStudents ||
-                    requestSelected.schoolNGrades ||
-                    requestSelected.schoolNSections
-                  "
-                >
-                  <div>
-                    <p class="request-subtitle">
-                      Datos adicionales
-                    </p>
-                    <div class="row">
-                      <div class="col-12 request-fields">
-                        <p
-                          *ngIf="requestSelected.schoolNTeachers"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Cantidad de docentes:</span
-                          ><span>{{ requestSelected.schoolNTeachers }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolNAdministrativeStaff"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Cantidad de personal administrativo:</span
-                          ><span>{{
-                            requestSelected.schoolNAdministrativeStaff
-                          }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolNLaborStaff"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Cantidad de personal obrero:</span
-                          ><span>{{ requestSelected.schoolNLaborStaff }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolNStudents"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Cantidad de estudiantes:</span
-                          ><span>{{ requestSelected.schoolNStudents }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolNGrades"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Cantidad de grados:</span
-                          ><span>{{ requestSelected.schoolNGrades }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolNSections"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Cantidad de secciones:</span
-                          ><span>{{ requestSelected.schoolNSections }}</span>
-                        </p>
-                        <p
-                          *ngIf="requestSelected.schoolShift"
-                          class="request-field"
-                        >
-                          <span class="request-field-label"
-                            >Turno de clases:</span
-                          >
-                          <span *ngIf="requestSelected.schoolShift === '1'"
-                            >Mañana</span
-                          >
-                          <span *ngIf="requestSelected.schoolShift === '2'"
-                            >Tarde</span
-                          >
-                          <span *ngIf="requestSelected.schoolShift === '3'"
-                            >Ambos</span
-                          >
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ============================================= -->
-        <!-- Info coordinator -->
-        <!-- ============================================= -->
-        <div *ngIf="requestSelected.type === type.COORDINATOR.ORIGINAL">
-          <div class="row">
-            <div class="col-12 form-group">
-              <p class="request-section-title">Datos personales</p>
-              <div class="row">
-                <div class="col-12 request-fields">
-                  <p class="request-field">
-                    <span class="request-field-label">Nombre:</span
-                    ><span>{{ requestSelected.firstName }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label">Apellido:</span
-                    ><span>{{ requestSelected.lastName }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label">Teléfono:</span
-                    ><span>{{ requestSelected.phone }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label"
-                      >Teléfono de habitación:</span
-                    ><span>{{ requestSelected.homePhone }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label">Correo:</span
-                    ><span>{{ requestSelected.email }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label"
-                      >Documento de identidad:</span
-                    ><span
-                      >{{
-                        requestSelected.cardType === "1"
-                          ? "V"
-                          : requestSelected.cardType === "2"
-                          ? "J"
-                          : "E"
-                      }}-{{ requestSelected.cardId }}</span
-                    >
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label"
-                      >Fecha de nacimiento:</span
-                    ><span>{{
-                      requestSelected.birthdate | date: "dd/MM/yyyy"
-                    }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label">Genero:</span>
-                    <span *ngIf="requestSelected.gender === '1'">Femenino</span>
-                    <span *ngIf="requestSelected.gender === '2'"
-                      >Masculino</span
-                    >
-                  </p>
-                  <p *ngIf="requestSelected.profession" class="request-field">
-                    <span class="request-field-label">Profesión:</span>
-                    <span>{{ requestSelected.profession }}</span>
-                  </p>
-                  <p *ngIf="requestSelected.isReferred" class="request-field">
-                    <span class="request-field-label">Referidor:</span>
-                    <span>{{ requestSelected.referredName }}</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-12 form-group">
-              <p class="request-section-title">Datos de dirección</p>
-              <div class="row">
-                <div class="col-12 request-fields">
-                  <p class="request-field">
-                    <span class="request-field-label">Estado:</span>
-                    <span>{{ requestSelected.addressState.name }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label">Municipio:</span>
-                    <span>{{ requestSelected.addressMunicipality.name }}</span>
-                  </p>
-                  <p class="request-field" *ngIf="requestSelected.address">
-                    <span class="request-field-label">Dirección:</span>
-                    <span>{{ requestSelected.address }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label">Ciudad:</span>
-                    <span>{{ requestSelected.addressCity }}</span>
-                  </p>
-                  <p class="request-field">
-                    <span class="request-field-label"
-                      >Casa / Edificio:</span
-                    >
-                    <span>{{ requestSelected.addressHome }}</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ============================================= -->
-        <!-- Info school -->
-        <!-- ============================================= -->
-        <div *ngIf="requestSelected.type === type.SCHOOL.ORIGINAL">
-          <div class="row">
-            <!-- Normal data -->
-            <div class="col-12 form-group">
-              <div>
-                <p class="request-section-title">
-                  Datos de la escuela
-                </p>
-                <div class="row">
-                  <div class="col-12 request-fields">
-                    <p *ngIf="requestSelected.phone" class="request-field">
-                      <span class="request-field-label">Teléfono:</span
-                      ><span>{{ requestSelected.phone }}</span>
-                    </p>
-                    <p *ngIf="requestSelected.code" class="request-field">
-                      <span class="request-field-label"
-                        >Código del plantel:</span
-                      ><span>{{ requestSelected.code }}</span>
-                    </p>
-                    <p *ngIf="requestSelected.schoolType" class="request-field">
-                      <span class="request-field-label"
-                        >Tipo de escuela:</span
+                      >N° de la solicitud:</span
                       >
-                      <span *ngIf="requestSelected.schoolType === '3'"
-                        >Municipal</span
-                      >
-
-                      <span *ngIf="requestSelected.schoolType === '2'"
-                        >Estadal</span
-                      >
-                      <span *ngIf="requestSelected.schoolType === '1'"
-                        >Nacional</span
-                      >
+                      {{ requestSelected.requestCode }}
                     </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- address -->
-            <div class="col-12 form-group">
-              <div>
-                <p class="request-subtitle">
-                  Datos de dirección
-                </p>
-                <div class="row">
-                  <div class="col-12 request-fields">
-                    <p
-                      *ngIf="requestSelected.addressState.name"
-                      class="request-field"
-                    >
-                      <span class="request-field-label">Estado:</span>
-                      <span>{{ requestSelected.addressState.name }}</span>
+                  }
+                  @if (requestSelected.name) {
+                    <p class="request-field">
+                      <span class="request-field-label">Nombre:</span>
+                      {{ requestSelected.name }}
                     </p>
-                    <p
-                      *ngIf="requestSelected.addressMunicipality.name"
-                      class="request-field"
-                    >
+                  }
+                  @if (requestSelected.email) {
+                    <p class="request-field">
                       <span class="request-field-label"
-                        >Municipio:</span
-                      >
-                      <span>{{
-                        requestSelected.addressMunicipality.name
-                      }}</span>
-                    </p>
-                    <p *ngIf="requestSelected.address" class="request-field">
-                      <span class="request-field-label"
-                        >Dirección:</span
-                      >
-                      <span>{{ requestSelected.address }}</span>
-                    </p>
-                    <p *ngIf="requestSelected.addressCity" class="request-field">
-                      <span class="request-field-label">Ciudad:</span>
-                      <span>{{ requestSelected.addressCity }}</span>
-                    </p>
-
-                    <p
-                      *ngIf="requestSelected.addressZoneType"
-                      class="request-field"
-                    >
-                      <span class="request-field-label"
-                        >Tipo de zona:</span
-                      >
-                      <span>{{
-                        requestSelected.addressZoneType === "1"
-                          ? "Sector"
-                          : requestSelected.addressZoneType === "2"
-                          ? "Barrio"
-                          : "Caserio"
-                      }}</span>
-                    </p>
-
-                    <p *ngIf="requestSelected.addressZone" class="request-field">
-                      <span class="request-field-label"
-                        >Dirección de la zona:</span
-                      >
-                      <span>{{ requestSelected.addressZone }}</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Principal data -->
-            <div class="col-12 form-group">
-              <div>
-                <p class="request-subtitle">
-                  Datos del director
-                </p>
-                <div class="row">
-                  <div class="col-12 request-fields">
-                    <p
-                      *ngIf="requestSelected.principalFirstName"
-                      class="request-field"
-                    >
-                      <span class="request-field-label">Nombre:</span
-                      ><span>{{ requestSelected.principalFirstName }}</span>
-                    </p>
-                    <p
-                      *ngIf="requestSelected.principalLastName"
-                      class="request-field"
-                    >
-                      <span class="request-field-label">Apellido:</span
-                      ><span>{{ requestSelected.principalLastName }}</span>
-                    </p>
-                    <p
-                      *ngIf="requestSelected.principalEmail"
-                      class="request-field"
-                    >
-                      <span class="request-field-label">Correo:</span
-                      ><span>{{ requestSelected.principalEmail }}</span>
-                    </p>
-                    <p
-                      *ngIf="requestSelected.principalPhone"
-                      class="request-field"
-                    >
-                      <span class="request-field-label">Teléfono:</span
-                      ><span>{{ requestSelected.principalPhone }}</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Sub Principal Data -->
-            <div
-              class="col-12 form-group"
-              *ngIf="
-                requestSelected.subPrincipalFirstName ||
-                requestSelected.subPrincipalLastName ||
-                requestSelected.subPrincipalEmail ||
-                requestSelected.subPrincipalPhone
-              "
-            >
-              <div>
-                <p class="request-subtitle">
-                  Datos del subdirector
-                </p>
-                <div class="row">
-                  <div class="col-12 request-fields">
-                    <p
-                      *ngIf="requestSelected.subPrincipalFirstName"
-                      class="request-field"
-                    >
-                      <span class="request-field-label">Nombre:</span
-                      ><span>{{ requestSelected.subPrincipalFirstName }}</span>
-                    </p>
-                    <p
-                      *ngIf="requestSelected.subPrincipalLastName"
-                      class="request-field"
-                    >
-                      <span class="request-field-label">Apellido:</span
-                      ><span>{{ requestSelected.subPrincipalLastName }}</span>
-                    </p>
-                    <p
-                      *ngIf="requestSelected.subPrincipalEmail"
-                      class="request-field"
-                    >
-                      <span class="request-field-label">Correo:</span
-                      ><span>{{ requestSelected.subPrincipalEmail }}</span>
-                    </p>
-                    <p
-                      *ngIf="requestSelected.subPrincipalPhone"
-                      class="request-field"
-                    >
-                      <span class="request-field-label">Teléfono:</span
-                      ><span>{{ requestSelected.subPrincipalPhone }}</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Additional data -->
-            <div
-              class="col-12 form-group"
-              *ngIf="
-                requestSelected.schoolShift ||
-                requestSelected.nTeachers ||
-                requestSelected.nAdministrativeStaff ||
-                requestSelected.nLaborStaff ||
-                requestSelected.nStudents ||
-                requestSelected.nGrades ||
-                requestSelected.nSections
-              "
-            >
-              <div>
-                <p class="request-subtitle">Datos adicionales</p>
-                <div class="row">
-                  <div class="col-12 request-fields">
-                    <p *ngIf="requestSelected.nTeachers" class="request-field">
-                      <span class="request-field-label"
-                        >Cantidad de docentes:</span
-                      ><span>{{ requestSelected.nTeachers }}</span>
-                    </p>
-                    <p
-                      *ngIf="requestSelected.nAdministrativeStaff"
-                      class="request-field"
-                    >
-                      <span class="request-field-label"
-                        >Cantidad de personal administrativo:</span
-                      ><span>{{ requestSelected.nAdministrativeStaff }}</span>
-                    </p>
-                    <p *ngIf="requestSelected.nLaborStaff" class="request-field">
-                      <span class="request-field-label"
-                        >Cantidad de personal obrero:</span
-                      ><span>{{ requestSelected.nLaborStaff }}</span>
-                    </p>
-                    <p *ngIf="requestSelected.nStudents" class="request-field">
-                      <span class="request-field-label"
-                        >Cantidad de estudiantes:</span
-                      ><span>{{ requestSelected.nStudents }}</span>
-                    </p>
-                    <p *ngIf="requestSelected.nGrades" class="request-field">
-                      <span class="request-field-label"
-                        >Cantidad de grados:</span
-                      ><span>{{ requestSelected.nGrades }}</span>
-                    </p>
-                    <p *ngIf="requestSelected.nSections" class="request-field">
-                      <span class="request-field-label"
-                        >Cantidad de secciones:</span
-                      ><span>{{ requestSelected.nSections }}</span>
-                    </p>
-                    <p *ngIf="requestSelected.schoolShift" class="request-field">
-                      <span class="request-field-label"
-                        >Turno de clases:</span
-                      >
-                      <span *ngIf="requestSelected.schoolShift === '1'"
-                        >Mañana</span
-                      >
-                      <span *ngIf="requestSelected.schoolShift === '2'"
-                        >Tarde</span
-                      >
-                      <span *ngIf="requestSelected.schoolShift === '3'"
-                        >Ambos</span
-                      >
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Maps -->
-            <div class="col-12 form-group" *ngIf="requestSelected.coordinate">
-              <p class="request-section-title">Ubicación de la escuela</p>
-              <div class="wrapper-agm-map">
-                <google-map
-                  *ngIf="mapsLoader.loaded$ | async"
-                  height="100%"
-                  width="100%"
-                  [center]="{ lat: requestSelected.coordinate.latitude, lng: requestSelected.coordinate.longitude }"
-                  [zoom]="8"
-                >
-                  <map-marker
-                    [position]="{ lat: requestSelected.coordinate.latitude, lng: requestSelected.coordinate.longitude }"
-                  ></map-marker>
-                </google-map>
-              </div>
-            </div>
-
-            <!-- Has sponsor -->
-            <div class="col-12 form-group" *ngIf="requestSelected.hasSponsor">
-              <p class="request-field">
-                <span class="request-field-label">¿La escuela tiene padrino?</span>
-                Sí
-                <span *ngIf="requestSelected.hasSponsorRegistered" class="badge badge-success ml-2">Padrino Registrado</span>
-              </p>
-            </div>
-
-            <div *ngIf="requestSelected.hasSponsor" class="col-12 form-group">
-              <div class="row">
-                <div class="col-12 form-group">
-                  <p class="request-section-title">
-                    Datos de la empresa
-                  </p>
-                  <div class="row">
-                    <div class="col-12 request-fields">
-                      <p class="request-field" *ngIf="requestSelected.sponsorName">
-                        <span class="request-field-label">Nombre:</span
-                        ><span>{{ requestSelected.sponsorName }}</span>
+                        >Correo electrónico:</span
+                        >
+                        {{ requestSelected.email }}
                       </p>
-
-                      <p class="request-field" *ngIf="requestSelected.sponsorCompanyPhone">
-                        <span class="request-field-label"
-                          >Teléfono:</span
-                        ><span>{{ requestSelected.sponsorCompanyPhone }}</span>
-                      </p>
-
-                      <p class="request-field" *ngIf="requestSelected.sponsorEmail">
-                        <span class="request-field-label">Correo:</span
-                        ><span>{{ requestSelected.sponsorEmail }}</span>
-                      </p>
-                      <p class="request-field" *ngIf="requestSelected.sponsorRif">
-                        <span class="request-field-label"
-                          >Documento de identidad:</span
-                        ><span>J-{{ requestSelected.sponsorRif }}</span>
-                      </p>
-                      <p
-                        class="request-field"
-                        *ngIf="requestSelected.sponsorwebSite"
-                      >
-                        <span class="request-field-label"
-                          >Sitio web:</span
-                        ><a [href]="requestSelected.sponsorwebSite">{{
-                          requestSelected.sponsorWebSite
-                        }}</a>
-                      </p>
-                      <p
-                        class="request-field"
-                        *ngIf="requestSelected.sponsorCompanyType && requestSelected.sponsorCompanyType !== '0'"
-                      >
-                        <span class="request-field-label"
-                          >Tipo de empresa:</span
-                        ><span>{{
-                          requestSelected.sponsorCompanyType === "1"
-                            ? "Fabrica"
-                            : requestSelected.sponsorCompanyType === "2"
-                            ? "Tienda"
-                            : requestSelected.sponsorCompanyType === "3"
-                            ? "Negocio personal"
-                            : requestSelected.sponsorCompanyType === "4"
-                            ? "Hacienda"
-                            : "Otro"
-                        }}</span>
-                      </p>
-
-                      <p
-                        *ngIf="requestSelected.sponsorCompanyType === '0'"
-                        class="request-field"
-                      >
-                        <span class="request-field-label"
-                          >Otro tipo de empresa:</span
-                        ><span>{{
-                          requestSelected.sponsorCompanyOtherType
-                        }}</span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-12 form-group">
-                  <p class="request-subtitle">
-                    Datos de la persona de contacto
-                  </p>
-                  <div class="row">
-                    <div class="col-12 request-fields">
-                      <p class="request-field">
-                        <span class="request-field-label">Nombre:</span>
-                        <span>{{
-                          requestSelected.sponsorContactFirstName
-                        }}</span>
-                      </p>
+                    }
+                    @if (requestSelected.email) {
                       <p class="request-field">
                         <span class="request-field-label"
-                          >Apellido:</span
-                        >
-                        <span>{{
-                          requestSelected.sponsorContactLastName
-                        }}</span>
-                      </p>
-                      <p class="request-field">
-                        <span class="request-field-label"
-                          >Teléfono:</span
-                        >
-                        <span>{{ requestSelected.sponsorContactPhone }}</span>
-                      </p>
-
-                      <p class="request-field">
-                        <span class="request-field-label">Correo:</span>
-                        <span>{{ requestSelected.sponsorContactEmail }}</span>
-                      </p>
+                          >Fecha de la solicitud:</span
+                          >
+                          {{ requestSelected.createdAt | date: "dd/MM/yyyy" }}
+                        </p>
+                      }
+                      @if (requestSelected.email) {
+                        <p class="request-field">
+                          <span class="request-field-label"
+                            >Fecha de actualización:</span
+                            >
+                            {{ requestSelected.updatedAt | date: "dd/MM/yyyy" }}
+                          </p>
+                        }
+                      </div>
                     </div>
                   </div>
-                </div>
-
-                <div class="col-12 form-group">
-                  <p class="request-subtitle">
-                    Datos de dirección
-                  </p>
-                  <div class="row">
-                    <div class="col-12 request-fields">
-                      <p
-                        *ngIf="requestSelected.sponsorAddressState"
-                        class="request-field"
-                      >
-                        <span class="request-field-label">Estado:</span>
-                        <span>{{
-                          requestSelected.sponsorAddressState.name
-                        }}</span>
-                      </p>
-                      <p
-                        *ngIf="requestSelected.sponsorAddressMunicipality"
-                        class="request-field"
-                      >
-                        <span class="request-field-label"
-                          >Municipio:</span
-                        >
-                        <span>{{
-                          requestSelected.sponsorAddressMunicipality.name
-                        }}</span>
-                      </p>
-                      <p
-                        *ngIf="requestSelected.sponsoraddress"
-                        class="request-field"
-                      >
-                        <span class="request-field-label"
-                          >Dirección:</span
-                        >
-                        <span>{{ requestSelected.sponsoraddress }}</span>
-                      </p>
-                      <p
-                        *ngIf="requestSelected.sponsorAddressCity"
-                        class="request-field"
-                      >
-                        <span class="request-field-label">Ciudad:</span>
-                        <span>{{ requestSelected.sponsorAddressCity }}</span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ============================================= -->
-      <!-- Actions to approved -->
-      <!-- ============================================= -->
-      <div class="col-12" *ngIf="requestSelected.status === '1' && canEdit">
-        <hr />
-        <div *ngIf="confirmAction">
-          <label class="label"> Acciones para la solicitud</label>
-          <select
-            [(ngModel)]="statusSelected"
-            (change)="statusSelected = $event.target.value"
-            class="form-control form-group"
-          >
-            <option value="2">Aceptar</option>
-            <option value="3">Rechazar</option>
-          </select>
-        </div>
-
-        <div *ngIf="!confirmAction">
-          <nb-alert status="info"
-            >Confirmar acción, al aprobar o rechazar esta solicitud no se podrá
-            cambiar de estatus.</nb-alert
-          >
-        </div>
-
-        <div class="w-100 text-right justify-content-end">
-          <app-progress *ngIf="showProgress"></app-progress>
-
-          <button
-            class="col-12 col-md-auto"
-            nbButton
-            *ngIf="confirmAction"
-            status="primary"
-            (click)="confirmAction = false"
-          >
-            Proceder
-          </button>
-
-          <div class="row justify-content-end">
-            <div class="col-6 col-md-auto">
-              <button
-                (click)="onApprovedRequest()"
-                nbButton
-                fullWidth
-                *ngIf="!confirmAction"
-                status="danger"
-                [disabled]="showProgress"
-              >
-                Confirmar
-              </button>
-            </div>
-            <div class="col-6 col-md-auto">
-              <button
-                nbButton
-                outline
-                fullWidth
-                *ngIf="!confirmAction"
-                status="basic"
-                (click)="confirmAction = true"
-              >
-                Cancelar
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</app-modal>
+                  <!-- ============================================= -->
+                  <!-- Info sponsor -->
+                  <!-- ============================================= -->
+                  @if (requestSelected.type === type.SPONSOR.ORIGINAL) {
+                    <div>
+                      <div class="row">
+                        <div class="col-12 form-group">
+                          <p class="request-section-title">Datos de la empresa</p>
+                          <div class="row">
+                            <div class="col-12 request-fields">
+                              <p class="request-field">
+                                <span class="request-field-label">Nombre:</span
+                                  ><span>{{ requestSelected.name }}</span>
+                                </p>
+                                <p class="request-field">
+                                  <span class="request-field-label">Teléfono:</span
+                                    ><span>{{ requestSelected.companyPhone }}</span>
+                                  </p>
+                                  <p class="request-field">
+                                    <span class="request-field-label">Correo:</span
+                                      ><span>{{ requestSelected.email }}</span>
+                                    </p>
+                                    <p class="request-field">
+                                      <span class="request-field-label"
+                                        >Documento de identidad:</span
+                                        ><span>J-{{ requestSelected.rif }}</span>
+                                      </p>
+                                      @if (requestSelected.webSite) {
+                                        <p class="request-field">
+                                          <span class="request-field-label">Sitio web:</span
+                                            ><a [href]="requestSelected.webSite">{{
+                                            requestSelected.webSite
+                                          }}</a>
+                                        </p>
+                                      }
+                                      @if (requestSelected.companyType !== '0') {
+                                        <p
+                                          class="request-field"
+                                          >
+                                          <span class="request-field-label"
+                                            >Tipo de empresa:</span
+                                            ><span>{{
+                                            requestSelected.companyType === "1"
+                                            ? "Fabrica"
+                                            : requestSelected.companyType === "2"
+                                            ? "Tienda"
+                                            : requestSelected.companyType === "3"
+                                            ? "Negocio personal"
+                                            : requestSelected.companyType === "4"
+                                            ? "Hacienda"
+                                            : "Otro"
+                                          }}</span>
+                                        </p>
+                                      }
+                                      @if (requestSelected.companyType === '0') {
+                                        <p
+                                          class="request-field"
+                                          >
+                                          <span class="request-field-label"
+                                            >Otro tipo de empresa:</span
+                                            ><span>{{ requestSelected.companyOtherType }}</span>
+                                          </p>
+                                        }
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="col-12 form-group">
+                                    <p class="request-section-title">
+                                      Datos de la persona de contacto
+                                    </p>
+                                    <div class="row">
+                                      <div class="col-12 request-fields">
+                                        <p class="request-field">
+                                          <span class="request-field-label">Nombre:</span>
+                                          <span>{{ requestSelected.contactFirstName }}</span>
+                                        </p>
+                                        <p class="request-field">
+                                          <span class="request-field-label">Apellido:</span>
+                                          <span>{{ requestSelected.contactLastName }}</span>
+                                        </p>
+                                        <p class="request-field">
+                                          <span class="request-field-label">Teléfono:</span>
+                                          <span>{{ requestSelected.contactPhone }}</span>
+                                        </p>
+                                        <p class="request-field">
+                                          <span class="request-field-label">Correo:</span>
+                                          <span>{{ requestSelected.contactEmail }}</span>
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="col-12 form-group">
+                                    <p class="request-section-title">Datos de dirección</p>
+                                    <div class="row">
+                                      <div class="col-12 request-fields">
+                                        <p class="request-field">
+                                          <span class="request-field-label">Estado:</span>
+                                          <span>{{ requestSelected.addressState.name }}</span>
+                                        </p>
+                                        <p class="request-field">
+                                          <span class="request-field-label">Municipio:</span>
+                                          <span>{{ requestSelected.addressMunicipality.name }}</span>
+                                        </p>
+                                        <p class="request-field">
+                                          <span class="request-field-label">Dirección:</span>
+                                          <span>{{ requestSelected.address }}</span>
+                                        </p>
+                                        <p class="request-field">
+                                          <span class="request-field-label">Ciudad:</span>
+                                          <span>{{ requestSelected.addressCity }}</span>
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <!-- Sponsor has School -->
+                                  @if (requestSelected.hasSchool) {
+                                    <div class="col-12 form-group">
+                                      <p class="request-field">
+                                        <span class="request-field-label">¿El padrino tiene escuela?</span>
+                                        Sí
+                                        @if (requestSelected.hasSchoolRegistered) {
+                                          <span class="badge badge-success ml-2">Escuela Registrada</span>
+                                        }
+                                      </p>
+                                    </div>
+                                  }
+                                  <!-- Sponsor has School -->
+                                  @if (requestSelected.hasSchool) {
+                                    <div class="col-12 form-group">
+                                      <div class="row">
+                                        <!-- Normal data -->
+                                        <div class="col-12 form-group">
+                                          <div>
+                                            <p class="request-section-title">
+                                              Datos de la escuela
+                                            </p>
+                                            <div class="row">
+                                              <div class="col-12 request-fields">
+                                                @if (requestSelected.schoolName) {
+                                                  <p
+                                                    class="request-field"
+                                                    >
+                                                    <span class="request-field-label"
+                                                      >Nombre:</span
+                                                      ><span>{{ requestSelected.schoolName }}</span>
+                                                    </p>
+                                                  }
+                                                  @if (requestSelected.schoolPhone) {
+                                                    <p
+                                                      class="request-field"
+                                                      >
+                                                      <span class="request-field-label"
+                                                        >Teléfono:</span
+                                                        ><span>{{ requestSelected.schoolPhone }}</span>
+                                                      </p>
+                                                    }
+                                                    @if (requestSelected.schoolCode) {
+                                                      <p
+                                                        class="request-field"
+                                                        >
+                                                        <span class="request-field-label"
+                                                          >Código del plantel:</span
+                                                          ><span>{{ requestSelected.schoolCode }}</span>
+                                                        </p>
+                                                      }
+                                                      @if (requestSelected.schoolType) {
+                                                        <p
+                                                          class="request-field"
+                                                          >
+                                                          <span class="request-field-label"
+                                                            >Tipo de escuela:</span
+                                                            >
+                                                            @if (requestSelected.schoolType === '3') {
+                                                              <span
+                                                                >Municipal</span
+                                                                >
+                                                              }
+                                                              @if (requestSelected.schoolType === '2') {
+                                                                <span
+                                                                  >Estadal</span
+                                                                  >
+                                                                }
+                                                                @if (requestSelected.schoolType === '1') {
+                                                                  <span
+                                                                    >Nacional</span
+                                                                    >
+                                                                  }
+                                                                </p>
+                                                              }
+                                                            </div>
+                                                          </div>
+                                                        </div>
+                                                      </div>
+                                                      <!-- address -->
+                                                      <div class="col-12 form-group">
+                                                        <div>
+                                                          <p class="request-subtitle">
+                                                            Datos de dirección
+                                                          </p>
+                                                          <div class="row">
+                                                            <div class="col-12 request-fields">
+                                                              @if (requestSelected.schoolAddressState.name) {
+                                                                <p
+                                                                  class="request-field"
+                                                                  >
+                                                                  <span class="request-field-label"
+                                                                    >Estado:</span
+                                                                    >
+                                                                    <span>{{
+                                                                      requestSelected.schoolAddressState.name
+                                                                    }}</span>
+                                                                  </p>
+                                                                }
+                                                                @if (requestSelected.schoolAddressMunicipality.name) {
+                                                                  <p
+                                                                    class="request-field"
+                                                                    >
+                                                                    <span class="request-field-label"
+                                                                      >Municipio:</span
+                                                                      >
+                                                                      <span>{{
+                                                                        requestSelected.schoolAddressMunicipality.name
+                                                                      }}</span>
+                                                                    </p>
+                                                                  }
+                                                                  @if (requestSelected.schoolAddress) {
+                                                                    <p
+                                                                      class="request-field"
+                                                                      >
+                                                                      <span class="request-field-label"
+                                                                        >Dirección:</span
+                                                                        >
+                                                                        <span>{{ requestSelected.schoolAddress }}</span>
+                                                                      </p>
+                                                                    }
+                                                                    @if (requestSelected.schoolAddressCity) {
+                                                                      <p
+                                                                        class="request-field"
+                                                                        >
+                                                                        <span class="request-field-label"
+                                                                          >Ciudad:</span
+                                                                          >
+                                                                          <span>{{ requestSelected.schoolAddressCity }}</span>
+                                                                        </p>
+                                                                      }
+                                                                    </div>
+                                                                  </div>
+                                                                </div>
+                                                              </div>
+                                                              <!-- Principal data -->
+                                                              <div class="col-12 form-group">
+                                                                <div>
+                                                                  <p class="request-subtitle">
+                                                                    Datos del director
+                                                                  </p>
+                                                                  <div class="row">
+                                                                    <div class="col-12 request-fields">
+                                                                      @if (requestSelected.schoolPrincipalFirstName) {
+                                                                        <p
+                                                                          class="request-field"
+                                                                          >
+                                                                          <span class="request-field-label"
+                                                                            >Nombre:</span
+                                                                            ><span>{{
+                                                                            requestSelected.schoolPrincipalFirstName
+                                                                          }}</span>
+                                                                        </p>
+                                                                      }
+                                                                      @if (requestSelected.schoolPrincipalLastName) {
+                                                                        <p
+                                                                          class="request-field"
+                                                                          >
+                                                                          <span class="request-field-label"
+                                                                            >Apellido:</span
+                                                                            ><span>{{
+                                                                            requestSelected.schoolPrincipalLastName
+                                                                          }}</span>
+                                                                        </p>
+                                                                      }
+                                                                      @if (requestSelected.schoolPrincipalEmail) {
+                                                                        <p
+                                                                          class="request-field"
+                                                                          >
+                                                                          <span class="request-field-label"
+                                                                            >Correo:</span
+                                                                            ><span>{{
+                                                                            requestSelected.schoolPrincipalEmail
+                                                                          }}</span>
+                                                                        </p>
+                                                                      }
+                                                                      @if (requestSelected.schoolPrincipalPhone) {
+                                                                        <p
+                                                                          class="request-field"
+                                                                          >
+                                                                          <span class="request-field-label"
+                                                                            >Teléfono:</span
+                                                                            ><span>{{
+                                                                            requestSelected.schoolPrincipalPhone
+                                                                          }}</span>
+                                                                        </p>
+                                                                      }
+                                                                    </div>
+                                                                  </div>
+                                                                </div>
+                                                              </div>
+                                                              <!-- Sub Principal Data -->
+                                                              @if (
+                                                                requestSelected.schoolSubPrincipalFirstName ||
+                                                                requestSelected.schoolSubPrincipalLastName ||
+                                                                requestSelected.schoolSubPrincipalEmail ||
+                                                                requestSelected.schoolSubPrincipalPhone
+                                                                ) {
+                                                                <div
+                                                                  class="col-12 form-group"
+                                                                  >
+                                                                  <div>
+                                                                    <p class="request-subtitle">
+                                                                      Datos del subdirector
+                                                                    </p>
+                                                                    <div class="row">
+                                                                      <div class="col-12 request-fields">
+                                                                        @if (requestSelected.schoolSubPrincipalFirstName) {
+                                                                          <p
+                                                                            class="request-field"
+                                                                            >
+                                                                            <span class="request-field-label"
+                                                                              >Nombre:</span
+                                                                              ><span>{{
+                                                                              requestSelected.schoolSubPrincipalFirstName
+                                                                            }}</span>
+                                                                          </p>
+                                                                        }
+                                                                        @if (requestSelected.schoolSubPrincipalLastName) {
+                                                                          <p
+                                                                            class="request-field"
+                                                                            >
+                                                                            <span class="request-field-label"
+                                                                              >Apellido:</span
+                                                                              ><span>{{
+                                                                              requestSelected.schoolSubPrincipalLastName
+                                                                            }}</span>
+                                                                          </p>
+                                                                        }
+                                                                        @if (requestSelected.schoolSubPrincipalEmail) {
+                                                                          <p
+                                                                            class="request-field"
+                                                                            >
+                                                                            <span class="request-field-label"
+                                                                              >Correo:</span
+                                                                              ><span>{{
+                                                                              requestSelected.schoolSubPrincipalEmail
+                                                                            }}</span>
+                                                                          </p>
+                                                                        }
+                                                                        @if (requestSelected.schoolSubPrincipalPhone) {
+                                                                          <p
+                                                                            class="request-field"
+                                                                            >
+                                                                            <span class="request-field-label"
+                                                                              >Teléfono:</span
+                                                                              ><span>{{
+                                                                              requestSelected.schoolSubPrincipalPhone
+                                                                            }}</span>
+                                                                          </p>
+                                                                        }
+                                                                      </div>
+                                                                    </div>
+                                                                  </div>
+                                                                </div>
+                                                              }
+                                                              <!-- Additional data -->
+                                                              @if (
+                                                                requestSelected.schoolShift ||
+                                                                requestSelected.schoolNTeachers ||
+                                                                requestSelected.schoolNAdministrativeStaff ||
+                                                                requestSelected.schoolNLaborStaff ||
+                                                                requestSelected.schoolNStudents ||
+                                                                requestSelected.schoolNGrades ||
+                                                                requestSelected.schoolNSections
+                                                                ) {
+                                                                <div
+                                                                  class="col-12 form-group"
+                                                                  >
+                                                                  <div>
+                                                                    <p class="request-subtitle">
+                                                                      Datos adicionales
+                                                                    </p>
+                                                                    <div class="row">
+                                                                      <div class="col-12 request-fields">
+                                                                        @if (requestSelected.schoolNTeachers) {
+                                                                          <p
+                                                                            class="request-field"
+                                                                            >
+                                                                            <span class="request-field-label"
+                                                                              >Cantidad de docentes:</span
+                                                                              ><span>{{ requestSelected.schoolNTeachers }}</span>
+                                                                            </p>
+                                                                          }
+                                                                          @if (requestSelected.schoolNAdministrativeStaff) {
+                                                                            <p
+                                                                              class="request-field"
+                                                                              >
+                                                                              <span class="request-field-label"
+                                                                                >Cantidad de personal administrativo:</span
+                                                                                ><span>{{
+                                                                                requestSelected.schoolNAdministrativeStaff
+                                                                              }}</span>
+                                                                            </p>
+                                                                          }
+                                                                          @if (requestSelected.schoolNLaborStaff) {
+                                                                            <p
+                                                                              class="request-field"
+                                                                              >
+                                                                              <span class="request-field-label"
+                                                                                >Cantidad de personal obrero:</span
+                                                                                ><span>{{ requestSelected.schoolNLaborStaff }}</span>
+                                                                              </p>
+                                                                            }
+                                                                            @if (requestSelected.schoolNStudents) {
+                                                                              <p
+                                                                                class="request-field"
+                                                                                >
+                                                                                <span class="request-field-label"
+                                                                                  >Cantidad de estudiantes:</span
+                                                                                  ><span>{{ requestSelected.schoolNStudents }}</span>
+                                                                                </p>
+                                                                              }
+                                                                              @if (requestSelected.schoolNGrades) {
+                                                                                <p
+                                                                                  class="request-field"
+                                                                                  >
+                                                                                  <span class="request-field-label"
+                                                                                    >Cantidad de grados:</span
+                                                                                    ><span>{{ requestSelected.schoolNGrades }}</span>
+                                                                                  </p>
+                                                                                }
+                                                                                @if (requestSelected.schoolNSections) {
+                                                                                  <p
+                                                                                    class="request-field"
+                                                                                    >
+                                                                                    <span class="request-field-label"
+                                                                                      >Cantidad de secciones:</span
+                                                                                      ><span>{{ requestSelected.schoolNSections }}</span>
+                                                                                    </p>
+                                                                                  }
+                                                                                  @if (requestSelected.schoolShift) {
+                                                                                    <p
+                                                                                      class="request-field"
+                                                                                      >
+                                                                                      <span class="request-field-label"
+                                                                                        >Turno de clases:</span
+                                                                                        >
+                                                                                        @if (requestSelected.schoolShift === '1') {
+                                                                                          <span
+                                                                                            >Mañana</span
+                                                                                            >
+                                                                                          }
+                                                                                          @if (requestSelected.schoolShift === '2') {
+                                                                                            <span
+                                                                                              >Tarde</span
+                                                                                              >
+                                                                                            }
+                                                                                            @if (requestSelected.schoolShift === '3') {
+                                                                                              <span
+                                                                                                >Ambos</span
+                                                                                                >
+                                                                                              }
+                                                                                            </p>
+                                                                                          }
+                                                                                        </div>
+                                                                                      </div>
+                                                                                    </div>
+                                                                                  </div>
+                                                                                }
+                                                                              </div>
+                                                                            </div>
+                                                                          }
+                                                                        </div>
+                                                                      </div>
+                                                                    }
+                                                                    <!-- ============================================= -->
+                                                                    <!-- Info coordinator -->
+                                                                    <!-- ============================================= -->
+                                                                    @if (requestSelected.type === type.COORDINATOR.ORIGINAL) {
+                                                                      <div>
+                                                                        <div class="row">
+                                                                          <div class="col-12 form-group">
+                                                                            <p class="request-section-title">Datos personales</p>
+                                                                            <div class="row">
+                                                                              <div class="col-12 request-fields">
+                                                                                <p class="request-field">
+                                                                                  <span class="request-field-label">Nombre:</span
+                                                                                    ><span>{{ requestSelected.firstName }}</span>
+                                                                                  </p>
+                                                                                  <p class="request-field">
+                                                                                    <span class="request-field-label">Apellido:</span
+                                                                                      ><span>{{ requestSelected.lastName }}</span>
+                                                                                    </p>
+                                                                                    <p class="request-field">
+                                                                                      <span class="request-field-label">Teléfono:</span
+                                                                                        ><span>{{ requestSelected.phone }}</span>
+                                                                                      </p>
+                                                                                      <p class="request-field">
+                                                                                        <span class="request-field-label"
+                                                                                          >Teléfono de habitación:</span
+                                                                                          ><span>{{ requestSelected.homePhone }}</span>
+                                                                                        </p>
+                                                                                        <p class="request-field">
+                                                                                          <span class="request-field-label">Correo:</span
+                                                                                            ><span>{{ requestSelected.email }}</span>
+                                                                                          </p>
+                                                                                          <p class="request-field">
+                                                                                            <span class="request-field-label"
+                                                                                              >Documento de identidad:</span
+                                                                                              ><span
+                                                                                              >{{
+                                                                                              requestSelected.cardType === "1"
+                                                                                              ? "V"
+                                                                                              : requestSelected.cardType === "2"
+                                                                                              ? "J"
+                                                                                              : "E"
+                                                                                              }}-{{ requestSelected.cardId }}</span
+                                                                                              >
+                                                                                            </p>
+                                                                                            <p class="request-field">
+                                                                                              <span class="request-field-label"
+                                                                                                >Fecha de nacimiento:</span
+                                                                                                ><span>{{
+                                                                                                requestSelected.birthdate | date: "dd/MM/yyyy"
+                                                                                              }}</span>
+                                                                                            </p>
+                                                                                            <p class="request-field">
+                                                                                              <span class="request-field-label">Genero:</span>
+                                                                                              @if (requestSelected.gender === '1') {
+                                                                                                <span>Femenino</span>
+                                                                                              }
+                                                                                              @if (requestSelected.gender === '2') {
+                                                                                                <span
+                                                                                                  >Masculino</span
+                                                                                                  >
+                                                                                                }
+                                                                                              </p>
+                                                                                              @if (requestSelected.profession) {
+                                                                                                <p class="request-field">
+                                                                                                  <span class="request-field-label">Profesión:</span>
+                                                                                                  <span>{{ requestSelected.profession }}</span>
+                                                                                                </p>
+                                                                                              }
+                                                                                              @if (requestSelected.isReferred) {
+                                                                                                <p class="request-field">
+                                                                                                  <span class="request-field-label">Referidor:</span>
+                                                                                                  <span>{{ requestSelected.referredName }}</span>
+                                                                                                </p>
+                                                                                              }
+                                                                                            </div>
+                                                                                          </div>
+                                                                                        </div>
+                                                                                        <div class="col-12 form-group">
+                                                                                          <p class="request-section-title">Datos de dirección</p>
+                                                                                          <div class="row">
+                                                                                            <div class="col-12 request-fields">
+                                                                                              <p class="request-field">
+                                                                                                <span class="request-field-label">Estado:</span>
+                                                                                                <span>{{ requestSelected.addressState.name }}</span>
+                                                                                              </p>
+                                                                                              <p class="request-field">
+                                                                                                <span class="request-field-label">Municipio:</span>
+                                                                                                <span>{{ requestSelected.addressMunicipality.name }}</span>
+                                                                                              </p>
+                                                                                              @if (requestSelected.address) {
+                                                                                                <p class="request-field">
+                                                                                                  <span class="request-field-label">Dirección:</span>
+                                                                                                  <span>{{ requestSelected.address }}</span>
+                                                                                                </p>
+                                                                                              }
+                                                                                              <p class="request-field">
+                                                                                                <span class="request-field-label">Ciudad:</span>
+                                                                                                <span>{{ requestSelected.addressCity }}</span>
+                                                                                              </p>
+                                                                                              <p class="request-field">
+                                                                                                <span class="request-field-label"
+                                                                                                  >Casa / Edificio:</span
+                                                                                                  >
+                                                                                                  <span>{{ requestSelected.addressHome }}</span>
+                                                                                                </p>
+                                                                                              </div>
+                                                                                            </div>
+                                                                                          </div>
+                                                                                        </div>
+                                                                                      </div>
+                                                                                    }
+                                                                                    <!-- ============================================= -->
+                                                                                    <!-- Info school -->
+                                                                                    <!-- ============================================= -->
+                                                                                    @if (requestSelected.type === type.SCHOOL.ORIGINAL) {
+                                                                                      <div>
+                                                                                        <div class="row">
+                                                                                          <!-- Normal data -->
+                                                                                          <div class="col-12 form-group">
+                                                                                            <div>
+                                                                                              <p class="request-section-title">
+                                                                                                Datos de la escuela
+                                                                                              </p>
+                                                                                              <div class="row">
+                                                                                                <div class="col-12 request-fields">
+                                                                                                  @if (requestSelected.phone) {
+                                                                                                    <p class="request-field">
+                                                                                                      <span class="request-field-label">Teléfono:</span
+                                                                                                        ><span>{{ requestSelected.phone }}</span>
+                                                                                                      </p>
+                                                                                                    }
+                                                                                                    @if (requestSelected.code) {
+                                                                                                      <p class="request-field">
+                                                                                                        <span class="request-field-label"
+                                                                                                          >Código del plantel:</span
+                                                                                                          ><span>{{ requestSelected.code }}</span>
+                                                                                                        </p>
+                                                                                                      }
+                                                                                                      @if (requestSelected.schoolType) {
+                                                                                                        <p class="request-field">
+                                                                                                          <span class="request-field-label"
+                                                                                                            >Tipo de escuela:</span
+                                                                                                            >
+                                                                                                            @if (requestSelected.schoolType === '3') {
+                                                                                                              <span
+                                                                                                                >Municipal</span
+                                                                                                                >
+                                                                                                              }
+                                                                                                              @if (requestSelected.schoolType === '2') {
+                                                                                                                <span
+                                                                                                                  >Estadal</span
+                                                                                                                  >
+                                                                                                                }
+                                                                                                                @if (requestSelected.schoolType === '1') {
+                                                                                                                  <span
+                                                                                                                    >Nacional</span
+                                                                                                                    >
+                                                                                                                  }
+                                                                                                                </p>
+                                                                                                              }
+                                                                                                            </div>
+                                                                                                          </div>
+                                                                                                        </div>
+                                                                                                      </div>
+                                                                                                      <!-- address -->
+                                                                                                      <div class="col-12 form-group">
+                                                                                                        <div>
+                                                                                                          <p class="request-subtitle">
+                                                                                                            Datos de dirección
+                                                                                                          </p>
+                                                                                                          <div class="row">
+                                                                                                            <div class="col-12 request-fields">
+                                                                                                              @if (requestSelected.addressState.name) {
+                                                                                                                <p
+                                                                                                                  class="request-field"
+                                                                                                                  >
+                                                                                                                  <span class="request-field-label">Estado:</span>
+                                                                                                                  <span>{{ requestSelected.addressState.name }}</span>
+                                                                                                                </p>
+                                                                                                              }
+                                                                                                              @if (requestSelected.addressMunicipality.name) {
+                                                                                                                <p
+                                                                                                                  class="request-field"
+                                                                                                                  >
+                                                                                                                  <span class="request-field-label"
+                                                                                                                    >Municipio:</span
+                                                                                                                    >
+                                                                                                                    <span>{{
+                                                                                                                      requestSelected.addressMunicipality.name
+                                                                                                                    }}</span>
+                                                                                                                  </p>
+                                                                                                                }
+                                                                                                                @if (requestSelected.address) {
+                                                                                                                  <p class="request-field">
+                                                                                                                    <span class="request-field-label"
+                                                                                                                      >Dirección:</span
+                                                                                                                      >
+                                                                                                                      <span>{{ requestSelected.address }}</span>
+                                                                                                                    </p>
+                                                                                                                  }
+                                                                                                                  @if (requestSelected.addressCity) {
+                                                                                                                    <p class="request-field">
+                                                                                                                      <span class="request-field-label">Ciudad:</span>
+                                                                                                                      <span>{{ requestSelected.addressCity }}</span>
+                                                                                                                    </p>
+                                                                                                                  }
+                                                                                                                  @if (requestSelected.addressZoneType) {
+                                                                                                                    <p
+                                                                                                                      class="request-field"
+                                                                                                                      >
+                                                                                                                      <span class="request-field-label"
+                                                                                                                        >Tipo de zona:</span
+                                                                                                                        >
+                                                                                                                        <span>{{
+                                                                                                                          requestSelected.addressZoneType === "1"
+                                                                                                                          ? "Sector"
+                                                                                                                          : requestSelected.addressZoneType === "2"
+                                                                                                                          ? "Barrio"
+                                                                                                                          : "Caserio"
+                                                                                                                        }}</span>
+                                                                                                                      </p>
+                                                                                                                    }
+                                                                                                                    @if (requestSelected.addressZone) {
+                                                                                                                      <p class="request-field">
+                                                                                                                        <span class="request-field-label"
+                                                                                                                          >Dirección de la zona:</span
+                                                                                                                          >
+                                                                                                                          <span>{{ requestSelected.addressZone }}</span>
+                                                                                                                        </p>
+                                                                                                                      }
+                                                                                                                    </div>
+                                                                                                                  </div>
+                                                                                                                </div>
+                                                                                                              </div>
+                                                                                                              <!-- Principal data -->
+                                                                                                              <div class="col-12 form-group">
+                                                                                                                <div>
+                                                                                                                  <p class="request-subtitle">
+                                                                                                                    Datos del director
+                                                                                                                  </p>
+                                                                                                                  <div class="row">
+                                                                                                                    <div class="col-12 request-fields">
+                                                                                                                      @if (requestSelected.principalFirstName) {
+                                                                                                                        <p
+                                                                                                                          class="request-field"
+                                                                                                                          >
+                                                                                                                          <span class="request-field-label">Nombre:</span
+                                                                                                                            ><span>{{ requestSelected.principalFirstName }}</span>
+                                                                                                                          </p>
+                                                                                                                        }
+                                                                                                                        @if (requestSelected.principalLastName) {
+                                                                                                                          <p
+                                                                                                                            class="request-field"
+                                                                                                                            >
+                                                                                                                            <span class="request-field-label">Apellido:</span
+                                                                                                                              ><span>{{ requestSelected.principalLastName }}</span>
+                                                                                                                            </p>
+                                                                                                                          }
+                                                                                                                          @if (requestSelected.principalEmail) {
+                                                                                                                            <p
+                                                                                                                              class="request-field"
+                                                                                                                              >
+                                                                                                                              <span class="request-field-label">Correo:</span
+                                                                                                                                ><span>{{ requestSelected.principalEmail }}</span>
+                                                                                                                              </p>
+                                                                                                                            }
+                                                                                                                            @if (requestSelected.principalPhone) {
+                                                                                                                              <p
+                                                                                                                                class="request-field"
+                                                                                                                                >
+                                                                                                                                <span class="request-field-label">Teléfono:</span
+                                                                                                                                  ><span>{{ requestSelected.principalPhone }}</span>
+                                                                                                                                </p>
+                                                                                                                              }
+                                                                                                                            </div>
+                                                                                                                          </div>
+                                                                                                                        </div>
+                                                                                                                      </div>
+                                                                                                                      <!-- Sub Principal Data -->
+                                                                                                                      @if (
+                                                                                                                        requestSelected.subPrincipalFirstName ||
+                                                                                                                        requestSelected.subPrincipalLastName ||
+                                                                                                                        requestSelected.subPrincipalEmail ||
+                                                                                                                        requestSelected.subPrincipalPhone
+                                                                                                                        ) {
+                                                                                                                        <div
+                                                                                                                          class="col-12 form-group"
+                                                                                                                          >
+                                                                                                                          <div>
+                                                                                                                            <p class="request-subtitle">
+                                                                                                                              Datos del subdirector
+                                                                                                                            </p>
+                                                                                                                            <div class="row">
+                                                                                                                              <div class="col-12 request-fields">
+                                                                                                                                @if (requestSelected.subPrincipalFirstName) {
+                                                                                                                                  <p
+                                                                                                                                    class="request-field"
+                                                                                                                                    >
+                                                                                                                                    <span class="request-field-label">Nombre:</span
+                                                                                                                                      ><span>{{ requestSelected.subPrincipalFirstName }}</span>
+                                                                                                                                    </p>
+                                                                                                                                  }
+                                                                                                                                  @if (requestSelected.subPrincipalLastName) {
+                                                                                                                                    <p
+                                                                                                                                      class="request-field"
+                                                                                                                                      >
+                                                                                                                                      <span class="request-field-label">Apellido:</span
+                                                                                                                                        ><span>{{ requestSelected.subPrincipalLastName }}</span>
+                                                                                                                                      </p>
+                                                                                                                                    }
+                                                                                                                                    @if (requestSelected.subPrincipalEmail) {
+                                                                                                                                      <p
+                                                                                                                                        class="request-field"
+                                                                                                                                        >
+                                                                                                                                        <span class="request-field-label">Correo:</span
+                                                                                                                                          ><span>{{ requestSelected.subPrincipalEmail }}</span>
+                                                                                                                                        </p>
+                                                                                                                                      }
+                                                                                                                                      @if (requestSelected.subPrincipalPhone) {
+                                                                                                                                        <p
+                                                                                                                                          class="request-field"
+                                                                                                                                          >
+                                                                                                                                          <span class="request-field-label">Teléfono:</span
+                                                                                                                                            ><span>{{ requestSelected.subPrincipalPhone }}</span>
+                                                                                                                                          </p>
+                                                                                                                                        }
+                                                                                                                                      </div>
+                                                                                                                                    </div>
+                                                                                                                                  </div>
+                                                                                                                                </div>
+                                                                                                                              }
+                                                                                                                              <!-- Additional data -->
+                                                                                                                              @if (
+                                                                                                                                requestSelected.schoolShift ||
+                                                                                                                                requestSelected.nTeachers ||
+                                                                                                                                requestSelected.nAdministrativeStaff ||
+                                                                                                                                requestSelected.nLaborStaff ||
+                                                                                                                                requestSelected.nStudents ||
+                                                                                                                                requestSelected.nGrades ||
+                                                                                                                                requestSelected.nSections
+                                                                                                                                ) {
+                                                                                                                                <div
+                                                                                                                                  class="col-12 form-group"
+                                                                                                                                  >
+                                                                                                                                  <div>
+                                                                                                                                    <p class="request-subtitle">Datos adicionales</p>
+                                                                                                                                    <div class="row">
+                                                                                                                                      <div class="col-12 request-fields">
+                                                                                                                                        @if (requestSelected.nTeachers) {
+                                                                                                                                          <p class="request-field">
+                                                                                                                                            <span class="request-field-label"
+                                                                                                                                              >Cantidad de docentes:</span
+                                                                                                                                              ><span>{{ requestSelected.nTeachers }}</span>
+                                                                                                                                            </p>
+                                                                                                                                          }
+                                                                                                                                          @if (requestSelected.nAdministrativeStaff) {
+                                                                                                                                            <p
+                                                                                                                                              class="request-field"
+                                                                                                                                              >
+                                                                                                                                              <span class="request-field-label"
+                                                                                                                                                >Cantidad de personal administrativo:</span
+                                                                                                                                                ><span>{{ requestSelected.nAdministrativeStaff }}</span>
+                                                                                                                                              </p>
+                                                                                                                                            }
+                                                                                                                                            @if (requestSelected.nLaborStaff) {
+                                                                                                                                              <p class="request-field">
+                                                                                                                                                <span class="request-field-label"
+                                                                                                                                                  >Cantidad de personal obrero:</span
+                                                                                                                                                  ><span>{{ requestSelected.nLaborStaff }}</span>
+                                                                                                                                                </p>
+                                                                                                                                              }
+                                                                                                                                              @if (requestSelected.nStudents) {
+                                                                                                                                                <p class="request-field">
+                                                                                                                                                  <span class="request-field-label"
+                                                                                                                                                    >Cantidad de estudiantes:</span
+                                                                                                                                                    ><span>{{ requestSelected.nStudents }}</span>
+                                                                                                                                                  </p>
+                                                                                                                                                }
+                                                                                                                                                @if (requestSelected.nGrades) {
+                                                                                                                                                  <p class="request-field">
+                                                                                                                                                    <span class="request-field-label"
+                                                                                                                                                      >Cantidad de grados:</span
+                                                                                                                                                      ><span>{{ requestSelected.nGrades }}</span>
+                                                                                                                                                    </p>
+                                                                                                                                                  }
+                                                                                                                                                  @if (requestSelected.nSections) {
+                                                                                                                                                    <p class="request-field">
+                                                                                                                                                      <span class="request-field-label"
+                                                                                                                                                        >Cantidad de secciones:</span
+                                                                                                                                                        ><span>{{ requestSelected.nSections }}</span>
+                                                                                                                                                      </p>
+                                                                                                                                                    }
+                                                                                                                                                    @if (requestSelected.schoolShift) {
+                                                                                                                                                      <p class="request-field">
+                                                                                                                                                        <span class="request-field-label"
+                                                                                                                                                          >Turno de clases:</span
+                                                                                                                                                          >
+                                                                                                                                                          @if (requestSelected.schoolShift === '1') {
+                                                                                                                                                            <span
+                                                                                                                                                              >Mañana</span
+                                                                                                                                                              >
+                                                                                                                                                            }
+                                                                                                                                                            @if (requestSelected.schoolShift === '2') {
+                                                                                                                                                              <span
+                                                                                                                                                                >Tarde</span
+                                                                                                                                                                >
+                                                                                                                                                              }
+                                                                                                                                                              @if (requestSelected.schoolShift === '3') {
+                                                                                                                                                                <span
+                                                                                                                                                                  >Ambos</span
+                                                                                                                                                                  >
+                                                                                                                                                                }
+                                                                                                                                                              </p>
+                                                                                                                                                            }
+                                                                                                                                                          </div>
+                                                                                                                                                        </div>
+                                                                                                                                                      </div>
+                                                                                                                                                    </div>
+                                                                                                                                                  }
+                                                                                                                                                  <!-- Maps -->
+                                                                                                                                                  @if (requestSelected.coordinate) {
+                                                                                                                                                    <div class="col-12 form-group">
+                                                                                                                                                      <p class="request-section-title">Ubicación de la escuela</p>
+                                                                                                                                                      <div class="wrapper-agm-map">
+                                                                                                                                                        @if (mapsLoader.loaded$ | async) {
+                                                                                                                                                          <google-map
+                                                                                                                                                            height="100%"
+                                                                                                                                                            width="100%"
+                                                                                                                                                            [center]="{ lat: requestSelected.coordinate.latitude, lng: requestSelected.coordinate.longitude }"
+                                                                                                                                                            [zoom]="8"
+                                                                                                                                                            >
+                                                                                                                                                            <map-marker
+                                                                                                                                                              [position]="{ lat: requestSelected.coordinate.latitude, lng: requestSelected.coordinate.longitude }"
+                                                                                                                                                            ></map-marker>
+                                                                                                                                                          </google-map>
+                                                                                                                                                        }
+                                                                                                                                                      </div>
+                                                                                                                                                    </div>
+                                                                                                                                                  }
+                                                                                                                                                  <!-- Has sponsor -->
+                                                                                                                                                  @if (requestSelected.hasSponsor) {
+                                                                                                                                                    <div class="col-12 form-group">
+                                                                                                                                                      <p class="request-field">
+                                                                                                                                                        <span class="request-field-label">¿La escuela tiene padrino?</span>
+                                                                                                                                                        Sí
+                                                                                                                                                        @if (requestSelected.hasSponsorRegistered) {
+                                                                                                                                                          <span class="badge badge-success ml-2">Padrino Registrado</span>
+                                                                                                                                                        }
+                                                                                                                                                      </p>
+                                                                                                                                                    </div>
+                                                                                                                                                  }
+                                                                                                                                                  @if (requestSelected.hasSponsor) {
+                                                                                                                                                    <div class="col-12 form-group">
+                                                                                                                                                      <div class="row">
+                                                                                                                                                        <div class="col-12 form-group">
+                                                                                                                                                          <p class="request-section-title">
+                                                                                                                                                            Datos de la empresa
+                                                                                                                                                          </p>
+                                                                                                                                                          <div class="row">
+                                                                                                                                                            <div class="col-12 request-fields">
+                                                                                                                                                              @if (requestSelected.sponsorName) {
+                                                                                                                                                                <p class="request-field">
+                                                                                                                                                                  <span class="request-field-label">Nombre:</span
+                                                                                                                                                                    ><span>{{ requestSelected.sponsorName }}</span>
+                                                                                                                                                                  </p>
+                                                                                                                                                                }
+                                                                                                                                                                @if (requestSelected.sponsorCompanyPhone) {
+                                                                                                                                                                  <p class="request-field">
+                                                                                                                                                                    <span class="request-field-label"
+                                                                                                                                                                      >Teléfono:</span
+                                                                                                                                                                      ><span>{{ requestSelected.sponsorCompanyPhone }}</span>
+                                                                                                                                                                    </p>
+                                                                                                                                                                  }
+                                                                                                                                                                  @if (requestSelected.sponsorEmail) {
+                                                                                                                                                                    <p class="request-field">
+                                                                                                                                                                      <span class="request-field-label">Correo:</span
+                                                                                                                                                                        ><span>{{ requestSelected.sponsorEmail }}</span>
+                                                                                                                                                                      </p>
+                                                                                                                                                                    }
+                                                                                                                                                                    @if (requestSelected.sponsorRif) {
+                                                                                                                                                                      <p class="request-field">
+                                                                                                                                                                        <span class="request-field-label"
+                                                                                                                                                                          >Documento de identidad:</span
+                                                                                                                                                                          ><span>J-{{ requestSelected.sponsorRif }}</span>
+                                                                                                                                                                        </p>
+                                                                                                                                                                      }
+                                                                                                                                                                      @if (requestSelected.sponsorwebSite) {
+                                                                                                                                                                        <p
+                                                                                                                                                                          class="request-field"
+                                                                                                                                                                          >
+                                                                                                                                                                          <span class="request-field-label"
+                                                                                                                                                                            >Sitio web:</span
+                                                                                                                                                                            ><a [href]="requestSelected.sponsorwebSite">{{
+                                                                                                                                                                            requestSelected.sponsorWebSite
+                                                                                                                                                                          }}</a>
+                                                                                                                                                                        </p>
+                                                                                                                                                                      }
+                                                                                                                                                                      @if (requestSelected.sponsorCompanyType && requestSelected.sponsorCompanyType !== '0') {
+                                                                                                                                                                        <p
+                                                                                                                                                                          class="request-field"
+                                                                                                                                                                          >
+                                                                                                                                                                          <span class="request-field-label"
+                                                                                                                                                                            >Tipo de empresa:</span
+                                                                                                                                                                            ><span>{{
+                                                                                                                                                                            requestSelected.sponsorCompanyType === "1"
+                                                                                                                                                                            ? "Fabrica"
+                                                                                                                                                                            : requestSelected.sponsorCompanyType === "2"
+                                                                                                                                                                            ? "Tienda"
+                                                                                                                                                                            : requestSelected.sponsorCompanyType === "3"
+                                                                                                                                                                            ? "Negocio personal"
+                                                                                                                                                                            : requestSelected.sponsorCompanyType === "4"
+                                                                                                                                                                            ? "Hacienda"
+                                                                                                                                                                            : "Otro"
+                                                                                                                                                                          }}</span>
+                                                                                                                                                                        </p>
+                                                                                                                                                                      }
+                                                                                                                                                                      @if (requestSelected.sponsorCompanyType === '0') {
+                                                                                                                                                                        <p
+                                                                                                                                                                          class="request-field"
+                                                                                                                                                                          >
+                                                                                                                                                                          <span class="request-field-label"
+                                                                                                                                                                            >Otro tipo de empresa:</span
+                                                                                                                                                                            ><span>{{
+                                                                                                                                                                            requestSelected.sponsorCompanyOtherType
+                                                                                                                                                                          }}</span>
+                                                                                                                                                                        </p>
+                                                                                                                                                                      }
+                                                                                                                                                                    </div>
+                                                                                                                                                                  </div>
+                                                                                                                                                                </div>
+                                                                                                                                                                <div class="col-12 form-group">
+                                                                                                                                                                  <p class="request-subtitle">
+                                                                                                                                                                    Datos de la persona de contacto
+                                                                                                                                                                  </p>
+                                                                                                                                                                  <div class="row">
+                                                                                                                                                                    <div class="col-12 request-fields">
+                                                                                                                                                                      <p class="request-field">
+                                                                                                                                                                        <span class="request-field-label">Nombre:</span>
+                                                                                                                                                                        <span>{{
+                                                                                                                                                                          requestSelected.sponsorContactFirstName
+                                                                                                                                                                        }}</span>
+                                                                                                                                                                      </p>
+                                                                                                                                                                      <p class="request-field">
+                                                                                                                                                                        <span class="request-field-label"
+                                                                                                                                                                          >Apellido:</span
+                                                                                                                                                                          >
+                                                                                                                                                                          <span>{{
+                                                                                                                                                                            requestSelected.sponsorContactLastName
+                                                                                                                                                                          }}</span>
+                                                                                                                                                                        </p>
+                                                                                                                                                                        <p class="request-field">
+                                                                                                                                                                          <span class="request-field-label"
+                                                                                                                                                                            >Teléfono:</span
+                                                                                                                                                                            >
+                                                                                                                                                                            <span>{{ requestSelected.sponsorContactPhone }}</span>
+                                                                                                                                                                          </p>
+                                                                                                                                                                          <p class="request-field">
+                                                                                                                                                                            <span class="request-field-label">Correo:</span>
+                                                                                                                                                                            <span>{{ requestSelected.sponsorContactEmail }}</span>
+                                                                                                                                                                          </p>
+                                                                                                                                                                        </div>
+                                                                                                                                                                      </div>
+                                                                                                                                                                    </div>
+                                                                                                                                                                    <div class="col-12 form-group">
+                                                                                                                                                                      <p class="request-subtitle">
+                                                                                                                                                                        Datos de dirección
+                                                                                                                                                                      </p>
+                                                                                                                                                                      <div class="row">
+                                                                                                                                                                        <div class="col-12 request-fields">
+                                                                                                                                                                          @if (requestSelected.sponsorAddressState) {
+                                                                                                                                                                            <p
+                                                                                                                                                                              class="request-field"
+                                                                                                                                                                              >
+                                                                                                                                                                              <span class="request-field-label">Estado:</span>
+                                                                                                                                                                              <span>{{
+                                                                                                                                                                                requestSelected.sponsorAddressState.name
+                                                                                                                                                                              }}</span>
+                                                                                                                                                                            </p>
+                                                                                                                                                                          }
+                                                                                                                                                                          @if (requestSelected.sponsorAddressMunicipality) {
+                                                                                                                                                                            <p
+                                                                                                                                                                              class="request-field"
+                                                                                                                                                                              >
+                                                                                                                                                                              <span class="request-field-label"
+                                                                                                                                                                                >Municipio:</span
+                                                                                                                                                                                >
+                                                                                                                                                                                <span>{{
+                                                                                                                                                                                  requestSelected.sponsorAddressMunicipality.name
+                                                                                                                                                                                }}</span>
+                                                                                                                                                                              </p>
+                                                                                                                                                                            }
+                                                                                                                                                                            @if (requestSelected.sponsoraddress) {
+                                                                                                                                                                              <p
+                                                                                                                                                                                class="request-field"
+                                                                                                                                                                                >
+                                                                                                                                                                                <span class="request-field-label"
+                                                                                                                                                                                  >Dirección:</span
+                                                                                                                                                                                  >
+                                                                                                                                                                                  <span>{{ requestSelected.sponsoraddress }}</span>
+                                                                                                                                                                                </p>
+                                                                                                                                                                              }
+                                                                                                                                                                              @if (requestSelected.sponsorAddressCity) {
+                                                                                                                                                                                <p
+                                                                                                                                                                                  class="request-field"
+                                                                                                                                                                                  >
+                                                                                                                                                                                  <span class="request-field-label">Ciudad:</span>
+                                                                                                                                                                                  <span>{{ requestSelected.sponsorAddressCity }}</span>
+                                                                                                                                                                                </p>
+                                                                                                                                                                              }
+                                                                                                                                                                            </div>
+                                                                                                                                                                          </div>
+                                                                                                                                                                        </div>
+                                                                                                                                                                      </div>
+                                                                                                                                                                    </div>
+                                                                                                                                                                  }
+                                                                                                                                                                </div>
+                                                                                                                                                              </div>
+                                                                                                                                                            }
+                                                                                                                                                          </div>
+                                                                                                                                                          <!-- ============================================= -->
+                                                                                                                                                          <!-- Actions to approved -->
+                                                                                                                                                          <!-- ============================================= -->
+                                                                                                                                                          @if (requestSelected.status === '1' && canEdit) {
+                                                                                                                                                            <div class="col-12">
+                                                                                                                                                              <hr />
+                                                                                                                                                              @if (confirmAction) {
+                                                                                                                                                                <div>
+                                                                                                                                                                  <label class="label"> Acciones para la solicitud</label>
+                                                                                                                                                                  <select
+                                                                                                                                                                    [(ngModel)]="statusSelected"
+                                                                                                                                                                    (change)="statusSelected = $event.target.value"
+                                                                                                                                                                    class="form-control form-group"
+                                                                                                                                                                    >
+                                                                                                                                                                    <option value="2">Aceptar</option>
+                                                                                                                                                                    <option value="3">Rechazar</option>
+                                                                                                                                                                  </select>
+                                                                                                                                                                </div>
+                                                                                                                                                              }
+                                                                                                                                                              @if (!confirmAction) {
+                                                                                                                                                                <div>
+                                                                                                                                                                  <nb-alert status="info"
+                                                                                                                                                                    >Confirmar acción, al aprobar o rechazar esta solicitud no se podrá
+                                                                                                                                                                    cambiar de estatus.</nb-alert
+                                                                                                                                                                    >
+                                                                                                                                                                  </div>
+                                                                                                                                                                }
+                                                                                                                                                                <div class="w-100 text-right justify-content-end">
+                                                                                                                                                                  @if (showProgress) {
+                                                                                                                                                                    <app-progress></app-progress>
+                                                                                                                                                                  }
+                                                                                                                                                                  @if (confirmAction) {
+                                                                                                                                                                    <button
+                                                                                                                                                                      class="col-12 col-md-auto"
+                                                                                                                                                                      nbButton
+                                                                                                                                                                      status="primary"
+                                                                                                                                                                      (click)="confirmAction = false"
+                                                                                                                                                                      >
+                                                                                                                                                                      Proceder
+                                                                                                                                                                    </button>
+                                                                                                                                                                  }
+                                                                                                                                                                  <div class="row justify-content-end">
+                                                                                                                                                                    <div class="col-6 col-md-auto">
+                                                                                                                                                                      @if (!confirmAction) {
+                                                                                                                                                                        <button
+                                                                                                                                                                          (click)="onApprovedRequest()"
+                                                                                                                                                                          nbButton
+                                                                                                                                                                          fullWidth
+                                                                                                                                                                          status="danger"
+                                                                                                                                                                          [disabled]="showProgress"
+                                                                                                                                                                          >
+                                                                                                                                                                          Confirmar
+                                                                                                                                                                        </button>
+                                                                                                                                                                      }
+                                                                                                                                                                    </div>
+                                                                                                                                                                    <div class="col-6 col-md-auto">
+                                                                                                                                                                      @if (!confirmAction) {
+                                                                                                                                                                        <button
+                                                                                                                                                                          nbButton
+                                                                                                                                                                          outline
+                                                                                                                                                                          fullWidth
+                                                                                                                                                                          status="basic"
+                                                                                                                                                                          (click)="confirmAction = true"
+                                                                                                                                                                          >
+                                                                                                                                                                          Cancelar
+                                                                                                                                                                        </button>
+                                                                                                                                                                      }
+                                                                                                                                                                    </div>
+                                                                                                                                                                  </div>
+                                                                                                                                                                </div>
+                                                                                                                                                              </div>
+                                                                                                                                                            }
+                                                                                                                                                          </div>
+                                                                                                                                                        </div>
+                                                                                                                                                      </app-modal>
+                                                                                                                                                    }

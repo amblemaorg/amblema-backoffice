@@ -7,7 +7,7 @@
       status="basic"
       class="btn btn-outline-secondary col col-md-auto"
       [routerLink]="['routePath']"
-    >
+      >
       <nb-icon icon="arrow-back-outline"></nb-icon>
       Atrás
     </button>
@@ -34,45 +34,47 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let item of (role$ | async)?.permissions; let i = index">
-        <td>{{ item.entityName }}</td>
-
-        <td class="px-0">
-          <tr
-            *ngFor="let action of item.actions; let j = index"
-            class="d-flex border-b"
-          >
-            <div class="px-3 d-flex w-100 justify-content-between">
-            <span>{{ action.label }}</span>
-            <div class="custom-control custom-switch text-center">
-              <input
-                (change)="onChangeStatusAction( item, action );"
-                type="checkbox"
-                class="custom-control-input"
-                [id]="item.entityName+action.label+1"
-                [checked]="action.allowed"
-              />
-              <label class="custom-control-label" [for]="item.entityName+action.label+1"></label>
-            </div>
-            </div>
-          </tr>
-        </td>
-      </tr>
+      @for (item of (role$ | async)?.permissions; track item; let i = $index) {
+        <tr>
+          <td>{{ item.entityName }}</td>
+          <td class="px-0">
+            @for (action of item.actions; track action; let j = $index) {
+              <tr
+                class="d-flex border-b"
+                >
+                <div class="px-3 d-flex w-100 justify-content-between">
+                  <span>{{ action.label }}</span>
+                  <div class="custom-control custom-switch text-center">
+                    <input
+                      (change)="onChangeStatusAction( item, action );"
+                      type="checkbox"
+                      class="custom-control-input"
+                      [id]="item.entityName+action.label+1"
+                      [checked]="action.allowed"
+                      />
+                    <label class="custom-control-label" [for]="item.entityName+action.label+1"></label>
+                  </div>
+                </div>
+              </tr>
+            }
+          </td>
+        </tr>
+      }
     </tbody>
   </table>
-  <!-- 
+  <!--
   <div *ngFor="let item of (role$ | async)?.permissions">
-    
-    <div>
-        <p class="text-secondary font-weight-bold">{{ item.entityName }}</p>
 
-    <div class="table-responsive form-group">
+    <div>
+      <p class="text-secondary font-weight-bold">{{ item.entityName }}</p>
+
+      <div class="table-responsive form-group">
         <angular2-smart-table
           [source]="item.actions"
           [settings]="settings"
         ></angular2-smart-table>
       </div>
     </div>
- 
+
   </div> -->
 </div>

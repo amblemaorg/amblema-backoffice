@@ -8,29 +8,31 @@
         <h6>Filtro por Rango de Período Académico</h6>
       </div>
       <div class="col-12 col-lg-6 form-group">
-        
+
         <label class="label">- Inicio Período académico -</label>
-        <ng-select
-          *ngIf="datesInit"
-          [items]="datesInit"
-          bindLabel="name"
-          placeholder="- Inicio Período académico -"
-          (change)="onSelectInitDate($event)"
-          [(ngModel)]="dateInitSelected">
-        </ng-select>
+        @if (datesInit) {
+          <ng-select
+            [items]="datesInit"
+            bindLabel="name"
+            placeholder="- Inicio Período académico -"
+            (change)="onSelectInitDate($event)"
+            [(ngModel)]="dateInitSelected">
+          </ng-select>
+        }
       </div>
 
       <div class="col-12 col-lg-6 form-group">
 
         <label class="label">- Fin Período académico -</label>
-        <ng-select
-          *ngIf="datesEnd"
-          [items]="datesEnd"
-          bindLabel="name"
-          placeholder="- Fin Período académico -"
-          [(ngModel)]="dateEndSelected"
-        >
-        </ng-select>
+        @if (datesEnd) {
+          <ng-select
+            [items]="datesEnd"
+            bindLabel="name"
+            placeholder="- Fin Período académico -"
+            [(ngModel)]="dateEndSelected"
+            >
+          </ng-select>
+        }
       </div>
 
       <div class="col-12 text-right">
@@ -39,7 +41,7 @@
           nbButton
           class="col-12 col-lg-auto"
           (click)="onQueryGraph()"
-        >
+          >
           Consultar
         </button>
       </div>
@@ -51,25 +53,31 @@
     </div>
 
     <!-- Display graph -->
-    <div id="graphic" #graphic class="row justify-content-center" *ngIf="showGraph">
-      <div class="col-12 col-lg-9">
-        <app-quarterly-graph
-          [data]="data"
-          [title]="'Reporte de escuelas inscritas en períodos escolares'"
-          [legendy]="'Número de escuelas inscritas'"
-        ></app-quarterly-graph>
+    @if (showGraph) {
+      <div id="graphic" #graphic class="row justify-content-center">
+        <div class="col-12 col-lg-9">
+          <app-quarterly-graph
+            [data]="data"
+            [title]="'Reporte de escuelas inscritas en períodos escolares'"
+            [legendy]="'Número de escuelas inscritas'"
+          ></app-quarterly-graph>
+        </div>
       </div>
-    </div>
+    }
 
     <!-- Show message no graph -->
-    <div class="row" *ngIf="!showGraph">
-      <div class="col-12 text-center">
-        <h4>Seleccione los períodos para generar la gráfica</h4>
-        <nb-alert status="primary" [nbSpinner]="showProgress" *ngIf="showProgress" nbSpinnerStatus="control">
-            Cargando datos...
-        </nb-alert>
+    @if (!showGraph) {
+      <div class="row">
+        <div class="col-12 text-center">
+          <h4>Seleccione los períodos para generar la gráfica</h4>
+          @if (showProgress) {
+            <nb-alert status="primary" [nbSpinner]="showProgress" nbSpinnerStatus="control">
+              Cargando datos...
+            </nb-alert>
+          }
+        </div>
       </div>
-    </div>
+    }
   </nb-card-body>
   <nb-card-footer class="text-right">
     <button
@@ -79,8 +87,8 @@
       status="success"
       nbButton
       class="col-12 col-lg-auto"
-    >
-    
+      >
+
       Exportar <nb-icon icon="download-outline"></nb-icon>
     </button>
   </nb-card-footer>

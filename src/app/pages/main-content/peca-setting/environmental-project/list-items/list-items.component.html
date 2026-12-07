@@ -10,95 +10,101 @@
           [control]="control"
           [label]="title"
           [placeholder]="title"
-        >
+          >
         </app-input-custom>
       </div>
 
       <div class="col-12 col-md-auto m-inline-parcial mb-3 mb-lg-0 text-right">
-        <button
-          nbButton
-          fullWidth
-          status="primary"
-          style="padding-top: 0.6rem; padding-bottom: 0.6rem"
-          *ngIf="MODE_LIST === ACTION.CREATE"
-          [attr.disabled]="!control.value ? true : null"
-          (click)="addItem()"
-        >
-          <nb-icon icon="plus"></nb-icon>
-        </button>
-
-        <div class="btn-group" role="group" *ngIf="MODE_LIST === ACTION.EDIT">
+        @if (MODE_LIST === ACTION.CREATE) {
           <button
+            nbButton
             fullWidth
+            status="primary"
             style="padding-top: 0.6rem; padding-bottom: 0.6rem"
-            outline
-            nbButton
-            status="info"
-            type="button"
-            class="btn btn-outline-info"
-            (click)="confirmAction()"
-          >
-            Confirmar
+            [attr.disabled]="!control.value ? true : null"
+            (click)="addItem()"
+            >
+            <nb-icon icon="plus"></nb-icon>
           </button>
-          <button
-            nbButton
+        }
+
+        @if (MODE_LIST === ACTION.EDIT) {
+          <div class="btn-group" role="group">
+            <button
+              fullWidth
+              style="padding-top: 0.6rem; padding-bottom: 0.6rem"
+              outline
+              nbButton
+              status="info"
+              type="button"
+              class="btn btn-outline-info"
+              (click)="confirmAction()"
+              >
+              Confirmar
+            </button>
+            <button
+              nbButton
             style="
               padding-top: 0.6rem;
               padding-bottom: 0.6rem;
               border-bottom-left-radius: 0;
               border-top-left-radius: 0;
             "
-            outline
-            fullWidth
-            status="danger"
-            type="button"
-            class="btn btn-outline-danger"
+              outline
+              fullWidth
+              status="danger"
+              type="button"
+              class="btn btn-outline-danger"
             (click)="
               MODE_LIST = ACTION.CREATE; control.enable(); control.reset()
             "
-          >
-            Cancelar
-          </button>
-        </div>
+              >
+              Cancelar
+            </button>
+          </div>
+        }
       </div>
 
       <div class="col-12 form-group">
         <nb-list>
-          <nb-list-item
-            *ngFor="let item of list; let i = index"
-            class="d-flex w-100 justify-content-between border-left border-right"
-          >
-            <span *ngIf="item">{{ asAnObject ? item?.name : item }}</span>
-            <div class="btn-group" role="group" aria-label="Basic example">
-              <button
-                nbButton
-                status="info"
-                style="padding-top: 0.6rem; padding-bottom: 0.6rem"
-                outline
-                type="button"
-                class="btn btn-outline-info"
-                (click)="onEditItem(i)"
+          @for (item of list; track item; let i = $index) {
+            <nb-list-item
+              class="d-flex w-100 justify-content-between border-left border-right"
               >
-                <nb-icon icon="edit-outline"></nb-icon>
-              </button>
-              <button
-                nbButton
-                status="danger"
+              @if (item) {
+                <span>{{ asAnObject ? item?.name : item }}</span>
+              }
+              <div class="btn-group" role="group" aria-label="Basic example">
+                <button
+                  nbButton
+                  status="info"
+                  style="padding-top: 0.6rem; padding-bottom: 0.6rem"
+                  outline
+                  type="button"
+                  class="btn btn-outline-info"
+                  (click)="onEditItem(i)"
+                  >
+                  <nb-icon icon="edit-outline"></nb-icon>
+                </button>
+                <button
+                  nbButton
+                  status="danger"
                 style="
                   border-bottom-left-radius: 0;
                   border-top-left-radius: 0;
                   padding-top: 0.6rem;
                   padding-bottom: 0.6rem;
                 "
-                outline
-                type="button"
-                class="btn btn-outline-danger"
-                (click)="onDeleteItem(i)"
-              >
-                <nb-icon icon="trash-2-outline"></nb-icon>
-              </button>
-            </div>
-          </nb-list-item>
+                  outline
+                  type="button"
+                  class="btn btn-outline-danger"
+                  (click)="onDeleteItem(i)"
+                  >
+                  <nb-icon icon="trash-2-outline"></nb-icon>
+                </button>
+              </div>
+            </nb-list-item>
+          }
         </nb-list>
       </div>
     </div>

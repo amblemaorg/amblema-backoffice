@@ -10,9 +10,11 @@ import { AbstractReactive } from '../../form-components/abstract-reactive';
         [checked]="control.value"
         [id]="id"
         [name]="id">
-      <label *ngIf="label" style="padding-top: 2px;" class="custom-control-label font-weight-bold" [for]="id">{{label}}</label>
+      @if (label) {
+        <label style="padding-top: 2px;" class="custom-control-label font-weight-bold" [for]="id">{{label}}</label>
+      }
     </div>
-  `,
+    `,
     styles: [],
     standalone: false
 })

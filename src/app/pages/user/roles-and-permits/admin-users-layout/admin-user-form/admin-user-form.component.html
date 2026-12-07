@@ -1,95 +1,103 @@
 <app-modal [ID]='ID' [size]="'lg'" [title]="title" extra="true">
 
-    <!-- Main content -->
-    <form [formGroup]="form" (keydown.enter)="onSubmit()" content>
-        
-        <!-- Personal data -->
-        <div class="row">
-            <div class="col-12">
-                <p class="font-weight-bold text-info mb-0">Datos personales</p>
-                <hr>
-            </div>
-            <div class="col-12">
-                <div class="row">
-                    <div class="col-12 col-lg-6">
-                        <app-input-name [control]="form.get('firstName')" [submitted]="submitted"></app-input-name>
-                    </div>
-                    <div class="col-12 col-lg-6">
-                        <app-input-last-name [control]="form.get('lastName')" [submitted]="submitted">
-                        </app-input-last-name>
-                    </div>
-                </div>
+  <!-- Main content -->
+  <form [formGroup]="form" (keydown.enter)="onSubmit()" content>
 
-                <div class="row">
-                    <div class="col-12 col-lg-6">
-                        <app-input-position [control]="form.get('function')" [submitted]="submitted">
-                        </app-input-position>
-                        <app-select-role  
-                            (onselected)="onselected($event)"
-                            [control]="form.get('role')" 
-                            [submitted]="submitted"></app-select-role>
-                        <app-input-phone [control]="form.get('phone')" [submitted]="submitted"></app-input-phone>
-                    </div>
-                    <div class="col-12 col-lg-6">
-                        <app-form-document 
-                            [mode]="mode"
-                            [submitted]="submitted" 
-                            [control]="form.get('cardId')"
-                            [controlSelect]="form.get('cardType')"></app-form-document>
-                        <app-input-email [control]="form.get('email')" [submitted]="submitted"></app-input-email>
-                        <app-input-password  
-                            (keyup)="onPress()"
-                            [control]="form.get('password')" 
-                            [submitted]="submitted">
-                        </app-input-password>
-                    </div>
-                </div>
+    <!-- Personal data -->
+    <div class="row">
+      <div class="col-12">
+        <p class="font-weight-bold text-info mb-0">Datos personales</p>
+        <hr>
+        </div>
+        <div class="col-12">
+          <div class="row">
+            <div class="col-12 col-lg-6">
+              <app-input-name [control]="form.get('firstName')" [submitted]="submitted"></app-input-name>
             </div>
-        </div><!-- / End personal data -->
-
-        <!-- address data -->
-        <div class="row mt-3">
-            <div class="col-12">
-                <p class="font-weight-bold text-info mb-0">Dirección</p>
-                <hr>
+            <div class="col-12 col-lg-6">
+              <app-input-last-name [control]="form.get('lastName')" [submitted]="submitted">
+              </app-input-last-name>
             </div>
-            <div class="col-12">
+          </div>
 
-                    <app-form-local-address       
-                        [state]="form.get('addressState')"
-                        [municipality]="form.get('addressMunicipality')"
-                        [submitted]="submitted"
-                        [address]="form.get('address')" >
-                    </app-form-local-address>
-                </div>
+          <div class="row">
+            <div class="col-12 col-lg-6">
+              <app-input-position [control]="form.get('function')" [submitted]="submitted">
+              </app-input-position>
+              <app-select-role
+                (onselected)="onselected($event)"
+                [control]="form.get('role')"
+              [submitted]="submitted"></app-select-role>
+              <app-input-phone [control]="form.get('phone')" [submitted]="submitted"></app-input-phone>
+            </div>
+            <div class="col-12 col-lg-6">
+              <app-form-document
+                [mode]="mode"
+                [submitted]="submitted"
+                [control]="form.get('cardId')"
+              [controlSelect]="form.get('cardType')"></app-form-document>
+              <app-input-email [control]="form.get('email')" [submitted]="submitted"></app-input-email>
+              <app-input-password
+                (keyup)="onPress()"
+                [control]="form.get('password')"
+                [submitted]="submitted">
+              </app-input-password>
+            </div>
+          </div>
+        </div>
+      </div><!-- / End personal data -->
+
+      <!-- address data -->
+      <div class="row mt-3">
+        <div class="col-12">
+          <p class="font-weight-bold text-info mb-0">Dirección</p>
+          <hr>
+          </div>
+          <div class="col-12">
+
+            <app-form-local-address
+              [state]="form.get('addressState')"
+              [municipality]="form.get('addressMunicipality')"
+              [submitted]="submitted"
+              [address]="form.get('address')" >
+            </app-form-local-address>
+          </div>
         </div><!-- / End address data -->
 
         <div class="row form-group">
-            <div class="col-12">
-                <hr>
+          <div class="col-12">
+            <hr>
             </div>
             <div class="col-12 col-lg-6">
-                <app-select-status [control]="form.get('status')" [submitted]="submitted">
-                </app-select-status>
+              <app-select-status [control]="form.get('status')" [submitted]="submitted">
+              </app-select-status>
             </div>
-        </div>
+          </div>
 
-        <app-progress *ngIf="showProgress"></app-progress>
+          @if (showProgress) {
+            <app-progress></app-progress>
+          }
 
-    </form><!-- / End main content -->
+        </form><!-- / End main content -->
 
-    <!-- Footer content -->
-    <button nbButton
-        nbButton
-        [status]="MODE == ACTION.EDIT ? 'primary' : 'success'"
-        [attr.disabled]="showProgress ? true : null"
-        [nbSpinner]="showProgress" 
-        nbSpinnerStatus="success" 
-        button type="submit" 
-        (click)="onSubmit()" class="col-6 col-md-auto">
-            <span *ngIf="MODE == ACTION.CREATE && !showProgress">Guardar</span>
-            <span *ngIf="showProgress">Guardando...</span>
-            <span *ngIf="MODE == ACTION.EDIT && !showProgress">Editar</span>
-    </button>
+        <!-- Footer content -->
+        <button nbButton
+          nbButton
+          [status]="MODE == ACTION.EDIT ? 'primary' : 'success'"
+          [attr.disabled]="showProgress ? true : null"
+          [nbSpinner]="showProgress"
+          nbSpinnerStatus="success"
+          button type="submit"
+          (click)="onSubmit()" class="col-6 col-md-auto">
+          @if (MODE == ACTION.CREATE && !showProgress) {
+            <span>Guardar</span>
+          }
+          @if (showProgress) {
+            <span>Guardando...</span>
+          }
+          @if (MODE == ACTION.EDIT && !showProgress) {
+            <span>Editar</span>
+          }
+        </button>
 
-</app-modal>
+      </app-modal>

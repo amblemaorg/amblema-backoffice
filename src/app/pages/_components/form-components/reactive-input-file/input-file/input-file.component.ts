@@ -12,54 +12,66 @@ import { CustomToastrService } from 'src/app/services/helper/custom-toastr.servi
 @Component({
     selector: 'app-input-file',
     template: `
-    <div class="form-group" *ngIf="control">
-      <button
-        nbButton
-        [ngClass]="{ 'mb-3': !control.value && submitted }"
-        outline
-        status="info"
-        class="js-labelFile"
-      >
-        <input
-          type="file"
-          [name]="id"
-          [id]="id"
-          (change)="handleUpload($event.target.files)"
-          class="input-file"
-        />
-        <nb-icon icon="file-text-outline" class="mr-2"></nb-icon>
-        <span *ngIf="!control.value" class="js-fileName">Adjuntar archivo</span>
-        <span *ngIf="control.value" class="js-fileName"
-          >Archivo seleccionado...</span
-        >
-      </button>
-
-      <nb-alert outline="info" *ngIf="control.value" class="mt-3 d-flex align-items-center justify-content-between">
-        <div>
-          <a *ngIf="url" [href]="url" target="_blank">{{ nameFile }}</a>
-          <span *ngIf="!url">{{ nameFile }}</span>
-        </div>
+    @if (control) {
+      <div class="form-group">
         <button
-          type="button"
           nbButton
-          status="danger"
-          size="tiny"
-          class="ml-2"
-          (click)="clearFile()"
-        >
-          <nb-icon icon="trash-2-outline"></nb-icon> Eliminar
-        </button>
-      </nb-alert>
-
-      <app-reactive-validation
-        [patternMessage]="patternMsg"
-        [validationErrors]="validationErrors"
-      ></app-reactive-validation>
-      <nb-alert status="danger" *ngIf="control.errors && submitted" class="mt-3"
-        >Las extensiones validas son: pdf, docx y pptx
-      </nb-alert>
-    </div>
-  `,
+          [ngClass]="{ 'mb-3': !control.value && submitted }"
+          outline
+          status="info"
+          class="js-labelFile"
+          >
+          <input
+            type="file"
+            [name]="id"
+            [id]="id"
+            (change)="handleUpload($event.target.files)"
+            class="input-file"
+            />
+          <nb-icon icon="file-text-outline" class="mr-2"></nb-icon>
+          @if (!control.value) {
+            <span class="js-fileName">Adjuntar archivo</span>
+          }
+          @if (control.value) {
+            <span class="js-fileName"
+              >Archivo seleccionado...</span
+              >
+            }
+          </button>
+          @if (control.value) {
+            <nb-alert outline="info" class="mt-3 d-flex align-items-center justify-content-between">
+              <div>
+                @if (url) {
+                  <a [href]="url" target="_blank">{{ nameFile }}</a>
+                }
+                @if (!url) {
+                  <span>{{ nameFile }}</span>
+                }
+              </div>
+              <button
+                type="button"
+                nbButton
+                status="danger"
+                size="tiny"
+                class="ml-2"
+                (click)="clearFile()"
+                >
+                <nb-icon icon="trash-2-outline"></nb-icon> Eliminar
+              </button>
+            </nb-alert>
+          }
+          <app-reactive-validation
+            [patternMessage]="patternMsg"
+            [validationErrors]="validationErrors"
+          ></app-reactive-validation>
+          @if (control.errors && submitted) {
+            <nb-alert status="danger" class="mt-3"
+              >Las extensiones validas son: pdf, docx y pptx
+            </nb-alert>
+          }
+        </div>
+      }
+    `,
     styleUrls: ['./input-file.component.scss'],
     standalone: false
 })

@@ -34,187 +34,199 @@
           <span class="font-weight-bold">Coordinador: </span>
           <span>
             {{
-              (data$ | async)?.project.coordinator.name
-                ? (data$ | async)?.project.coordinator.name
-                : "Sin coordinador"
+            (data$ | async)?.project.coordinator.name
+            ? (data$ | async)?.project.coordinator.name
+            : "Sin coordinador"
             }}</span
-          >
-        </li>
-        <li>
-          <span class="font-weight-bold">Escuela: </span>
-          <span>
-            {{
+            >
+          </li>
+          <li>
+            <span class="font-weight-bold">Escuela: </span>
+            <span>
+              {{
               (data$ | async)?.project.school.name
-                ? (data$ | async)?.project.school.name
-                : "Sin escuela"
-            }}</span
-          >
-        </li>
-      </ul>
+              ? (data$ | async)?.project.school.name
+              : "Sin escuela"
+              }}</span
+              >
+            </li>
+          </ul>
 
-      <ul class="list-unstyled d-inline-block">
-        <li>
-          <span class="font-weight-bold">Padrino: </span>
-          <span>
-            {{
-              (data$ | async)?.project.sponsor.name
+          <ul class="list-unstyled d-inline-block">
+            <li>
+              <span class="font-weight-bold">Padrino: </span>
+              <span>
+                {{
+                (data$ | async)?.project.sponsor.name
                 ? (data$ | async)?.project.sponsor.name
                 : "Sin padrino"
-            }}</span
-          >
-        </li>
+                }}</span
+                >
+              </li>
 
-        <!-- Tag -->
-        <li>
-          <span class="font-weight-bold">Etiqueta</span>
-          <span>{{
-            (data$ | async)?.detail.stepTag === "1"
-              ? "General"
-              : (data$ | async)?.detail.stepTag === "2"
-              ? "Coordinador"
-              : (data$ | async)?.detail.stepTag === "3"
-              ? "Padrino"
-              : "Escuela"
-          }}</span>
-        </li>
-      </ul>
-    </div>
-    <div class="list-unstyled d-inline-block" *ngIf="(data$ | async)?.comments">
-      <li class="">
-        <p class="font-weight-bold">Comentario de rechazo:</p>
-        <p>
-          {{
-            (data$ | async)?.comments
-              ? (data$ | async)?.comments
-              : "Sin comentario"
-          }}
-        </p>
-      </li>
-    </div>
-  </div>
-  <hr />
-
-  <!-- Testimony -->
-  <div>
-    <p class="request-section-title">Testimonio</p>
-
-    <div class="position-relative" *ngIf="show">
-      <owl-carousel-o [options]="customOptions">
-        <ng-template
-          carouselSlide
-          *ngFor="let item of (data$ | async)?.detail.testimonials"
-        >
-          <div class="card">
-            <img
-              class="card-img-top"
-              [src]="item.image"
-              [alt]="item.firstName"
-            />
-            <div class="card-body">
-              <h6 class="card-title">
-                {{ item.firstName }} {{ item.lastName }}
-              </h6>
-              <div class="card-text" [innerHTML]="item.description"></div>
-            </div>
-            <ul class="list-group list-group-flush">
-              <li class="list-group-item">{{ item.position }}</li>
+              <!-- Tag -->
+              <li>
+                <span class="font-weight-bold">Etiqueta</span>
+                <span>{{
+                  (data$ | async)?.detail.stepTag === "1"
+                  ? "General"
+                  : (data$ | async)?.detail.stepTag === "2"
+                  ? "Coordinador"
+                  : (data$ | async)?.detail.stepTag === "3"
+                  ? "Padrino"
+                  : "Escuela"
+                }}</span>
+              </li>
             </ul>
           </div>
-        </ng-template>
-      </owl-carousel-o>
-    </div>
-  </div>
-
-  <!-- Actions -->
-  <div *ngIf="(data$ | async)?.status === '1' && canEdit">
-    <div>
-      <hr />
-      <div *ngIf="confirmAction">
-        <label class="label"> Acciones para la solicitud</label>
-        <select
-          [(ngModel)]="statusSelected"
-          (change)="statusSelected = $event.target.value"
-          class="form-control form-group"
-        >
-          <option value="2">Aceptar</option>
-          <option value="3">Rechazar</option>
-        </select>
-      </div>
-
-      <app-progress
-        *ngIf="showProgress"
-        (finish)="showProgress = false"
-      ></app-progress>
-
-      <div class="w-100 text-right justify-content-end">
-        <button
-          class="col-12 col-lg-auto"
-          nbButton
-          *ngIf="confirmAction"
-          status="primary"
-          (click)="confirmAction = false"
-        >
-          Proceder
-        </button>
-
-        <div *ngIf="!confirmAction">
-          <nb-alert status="info" class="text-left"
-            >Confirmar acción, al aprobar o rechazar esta solicitud no se podrá
-            cambiar de estatus.</nb-alert
-          >
-
-          <div *ngIf="statusSelected === '3'" class="text-left">
-            <label class="label">Comentario</label>
-            <textarea
-              fullWidth
-              class="form-group"
-              placeholder="Comentario"
-              rows="5"
-              [(ngModel)]="comment"
-              nbInput
-            ></textarea>
-          </div>
-
-          <div class="row justify-content-end">
-            <div class="col-6 col-lg-auto">
-              <button
-                (click)="onApprovedRequest()"
-                nbButton
-                fullWidth
-                *ngIf="!confirmAction"
-                status="danger"
-              >
-                Confirmar
-              </button>
+          @if ((data$ | async)?.comments) {
+            <div class="list-unstyled d-inline-block">
+              <li class="">
+                <p class="font-weight-bold">Comentario de rechazo:</p>
+                <p>
+                  {{
+                  (data$ | async)?.comments
+                  ? (data$ | async)?.comments
+                  : "Sin comentario"
+                  }}
+                </p>
+              </li>
             </div>
-            <div class="col-6 col-lg-auto">
-              <button
-                nbButton
-                outline
-                fullWidth
-                *ngIf="!confirmAction"
-                status="basic"
-                (click)="confirmAction = true"
-              >
-                Cancelar
-              </button>
-            </div>
-          </div>
+          }
         </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="modal-footer">
-  <button
-    aria-label="Close"
-    nbButton
-    outline
-    type="button"
-    status="basic"
-    (click)="bsModalRef.hide()"
-    class="col-12 col-lg-auto"
-  >
-    Cerrar
-  </button>
-</div>
+        <hr />
+
+        <!-- Testimony -->
+        <div>
+          <p class="request-section-title">Testimonio</p>
+
+          @if (show) {
+            <div class="position-relative">
+              <owl-carousel-o [options]="customOptions">
+                @for (item of (data$ | async)?.detail.testimonials; track item) {
+                  <ng-template
+                    carouselSlide
+                    >
+                    <div class="card">
+                      <img
+                        class="card-img-top"
+                        [src]="item.image"
+                        [alt]="item.firstName"
+                        />
+                      <div class="card-body">
+                        <h6 class="card-title">
+                          {{ item.firstName }} {{ item.lastName }}
+                        </h6>
+                        <div class="card-text" [innerHTML]="item.description"></div>
+                      </div>
+                      <ul class="list-group list-group-flush">
+                        <li class="list-group-item">{{ item.position }}</li>
+                      </ul>
+                    </div>
+                  </ng-template>
+                }
+              </owl-carousel-o>
+            </div>
+          }
+        </div>
+
+        <!-- Actions -->
+        @if ((data$ | async)?.status === '1' && canEdit) {
+          <div>
+            <div>
+              <hr />
+              @if (confirmAction) {
+                <div>
+                  <label class="label"> Acciones para la solicitud</label>
+                  <select
+                    [(ngModel)]="statusSelected"
+                    (change)="statusSelected = $event.target.value"
+                    class="form-control form-group"
+                    >
+                    <option value="2">Aceptar</option>
+                    <option value="3">Rechazar</option>
+                  </select>
+                </div>
+              }
+              @if (showProgress) {
+                <app-progress
+                  (finish)="showProgress = false"
+                ></app-progress>
+              }
+              <div class="w-100 text-right justify-content-end">
+                @if (confirmAction) {
+                  <button
+                    class="col-12 col-lg-auto"
+                    nbButton
+                    status="primary"
+                    (click)="confirmAction = false"
+                    >
+                    Proceder
+                  </button>
+                }
+                @if (!confirmAction) {
+                  <div>
+                    <nb-alert status="info" class="text-left"
+                      >Confirmar acción, al aprobar o rechazar esta solicitud no se podrá
+                      cambiar de estatus.</nb-alert
+                      >
+                      @if (statusSelected === '3') {
+                        <div class="text-left">
+                          <label class="label">Comentario</label>
+                          <textarea
+                            fullWidth
+                            class="form-group"
+                            placeholder="Comentario"
+                            rows="5"
+                            [(ngModel)]="comment"
+                            nbInput
+                          ></textarea>
+                        </div>
+                      }
+                      <div class="row justify-content-end">
+                        <div class="col-6 col-lg-auto">
+                          @if (!confirmAction) {
+                            <button
+                              (click)="onApprovedRequest()"
+                              nbButton
+                              fullWidth
+                              status="danger"
+                              >
+                              Confirmar
+                            </button>
+                          }
+                        </div>
+                        <div class="col-6 col-lg-auto">
+                          @if (!confirmAction) {
+                            <button
+                              nbButton
+                              outline
+                              fullWidth
+                              status="basic"
+                              (click)="confirmAction = true"
+                              >
+                              Cancelar
+                            </button>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="modal-footer">
+          <button
+            aria-label="Close"
+            nbButton
+            outline
+            type="button"
+            status="basic"
+            (click)="bsModalRef.hide()"
+            class="col-12 col-lg-auto"
+            >
+            Cerrar
+          </button>
+        </div>

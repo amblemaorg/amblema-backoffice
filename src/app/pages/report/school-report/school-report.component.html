@@ -10,14 +10,16 @@
           <div class="col-12 col-lg-6 form-group">
             <label class="label">Estatus: </label>
             <select [(ngModel)]="statusSelected" class="form-control">
-              <option *ngFor="let item of status" [value]="item.value">
-                {{ item.label }}
-              </option>
+              @for (item of status; track item) {
+                <option [value]="item.value">
+                  {{ item.label }}
+                </option>
+              }
             </select>
           </div>
           <div
             class="col-12 col-lg-6 form-group d-block d-lg-flex align-items-end justify-content-end"
-          >
+            >
             <button
               [nbSpinner]="disabledBtn"
               [attr.disabled]="!disabledBtn ? null : true"
@@ -25,7 +27,7 @@
               nbButton
               (click)="onGenerateReport()"
               status="success"
-            >
+              >
               Generar reporte PDF <nb-icon icon="download-outline"></nb-icon>
             </button>
             <button
@@ -35,7 +37,7 @@
               nbButton
               (click)="onGenerateReportExcel()"
               status="success"
-            >
+              >
               Generar reporte Excel<nb-icon icon="download-outline"></nb-icon>
             </button>
           </div>

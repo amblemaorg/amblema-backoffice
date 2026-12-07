@@ -2,17 +2,18 @@
 <label class="label">{{label}}</label>
 
 <div class="wrapper-agm-map">
-  <google-map
-    *ngIf="mapsAPILoader.loaded$ | async"
-    height="100%"
-    width="100%"
-    (mapClick)="mapClicked($event)"
-    [center]="{ lat: latitude, lng: longitude }"
-    [zoom]="zoom ?? 8">
-    <map-marker
-      [position]="{ lat: latitude, lng: longitude }"
-      [options]="{ draggable: true }"
-      (mapDragend)="markerDragEnd($event)"
-    ></map-marker>
-  </google-map>
+  @if (mapsAPILoader.loaded$ | async) {
+    <google-map
+      height="100%"
+      width="100%"
+      (mapClick)="mapClicked($event)"
+      [center]="{ lat: latitude, lng: longitude }"
+      [zoom]="zoom ?? 8">
+      <map-marker
+        [position]="{ lat: latitude, lng: longitude }"
+        [options]="{ draggable: true }"
+        (mapDragend)="markerDragEnd($event)"
+      ></map-marker>
+    </google-map>
+  }
 </div>

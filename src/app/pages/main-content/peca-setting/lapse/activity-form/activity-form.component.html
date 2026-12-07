@@ -4,221 +4,246 @@
     <!-- ######################################### -->
     <!-- Initial workshop form -->
     <!-- ######################################### -->
-    <form (ngSubmit)="onSubmitInitialWorkshop()" [formGroup]="formStandard" *ngIf="
-        id === this.DEVNAME_STANDARD.INITIAL_WORKSHOP &&
-        data.isStandard &&
-        formStandard
-      " class="row">
-      <div class="col-12" *ngIf="false">
-        <app-text-area-custom *ngIf="id === this.DEVNAME_STANDARD.INITIAL_WORKSHOP" [submitted]="false"
-          [control]="formStandard.get('teachersMeetingDescription')" [id]="data.id + 'teachersMeetingDescription'"
-          [label]="'Archivo de reunión de maestros(a)'" [placeholder]="'Archivo de reunión de maestros(a)'">
-        </app-text-area-custom>
-        <app-input-file *ngIf="id === this.DEVNAME_STANDARD.INITIAL_WORKSHOP" [id]="id + 'teachersMeetingFile'"
-          [submitted]="false" [control]="formStandard.get('teachersMeetingFile')">
-        </app-input-file>
-      </div>
-
-      <div class="col-12" *ngIf="false">
-        <app-text-area-custom [submitted]="false" [control]="formStandard.get('agreementDescription')"
-          [id]="data.id + 'agreementDescription'" [label]="'Acuerdo descripción'" [placeholder]="'Acuerdo descripción'">
-        </app-text-area-custom>
-        <app-input-file [id]="id + 'agreementFile'" [submitted]="false" [control]="formStandard.get('agreementFile')">
-        </app-input-file>
-      </div>
-
-      <div class="col-12" *ngIf="false">
-        <app-text-area-custom [submitted]="false" [control]="formStandard.get('planningMeetingDescription')"
-          [id]="data.id + 'planningMeetingDescription'" [label]="'Planificación de la reunión'"
-          [placeholder]="'Planificación de la reunión'">
-        </app-text-area-custom>
-        <app-input-file [id]="id + 'planningMeetingFile'" [submitted]="false"
-          [control]="formStandard.get('planningMeetingFile')">
-        </app-input-file>
-      </div>
-
-      <div class="col-12">
-        <app-text-area-custom [submitted]="false" [control]="formStandard.get('description')" [max]="300"
-          [label]="'Descripción web'" [placeholder]="'Descripción web'">
-        </app-text-area-custom>
-      </div>
-
-      <div class="col-12 form-group" *ngIf="showProgress">
-        <app-progress (finish)="showProgress = false"></app-progress>
-      </div>
-
-      <div class="col-12" *ngIf="canEdit">
-        <hr />
-        <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
-          nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
-          <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
-        </button>
-      </div>
-    </form>
+    @if (
+      id === this.DEVNAME_STANDARD.INITIAL_WORKSHOP &&
+      data.isStandard &&
+      formStandard
+      ) {
+      <form (ngSubmit)="onSubmitInitialWorkshop()" [formGroup]="formStandard" class="row">
+        @if (false) {
+          <div class="col-12">
+            @if (id === this.DEVNAME_STANDARD.INITIAL_WORKSHOP) {
+              <app-text-area-custom [submitted]="false"
+                [control]="formStandard.get('teachersMeetingDescription')" [id]="data.id + 'teachersMeetingDescription'"
+                [label]="'Archivo de reunión de maestros(a)'" [placeholder]="'Archivo de reunión de maestros(a)'">
+              </app-text-area-custom>
+            }
+            @if (id === this.DEVNAME_STANDARD.INITIAL_WORKSHOP) {
+              <app-input-file [id]="id + 'teachersMeetingFile'"
+                [submitted]="false" [control]="formStandard.get('teachersMeetingFile')">
+              </app-input-file>
+            }
+          </div>
+        }
+        @if (false) {
+          <div class="col-12">
+            <app-text-area-custom [submitted]="false" [control]="formStandard.get('agreementDescription')"
+              [id]="data.id + 'agreementDescription'" [label]="'Acuerdo descripción'" [placeholder]="'Acuerdo descripción'">
+            </app-text-area-custom>
+            <app-input-file [id]="id + 'agreementFile'" [submitted]="false" [control]="formStandard.get('agreementFile')">
+            </app-input-file>
+          </div>
+        }
+        @if (false) {
+          <div class="col-12">
+            <app-text-area-custom [submitted]="false" [control]="formStandard.get('planningMeetingDescription')"
+              [id]="data.id + 'planningMeetingDescription'" [label]="'Planificación de la reunión'"
+              [placeholder]="'Planificación de la reunión'">
+            </app-text-area-custom>
+            <app-input-file [id]="id + 'planningMeetingFile'" [submitted]="false"
+              [control]="formStandard.get('planningMeetingFile')">
+            </app-input-file>
+          </div>
+        }
+        <div class="col-12">
+          <app-text-area-custom [submitted]="false" [control]="formStandard.get('description')" [max]="300"
+            [label]="'Descripción web'" [placeholder]="'Descripción web'">
+          </app-text-area-custom>
+        </div>
+        @if (showProgress) {
+          <div class="col-12 form-group">
+            <app-progress (finish)="showProgress = false"></app-progress>
+          </div>
+        }
+        @if (canEdit) {
+          <div class="col-12">
+            <hr />
+            <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
+              nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
+              <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
+            </button>
+          </div>
+        }
+      </form>
+    }
 
     <!-- ######################################### -->
     <!-- Amble coins form -->
     <!-- ######################################### -->
-    <form (ngSubmit)="onSubmitAblemaCoins()" [formGroup]="formStandard" *ngIf="
-        id === this.DEVNAME_STANDARD.AMBLE_COINS &&
-        data.isStandard &&
-        formStandard
-      ">
-      <app-text-area-custom *ngIf="id === this.DEVNAME_STANDARD.AMBLE_COINS" [submitted]="false" [max]="730"
-        [control]="formStandard.get('teachersMeetingDescription')" [id]="data.id + 'teachersMeetingDescription'"
-        [label]="'Descripción de la reunión de maestras'" [placeholder]="'Descripción de la reunión de maestras'">
-      </app-text-area-custom>
-      <app-input-file *ngIf="id === this.DEVNAME_STANDARD.AMBLE_COINS" [id]="id + 'teachersMeetingFile'"
-        [submitted]="false" [control]="formStandard.get('teachersMeetingFile')">
-      </app-input-file>
-
-      <app-slider-standard [sliders]="sliders"></app-slider-standard>
-      <!-- <app-text-area-custom
+    @if (
+      id === this.DEVNAME_STANDARD.AMBLE_COINS &&
+      data.isStandard &&
+      formStandard
+      ) {
+      <form (ngSubmit)="onSubmitAblemaCoins()" [formGroup]="formStandard">
+        @if (id === this.DEVNAME_STANDARD.AMBLE_COINS) {
+          <app-text-area-custom [submitted]="false" [max]="730"
+            [control]="formStandard.get('teachersMeetingDescription')" [id]="data.id + 'teachersMeetingDescription'"
+            [label]="'Descripción de la reunión de maestras'" [placeholder]="'Descripción de la reunión de maestras'">
+          </app-text-area-custom>
+        }
+        @if (id === this.DEVNAME_STANDARD.AMBLE_COINS) {
+          <app-input-file [id]="id + 'teachersMeetingFile'"
+            [submitted]="false" [control]="formStandard.get('teachersMeetingFile')">
+          </app-input-file>
+        }
+        <app-slider-standard [sliders]="sliders"></app-slider-standard>
+        <!-- <app-text-area-custom
         *ngIf="id === this.DEVNAME_STANDARD.AMBLE_COINS"
         [submitted]="false"
         [control]="formStandard.get('piggyBankDescription')"
         [id]="data.id + 'piggyBankDescription'"
         [label]="'Descripción de la elaboración de la alcancía'"
         [placeholder]="'Descripción de la elaboración de la alcancía'"
-      >
+        >
       </app-text-area-custom> -->
-
-      <app-text-area-custom *ngIf="id === this.DEVNAME_STANDARD.AMBLE_COINS" [max]="300" [submitted]="false"
-        [control]="formStandard.get('description')" [label]="'Descripción web'" [placeholder]="'Descripción web'">
-      </app-text-area-custom>
-
-      <div class="col-12 form-group" *ngIf="showProgress">
-        <app-progress (finish)="showProgress = false"></app-progress>
-      </div>
-
-      <div class="col-12 px-0" *ngIf="canEdit">
-        <hr />
-
-        <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
-          nbSpinnerStatus="success" type="submit" class="col-12 col-md-auto">
-          <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
-        </button>
-      </div>
+      @if (id === this.DEVNAME_STANDARD.AMBLE_COINS) {
+        <app-text-area-custom [max]="300" [submitted]="false"
+          [control]="formStandard.get('description')" [label]="'Descripción web'" [placeholder]="'Descripción web'">
+        </app-text-area-custom>
+      }
+      @if (showProgress) {
+        <div class="col-12 form-group">
+          <app-progress (finish)="showProgress = false"></app-progress>
+        </div>
+      }
+      @if (canEdit) {
+        <div class="col-12 px-0">
+          <hr />
+          <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
+            nbSpinnerStatus="success" type="submit" class="col-12 col-md-auto">
+            <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
+          </button>
+        </div>
+      }
     </form>
+  }
 
-    <!-- ######################################### -->
-    <!-- Lapse Planning form -->
-    <!-- ######################################### -->
-    <form (ngSubmit)="onSubmitLapsePlanning()" [formGroup]="formStandard" *ngIf="
-        id === this.DEVNAME_STANDARD.LAPSE_PLANNING &&
-        data.isStandard &&
-        formStandard
-      ">
+  <!-- ######################################### -->
+  <!-- Lapse Planning form -->
+  <!-- ######################################### -->
+  @if (
+    id === this.DEVNAME_STANDARD.LAPSE_PLANNING &&
+    data.isStandard &&
+    formStandard
+    ) {
+    <form (ngSubmit)="onSubmitLapsePlanning()" [formGroup]="formStandard">
       <div class="col-12 col-md">
         <app-text-area-custom [submitted]="false" [max]="730"
           [control]="formStandard.get('proposalFundationDescription')" [id]="data.id + 'proposalFundationDescription'"
           [label]="'Propuesta de la Fundación'" [placeholder]="'Propuesta de la Fundación'">
         </app-text-area-custom>
-
         <app-input-file [id]="id + 'proposalFundationFile'" [submitted]="false"
           [control]="formStandard.get('proposalFundationFile')">
         </app-input-file>
-
         <app-text-area-custom [submitted]="false" [max]="730" [control]="formStandard.get('meetingDescription')"
           [id]="data.id + 'meetingDescription'" [label]="'Descripción de la reunión'"
           [placeholder]="'Descripción de la reunión'">
         </app-text-area-custom>
       </div>
-
-      <div class="col-12 form-group" *ngIf="showProgress">
-        <app-progress (finish)="showProgress = false"></app-progress>
-      </div>
-
-      <div class="col-12" *ngIf="canEdit">
-        <hr />
-
-        <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
-          nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
-          <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
-        </button>
-      </div>
+      @if (showProgress) {
+        <div class="col-12 form-group">
+          <app-progress (finish)="showProgress = false"></app-progress>
+        </div>
+      }
+      @if (canEdit) {
+        <div class="col-12">
+          <hr />
+          <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
+            nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
+            <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
+          </button>
+        </div>
+      }
     </form>
+  }
 
-    <!-- ######################################### -->
-    <!-- Anual preparation -->
-    <!-- ######################################### -->
-    <form (ngSubmit)="onSubmitAnualPreparation()" [formGroup]="formStandard" *ngIf="
-        id === this.DEVNAME_STANDARD.ANNUAL_PREPARATION &&
-        data.isStandard &&
-        formStandard
-      ">
+  <!-- ######################################### -->
+  <!-- Anual preparation -->
+  <!-- ######################################### -->
+  @if (
+    id === this.DEVNAME_STANDARD.ANNUAL_PREPARATION &&
+    data.isStandard &&
+    formStandard
+    ) {
+    <form (ngSubmit)="onSubmitAnualPreparation()" [formGroup]="formStandard">
       <div class="col-12 col-md">
         <app-text-area-custom [submitted]="false" [control]="formStandard.get('step1Description')"
           [id]="data.id + 'step1Description'" [label]="'Paso 1'" [placeholder]="'Paso 1'">
         </app-text-area-custom>
       </div>
-
       <div class="col-12 col-md">
         <app-text-area-custom [submitted]="false" [control]="formStandard.get('step2Description')"
           [id]="data.id + 'step2Description'" [label]="'Paso 2'" [placeholder]="'Paso 2'">
         </app-text-area-custom>
       </div>
-
       <div class="col-12 col-md">
         <app-text-area-custom [submitted]="false" [control]="formStandard.get('step3Description')"
           [id]="data.id + 'step3Description'" [label]="'Paso 3'" [placeholder]="'Paso 3'">
         </app-text-area-custom>
       </div>
-
       <div class="col-12 col-md">
         <app-text-area-custom [submitted]="false" [control]="formStandard.get('step4Description')"
           [id]="data.id + 'step4Description'" [label]="'Paso 4'" [placeholder]="'Paso 4'">
         </app-text-area-custom>
       </div>
-
-      <div class="col-12 form-group" *ngIf="showProgress">
-        <app-progress (finish)="showProgress = false"></app-progress>
-      </div>
-
-      <div class="col-12" *ngIf="canEdit">
-        <hr />
-        <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
-          nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
-          <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
-        </button>
-      </div>
+      @if (showProgress) {
+        <div class="col-12 form-group">
+          <app-progress (finish)="showProgress = false"></app-progress>
+        </div>
+      }
+      @if (canEdit) {
+        <div class="col-12">
+          <hr />
+          <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
+            nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
+            <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
+          </button>
+        </div>
+      }
     </form>
+  }
 
-    <!-- ######################################### -->
-    <!-- Anual convention -->
-    <!-- ######################################### -->
-    <form (ngSubmit)="onSubmitAnualConvention()" [formGroup]="formStandard" *ngIf="
-        id === this.DEVNAME_STANDARD.ANNUAL_CONVENTION &&
-        data.isStandard &&
-        formStandard
-      ">
-      <div class="col-12" *ngIf="data">
-        <nb-alert status="info" class="form-group py-2" *ngIf="checklist.length === 0">
-          Recuerda registrar por lo menos un elemento en la lista
-        </nb-alert>
-
-        <!-- Dynamic list -->
-        <div class="row">
-          <div class="col-12 form-group">
-            <div class="row">
-              <div class="col">
-                <app-input-custom [id]="'checklist'" [label]="'Opciones'" [max]="196" [control]="form.get('checklist')"
-                  [placeholder]="'Opciones'" [submitted]="submitted">
-                </app-input-custom>
-              </div>
-              <div class="col-auto">
-                <button nbButton status="primary" style="padding-top: 0.6rem; padding-bottom: 0.6rem"
-                  *ngIf="MODE_LIST === ACTION.CREATE" [attr.disabled]="
+  <!-- ######################################### -->
+  <!-- Anual convention -->
+  <!-- ######################################### -->
+  @if (
+    id === this.DEVNAME_STANDARD.ANNUAL_CONVENTION &&
+    data.isStandard &&
+    formStandard
+    ) {
+    <form (ngSubmit)="onSubmitAnualConvention()" [formGroup]="formStandard">
+      @if (data) {
+        <div class="col-12">
+          @if (checklist.length === 0) {
+            <nb-alert status="info" class="form-group py-2">
+              Recuerda registrar por lo menos un elemento en la lista
+            </nb-alert>
+          }
+          <!-- Dynamic list -->
+          <div class="row">
+            <div class="col-12 form-group">
+              <div class="row">
+                <div class="col">
+                  <app-input-custom [id]="'checklist'" [label]="'Opciones'" [max]="196" [control]="form.get('checklist')"
+                    [placeholder]="'Opciones'" [submitted]="submitted">
+                  </app-input-custom>
+                </div>
+                <div class="col-auto">
+                  @if (MODE_LIST === ACTION.CREATE) {
+                    <button nbButton status="primary" style="padding-top: 0.6rem; padding-bottom: 0.6rem"
+                  [attr.disabled]="
                     !form.controls['checklist'].value ? true : null
                   " (click)="addObjective()" class="btn btn-outline-info m-inline-form">
-                  <nb-icon icon="plus"></nb-icon>
-                </button>
-
-                <div class="btn-group m-inline-parcial" role="group" *ngIf="MODE_LIST === ACTION.EDIT">
-                  <button style="padding-top: 0.6rem; padding-bottom: 0.6rem" outline nbButton status="info"
-                    type="button" class="btn btn-outline-info" (click)="confirmAction()">
-                    Confirmar
-                  </button>
+                      <nb-icon icon="plus"></nb-icon>
+                    </button>
+                  }
+                  @if (MODE_LIST === ACTION.EDIT) {
+                    <div class="btn-group m-inline-parcial" role="group">
+                      <button style="padding-top: 0.6rem; padding-bottom: 0.6rem" outline nbButton status="info"
+                        type="button" class="btn btn-outline-info" (click)="confirmAction()">
+                        Confirmar
+                      </button>
                   <button nbButton style="
                       padding-top: 0.6rem;
                       padding-bottom: 0.6rem;
@@ -229,199 +254,211 @@
                       form.controls['checklist'].enable();
                       form.controls['checklist'].reset()
                     ">
-                    Cancelar
-                  </button>
+                        Cancelar
+                      </button>
+                    </div>
+                  }
                 </div>
               </div>
             </div>
-          </div>
-
-          <div class="col-12 form-group">
-            <nb-list>
-              <nb-list-item *ngFor="let item of checklist; let i = index" class="d-flex w-100 justify-content-between">
-                <span *ngIf="item.name">{{ item.name }}</span>
-
-                <div class="btn-group" role="group" aria-label="Basic example">
-                  <button nbButton status="info" style="padding-top: 0.6rem; padding-bottom: 0.6rem" outline
-                    type="button" class="btn btn-outline-info" (click)="onEditObjective(i)">
-                    <nb-icon icon="edit-outline"></nb-icon>
-                  </button>
+            <div class="col-12 form-group">
+              <nb-list>
+                @for (item of checklist; track item; let i = $index) {
+                  <nb-list-item class="d-flex w-100 justify-content-between">
+                    @if (item.name) {
+                      <span>{{ item.name }}</span>
+                    }
+                    <div class="btn-group" role="group" aria-label="Basic example">
+                      <button nbButton status="info" style="padding-top: 0.6rem; padding-bottom: 0.6rem" outline
+                        type="button" class="btn btn-outline-info" (click)="onEditObjective(i)">
+                        <nb-icon icon="edit-outline"></nb-icon>
+                      </button>
                   <button nbButton status="danger" style="
                       border-bottom-left-radius: 0;
                       border-top-left-radius: 0;
                       padding-top: 0.6rem;
                       padding-bottom: 0.6rem;
                     " outlinen type="button" class="btn btn-outline-danger" (click)="onDeleteObjectiveX(i)">
-                    <nb-icon icon="trash-2-outline"></nb-icon>
-                  </button>
-                </div>
-              </nb-list-item>
-            </nb-list>
+                        <nb-icon icon="trash-2-outline"></nb-icon>
+                      </button>
+                    </div>
+                  </nb-list-item>
+                }
+              </nb-list>
+            </div>
           </div>
-        </div>
-        <!-- / Dynamic list -->
-
-        <div class="row">
-          <div class="col-12">
-            <app-text-area-custom [submitted]="false" [max]="300" [control]="formStandard.get('description')"
-              [label]="'Descripción web'" [placeholder]="'Descripción web'">
-            </app-text-area-custom>
+          <!-- / Dynamic list -->
+          <div class="row">
+            <div class="col-12">
+              <app-text-area-custom [submitted]="false" [max]="300" [control]="formStandard.get('description')"
+                [label]="'Descripción web'" [placeholder]="'Descripción web'">
+              </app-text-area-custom>
+            </div>
           </div>
+          @if (canEdit) {
+            <div class="row">
+              <div class="col-12 form-group text-left">
+                <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
+                  nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
+                  <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
+                </button>
+              </div>
+            </div>
+          }
         </div>
-
-        <div class="row" *ngIf="canEdit">
-          <div class="col-12 form-group text-left">
-            <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
-              nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
-              <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
-            </button>
-          </div>
-        </div>
-      </div>
+      }
     </form>
+  }
 
-    <!-- ######################################### -->
-    <!-- Math Olympic -->
-    <!-- ######################################### -->
+  <!-- ######################################### -->
+  <!-- Math Olympic -->
+  <!-- ######################################### -->
 
-    <form (ngSubmit)="onSubmitMathOlympic()" [formGroup]="formStandard" *ngIf="
-        id === this.DEVNAME_STANDARD.MATH_OLYMPIC &&
-        data.isStandard &&
-        formStandard
-      ">
+  @if (
+    id === this.DEVNAME_STANDARD.MATH_OLYMPIC &&
+    data.isStandard &&
+    formStandard
+    ) {
+    <form (ngSubmit)="onSubmitMathOlympic()" [formGroup]="formStandard">
       <div class="col-12 col-md">
         <app-text-area-custom [submitted]="false" [max]="730" [control]="formStandard.get('description')"
           [id]="data.id + 'text'" [label]="'Descripción'" [placeholder]="data.name">
         </app-text-area-custom>
       </div>
-
       <div class="col-12">
         <app-datepicker [submitted]="false" [control]="formStandard.get('date')" [id]="'olympics-date'"
           [placeholder]="'Fecha de las olimpíadas'" [label]="'Fecha de las olimpíadas'"
-          [today]="false"></app-datepicker>
+        [today]="false"></app-datepicker>
       </div>
-
       <div class="col-12">
         <app-input-file [id]="data.id + 'file'" [submitted]="false" [control]="formStandard.get('file')">
         </app-input-file>
       </div>
-
       <div class="col-12">
         <app-text-area-custom [submitted]="false" [control]="formStandard.get('webDescription')" [max]="300"
           [label]="'Descripción web'" [placeholder]="'Descripción web'">
         </app-text-area-custom>
       </div>
-
-      <div class="col-12 form-group" *ngIf="showProgress">
-        <app-progress (finish)="showProgress = false"></app-progress>
-      </div>
-
+      @if (showProgress) {
+        <div class="col-12 form-group">
+          <app-progress (finish)="showProgress = false"></app-progress>
+        </div>
+      }
       <div class="col-12">
         <hr />
       </div>
-
-      <div class="col-12 form-group text-left" *ngIf="canEdit">
-        <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
-          nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
-          <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
-        </button>
-      </div>
+      @if (canEdit) {
+        <div class="col-12 form-group text-left">
+          <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
+            nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
+            <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
+          </button>
+        </div>
+      }
     </form>
+  }
 
-    <!-- ######################################### -->
-    <!-- Reading Olympic -->
-    <!-- ######################################### -->
-    
-    <form (ngSubmit)="onSubmitReadingOlympics()" [formGroup]="formStandard" *ngIf="
-        id === this.DEVNAME_STANDARD.READING_OLYMPICS &&
-        data.isStandard &&
-        formStandard
-      ">
+  <!-- ######################################### -->
+  <!-- Reading Olympic -->
+  <!-- ######################################### -->
+
+  @if (
+    id === this.DEVNAME_STANDARD.READING_OLYMPICS &&
+    data.isStandard &&
+    formStandard
+    ) {
+    <form (ngSubmit)="onSubmitReadingOlympics()" [formGroup]="formStandard">
       <div class="col-12 col-md">
         <app-text-area-custom [submitted]="false" [max]="730" [control]="formStandard.get('description')"
           [id]="data.id + 'text'" [label]="'Descripción'" [placeholder]="data.name">
         </app-text-area-custom>
       </div>
-
       <div class="col-12">
         <app-datepicker [submitted]="false" [control]="formStandard.get('date')" [id]="'olympics-date'"
           [placeholder]="'Fecha de las olimpíadas'" [label]="'Fecha de las olimpíadas'"
-          [today]="false"></app-datepicker>
+        [today]="false"></app-datepicker>
       </div>
-
       <div class="col-12">
         <app-input-file [id]="data.id + 'file'" [submitted]="false" [control]="formStandard.get('file')">
         </app-input-file>
       </div>
-
       <div class="col-12">
         <app-text-area-custom [submitted]="false" [control]="formStandard.get('webDescription')" [max]="300"
           [label]="'Descripción web'" [placeholder]="'Descripción web'">
         </app-text-area-custom>
       </div>
-
-      <div class="col-12 form-group" *ngIf="showProgress">
-        <app-progress (finish)="showProgress = false"></app-progress>
-      </div>
-
+      @if (showProgress) {
+        <div class="col-12 form-group">
+          <app-progress (finish)="showProgress = false"></app-progress>
+        </div>
+      }
       <div class="col-12">
         <hr />
       </div>
-
-      <div class="col-12 form-group text-left" *ngIf="canEdit">
-        <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
-          nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
-          <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
-        </button>
-      </div>
+      @if (canEdit) {
+        <div class="col-12 form-group text-left">
+          <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
+            nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
+            <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
+          </button>
+        </div>
+      }
     </form>
+  }
 
-    <!-- ########################## -->
+  <!-- ########################## -->
 
-    <form (ngSubmit)="onSubmitSpecialSpanActivity()" [formGroup]="formStandard" *ngIf="
-        id === this.DEVNAME_STANDARD.SPECIAL_SPAN_ACTIVITY &&
-        data.isStandard &&
-        formStandard
-      ">
+  @if (
+    id === this.DEVNAME_STANDARD.SPECIAL_SPAN_ACTIVITY &&
+    data.isStandard &&
+    formStandard
+    ) {
+    <form (ngSubmit)="onSubmitSpecialSpanActivity()" [formGroup]="formStandard">
       <div class="col-12">
         <app-text-area-custom [submitted]="false" [control]="formStandard.get('description')" [max]="300"
           [label]="'Descripción web'" [placeholder]="'Descripción web'">
         </app-text-area-custom>
       </div>
-
-      <div class="col-12 form-group" *ngIf="showProgress">
-        <app-progress (finish)="showProgress = false"></app-progress>
-      </div>
-
+      @if (showProgress) {
+        <div class="col-12 form-group">
+          <app-progress (finish)="showProgress = false"></app-progress>
+        </div>
+      }
       <div class="col-12">
         <hr />
       </div>
-
-      <div class="col-12 form-group text-left" *ngIf="canEdit">
-        <button nbButton [attr.disabled]="showProgress || formStandard.invalid ? true : null" [nbSpinner]="showProgress"
-          nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
-          <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
-        </button>
-      </div>
+      @if (canEdit) {
+        <div class="col-12 form-group text-left">
+          <button nbButton [attr.disabled]="showProgress || formStandard.invalid ? true : null" [nbSpinner]="showProgress"
+            nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
+            <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
+          </button>
+        </div>
+      }
     </form>
+  }
 
-    <!-- ######################### -->
+  <!-- ######################### -->
 
-    <!-- ######################################### -->
-    <!-- Generic activity -->
-    <!-- ######################################### -->
-    <form [formGroup]="form" (ngSubmit)="onSubmitGeneric()" class="row" *ngIf="!data.isStandard">
+  <!-- ######################################### -->
+  <!-- Generic activity -->
+  <!-- ######################################### -->
+  @if (!data.isStandard) {
+    <form [formGroup]="form" (ngSubmit)="onSubmitGeneric()" class="row">
       <div class="col-12 col-md">
-        <app-text-area-custom *ngIf="data.hasText" [submitted]="false" [control]="form.get('text')"
-          [id]="data.id + 'text'" [label]="'Descripción'" [placeholder]="data.name">
-        </app-text-area-custom>
+        @if (data.hasText) {
+          <app-text-area-custom [submitted]="false" [control]="form.get('text')"
+            [id]="data.id + 'text'" [label]="'Descripción'" [placeholder]="data.name">
+          </app-text-area-custom>
+        }
       </div>
       <div class="col-12">
-        <app-input-custom *ngIf="data.hasVideo" [id]="data.id + 'video'" [submitted]="false"
-          [control]="form.get('video')" [placeholder]="'URL del video'" [label]="'URL del video'">
-        </app-input-custom>
+        @if (data.hasVideo) {
+          <app-input-custom [id]="data.id + 'video'" [submitted]="false"
+            [control]="form.get('video')" [placeholder]="'URL del video'" [label]="'URL del video'">
+          </app-input-custom>
+        }
       </div>
-
       <div class="col-12">
         <label for="" class="label">Aprobación</label>
         <select disabled formControlName="approvalType" class="form-control form-group">
@@ -432,39 +469,43 @@
           <option value="2">Genera una solicitud de aprobación</option>
         </select>
       </div>
-
-      <div class="col-12" *ngIf="data.hasFile">
-        <app-input-file [id]="data.id + 'file'" [submitted]="false" [control]="form.get('file')">
-        </app-input-file>
-      </div>
-
-      <div class="col-12" *ngIf="data.hasChecklist">
-        <nb-alert status="info" class="form-group py-2" *ngIf="checklist.length === 0">
-          Recuerda registrar por lo menos un elemento en la lista
-        </nb-alert>
-
-        <!-- Dynamic list -->
-        <div class="row">
-          <div class="col-12 form-group">
-            <div class="row">
-              <div class="col">
-                <app-input-custom [id]="'checklist'" [label]="'Opciones'" [control]="form.get('checklist')"
-                  [placeholder]="'Opciones'" [submitted]="submitted">
-                </app-input-custom>
-              </div>
-              <div class="col-auto">
-                <button nbButton status="primary" style="padding-top: 0.6rem; padding-bottom: 0.6rem"
-                  *ngIf="MODE_LIST === ACTION.CREATE" [attr.disabled]="
+      @if (data.hasFile) {
+        <div class="col-12">
+          <app-input-file [id]="data.id + 'file'" [submitted]="false" [control]="form.get('file')">
+          </app-input-file>
+        </div>
+      }
+      @if (data.hasChecklist) {
+        <div class="col-12">
+          @if (checklist.length === 0) {
+            <nb-alert status="info" class="form-group py-2">
+              Recuerda registrar por lo menos un elemento en la lista
+            </nb-alert>
+          }
+          <!-- Dynamic list -->
+          <div class="row">
+            <div class="col-12 form-group">
+              <div class="row">
+                <div class="col">
+                  <app-input-custom [id]="'checklist'" [label]="'Opciones'" [control]="form.get('checklist')"
+                    [placeholder]="'Opciones'" [submitted]="submitted">
+                  </app-input-custom>
+                </div>
+                <div class="col-auto">
+                  @if (MODE_LIST === ACTION.CREATE) {
+                    <button nbButton status="primary" style="padding-top: 0.6rem; padding-bottom: 0.6rem"
+                  [attr.disabled]="
                     !form.controls['checklist'].value ? true : null
                   " (click)="addObjective()" class="btn btn-outline-info m-inline-form">
-                  <nb-icon icon="plus"></nb-icon>
-                </button>
-
-                <div class="btn-group m-inline-parcial" role="group" *ngIf="MODE_LIST === ACTION.EDIT">
-                  <button style="padding-top: 0.6rem; padding-bottom: 0.6rem" outline nbButton status="info"
-                    type="button" class="btn btn-outline-info" (click)="confirmAction()">
-                    Confirmar
-                  </button>
+                      <nb-icon icon="plus"></nb-icon>
+                    </button>
+                  }
+                  @if (MODE_LIST === ACTION.EDIT) {
+                    <div class="btn-group m-inline-parcial" role="group">
+                      <button style="padding-top: 0.6rem; padding-bottom: 0.6rem" outline nbButton status="info"
+                        type="button" class="btn btn-outline-info" (click)="confirmAction()">
+                        Confirmar
+                      </button>
                   <button nbButton style="
                       padding-top: 0.6rem;
                       padding-bottom: 0.6rem;
@@ -475,55 +516,63 @@
                       form.controls['checklist'].enable();
                       form.controls['checklist'].reset()
                     ">
-                    Cancelar
-                  </button>
+                        Cancelar
+                      </button>
+                    </div>
+                  }
                 </div>
               </div>
             </div>
-          </div>
-
-          <div class="col-12 form-group">
-            <nb-list>
-              <nb-list-item *ngFor="let item of checklist; let i = index" class="d-flex w-100 justify-content-between">
-                <span *ngIf="item.name">{{ item.name }}</span>
-
-                <div class="btn-group" role="group" aria-label="Basic example">
-                  <button nbButton status="info" style="padding-top: 0.6rem; padding-bottom: 0.6rem" outline
-                    type="button" class="btn btn-outline-info" (click)="onEditObjective(i)">
-                    <nb-icon icon="edit-outline"></nb-icon>
-                  </button>
+            <div class="col-12 form-group">
+              <nb-list>
+                @for (item of checklist; track item; let i = $index) {
+                  <nb-list-item class="d-flex w-100 justify-content-between">
+                    @if (item.name) {
+                      <span>{{ item.name }}</span>
+                    }
+                    <div class="btn-group" role="group" aria-label="Basic example">
+                      <button nbButton status="info" style="padding-top: 0.6rem; padding-bottom: 0.6rem" outline
+                        type="button" class="btn btn-outline-info" (click)="onEditObjective(i)">
+                        <nb-icon icon="edit-outline"></nb-icon>
+                      </button>
                   <button nbButton status="danger" style="
                       border-bottom-left-radius: 0;
                       border-top-left-radius: 0;
                       padding-top: 0.6rem;
                       padding-bottom: 0.6rem;
                     " outline type="button" class="btn btn-outline-danger" (click)="onDeleteObjectiveX(i)">
-                    <nb-icon icon="trash-2-outline"></nb-icon>
-                  </button>
-                </div>
-              </nb-list-item>
-            </nb-list>
+                        <nb-icon icon="trash-2-outline"></nb-icon>
+                      </button>
+                    </div>
+                  </nb-list-item>
+                }
+              </nb-list>
+            </div>
           </div>
+          <!-- / Dynamic list -->
         </div>
-        <!-- / Dynamic list -->
-      </div>
-
+      }
       <div class="col-12">
-        <app-text-area-custom *ngIf="!data.isStandard" [submitted]="false" [control]="form.get('description')"
-          [max]="300" [label]="'Descripción web'" [placeholder]="'Descripción web'">
-        </app-text-area-custom>
+        @if (!data.isStandard) {
+          <app-text-area-custom [submitted]="false" [control]="form.get('description')"
+            [max]="300" [label]="'Descripción web'" [placeholder]="'Descripción web'">
+          </app-text-area-custom>
+        }
       </div>
-
-      <div class="col-12 form-group" *ngIf="showProgress">
-        <app-progress (finish)="showProgress = false"></app-progress>
-      </div>
-
-      <div *ngIf="canEdit" class="col-12 form-group text-right">
-        <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
-          nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
-          <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
-        </button>
-      </div>
+      @if (showProgress) {
+        <div class="col-12 form-group">
+          <app-progress (finish)="showProgress = false"></app-progress>
+        </div>
+      }
+      @if (canEdit) {
+        <div class="col-12 form-group text-right">
+          <button nbButton [attr.disabled]="showProgress ? true : null" [nbSpinner]="showProgress"
+            nbSpinnerStatus="success" type="submit" class="col-6 col-md-auto">
+            <span>Guardar <nb-icon icon="edit-outline"></nb-icon></span>
+          </button>
+        </div>
+      }
     </form>
-  </nb-card-body>
+  }
+</nb-card-body>
 </nb-card>

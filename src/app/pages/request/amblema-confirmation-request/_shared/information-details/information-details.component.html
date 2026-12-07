@@ -6,135 +6,142 @@
         <p class="d-flex w-100">
           <span class="pl-0 font-weight-bold col-5"
             >Fecha de la solicitud:</span
-          >
-          <span>
-            {{ (data$ | async).createdAt | date: "dd/MM/yyyy" }}
-          </span>
-        </p>
-      </div>
-      <div class="col-12 col-md-6 col-lg-4">
-        <p class="d-flex w-100">
-          <span class="pl-0 font-weight-bold col-5"
-            >Fecha de actualización:</span
-          >
-          <span>
-            {{ (data$ | async).updatedAt | date: "dd/MM/yyyy" }}
-          </span>
-        </p>
-      </div>
-
-      <div class="col-12 col-md-6 col-lg-4">
-        <p class="d-flex w-100">
-          <span class="pl-0 font-weight-bold col-5">Código del proyecto:</span>
-          <span>
-            {{ (data$ | async).project.code }}
-          </span>
-        </p>
-      </div>
-
-      <div class="col-12 col-md-6 col-lg-4">
-        <p class="d-flex w-100">
-          <span class="pl-0 font-weight-bold col-5"
-            >Nombre del coordinador:</span
-          >
-          <span>
-            {{ (data$ | async).project.coordinator.name }}
-          </span>
-        </p>
-      </div>
-
-      <div class="col-12 col-md-6 col-lg-4">
-        <p class="d-flex w-100">
-          <span class="pl-0 font-weight-bold col-5">Nombre del padrino:</span>
-          <span>
-            {{ (data$ | async).project.sponsor.name }}
-          </span>
-        </p>
-      </div>
-
-      <div class="col-12 col-md-6 col-lg-4">
-        <p class="d-flex w-100">
-          <span class="pl-0 font-weight-bold col-5">Nombre del escuela:</span>
-          <span>
-            {{ (data$ | async).project.school.name }}
-          </span>
-        </p>
-      </div>
-
-      <div class="col-12">
-        <div *ngIf="(data$ | async)?.status === '1' && canEdit">
-          <hr />
-          <div *ngIf="confirmAction">
-            <label class="label"> Acciones para la solicitud</label>
-            <select
-              [(ngModel)]="statusSelected"
-              (change)="statusSelected = $event.target.value"
-              class="form-control form-group"
             >
-              <option value="2">Aceptar</option>
-              <option value="3">Rechazar</option>
-            </select>
+            <span>
+              {{ (data$ | async).createdAt | date: "dd/MM/yyyy" }}
+            </span>
+          </p>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p class="d-flex w-100">
+            <span class="pl-0 font-weight-bold col-5"
+              >Fecha de actualización:</span
+              >
+              <span>
+                {{ (data$ | async).updatedAt | date: "dd/MM/yyyy" }}
+              </span>
+            </p>
           </div>
 
-          <app-progress *ngIf="showProgress"></app-progress>
+          <div class="col-12 col-md-6 col-lg-4">
+            <p class="d-flex w-100">
+              <span class="pl-0 font-weight-bold col-5">Código del proyecto:</span>
+              <span>
+                {{ (data$ | async).project.code }}
+              </span>
+            </p>
+          </div>
 
-          <div class="w-100 text-right justify-content-end">
-            <button
-              class="col-12 col-md-auto"
-              nbButton
-              *ngIf="confirmAction"
-              status="primary"
-              (click)="confirmAction = false"
-            >
-              Proceder
-            </button>
+          <div class="col-12 col-md-6 col-lg-4">
+            <p class="d-flex w-100">
+              <span class="pl-0 font-weight-bold col-5"
+                >Nombre del coordinador:</span
+                >
+                <span>
+                  {{ (data$ | async).project.coordinator.name }}
+                </span>
+              </p>
+            </div>
 
-            <div *ngIf="!confirmAction">
-              <nb-alert status="info" class="text-left"
-                >Confirmar acción, al aprobar o rechazar esta solicitud no se
-                podrá cambiar de estatus.</nb-alert
-              >
+            <div class="col-12 col-md-6 col-lg-4">
+              <p class="d-flex w-100">
+                <span class="pl-0 font-weight-bold col-5">Nombre del padrino:</span>
+                <span>
+                  {{ (data$ | async).project.sponsor.name }}
+                </span>
+              </p>
+            </div>
 
-              <div class="row justify-content-end">
-                <div class="col-6 col-md-auto">
-                  <button
-                    (click)="onApprovedRequest()"
-                    nbButton
-                    fullWidth
-                    *ngIf="!confirmAction"
-                    status="danger"
-                  >
-                    Confirmar
-                  </button>
-                </div>
-                <div class="col-6 col-md-auto">
-                  <button
-                    nbButton
-                    outline
-                    fullWidth
-                    *ngIf="!confirmAction"
-                    status="basic"
-                    (click)="confirmAction = true"
-                  >
-                    Cancelar
-                  </button>
-                </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <p class="d-flex w-100">
+                <span class="pl-0 font-weight-bold col-5">Nombre del escuela:</span>
+                <span>
+                  {{ (data$ | async).project.school.name }}
+                </span>
+              </p>
+            </div>
+
+            <div class="col-12">
+              @if ((data$ | async)?.status === '1' && canEdit) {
+                <div>
+                  <hr />
+                  @if (confirmAction) {
+                    <div>
+                      <label class="label"> Acciones para la solicitud</label>
+                      <select
+                        [(ngModel)]="statusSelected"
+                        (change)="statusSelected = $event.target.value"
+                        class="form-control form-group"
+                        >
+                        <option value="2">Aceptar</option>
+                        <option value="3">Rechazar</option>
+                      </select>
+                    </div>
+                  }
+                  @if (showProgress) {
+                    <app-progress></app-progress>
+                  }
+                  <div class="w-100 text-right justify-content-end">
+                    @if (confirmAction) {
+                      <button
+                        class="col-12 col-md-auto"
+                        nbButton
+                        status="primary"
+                        (click)="confirmAction = false"
+                        >
+                        Proceder
+                      </button>
+                    }
+                    @if (!confirmAction) {
+                      <div>
+                        <nb-alert status="info" class="text-left"
+                          >Confirmar acción, al aprobar o rechazar esta solicitud no se
+                          podrá cambiar de estatus.</nb-alert
+                          >
+                          <div class="row justify-content-end">
+                            <div class="col-6 col-md-auto">
+                              @if (!confirmAction) {
+                                <button
+                                  (click)="onApprovedRequest()"
+                                  nbButton
+                                  fullWidth
+                                  status="danger"
+                                  >
+                                  Confirmar
+                                </button>
+                              }
+                            </div>
+                            <div class="col-6 col-md-auto">
+                              @if (!confirmAction) {
+                                <button
+                                  nbButton
+                                  outline
+                                  fullWidth
+                                  status="basic"
+                                  (click)="confirmAction = true"
+                                  >
+                                  Cancelar
+                                </button>
+                              }
+                            </div>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </nb-card-body>
-  <nb-card-footer class="text-right">
-    <button
-      nbButton
-      (click)="onClose()"
-      outline
-      status="basic"
-      class="col-12 col-lg-auto"
-    >
-      Cerrar
-    </button>
-  </nb-card-footer>
-</nb-card>
+          </nb-card-body>
+          <nb-card-footer class="text-right">
+            <button
+              nbButton
+              (click)="onClose()"
+              outline
+              status="basic"
+              class="col-12 col-lg-auto"
+              >
+              Cerrar
+            </button>
+          </nb-card-footer>
+        </nb-card>

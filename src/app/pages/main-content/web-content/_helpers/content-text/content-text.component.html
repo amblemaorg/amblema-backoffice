@@ -31,15 +31,15 @@
     [control]="form.get('mathText')"
   ></app-text-area-custom>
 </div>
-<ng-container *ngIf="aulaActiva">
-<hr />
-<p class="font-weight-bold">Aula Activa</p>
-<div class="form-group">
-  <app-text-area-custom
-    [submitted]="false"
-    class="form-group"
-    [max]="aulaActiva"
-    [control]="form.get('aulaActivaText')"
-  ></app-text-area-custom>
-</div>
-</ng-container>
+@if (aulaActiva) {
+  <hr />
+  <p class="font-weight-bold">Aula Activa</p>
+  <div class="form-group">
+    <app-text-area-custom
+      [submitted]="false"
+      class="form-group"
+      [max]="aulaActiva"
+      [control]="form.get('aulaActivaText')"
+    ></app-text-area-custom>
+  </div>
+}

@@ -9,35 +9,39 @@
       </div>
       <div class="col-12 col-md-6 col-lg-4">
         <label class="label">- Inicio Período académico -</label>
-        <ng-select
-          *ngIf="datesInit"
-          [items]="datesInit"
-          bindLabel="name"
-          placeholder="- Inicio Período académico -"
-          (change)="onSelectInitDate($event)"
-          [(ngModel)]="dateInitSelected"
-        >
-        </ng-select>
+        @if (datesInit) {
+          <ng-select
+            [items]="datesInit"
+            bindLabel="name"
+            placeholder="- Inicio Período académico -"
+            (change)="onSelectInitDate($event)"
+            [(ngModel)]="dateInitSelected"
+            >
+          </ng-select>
+        }
       </div>
 
       <div class="col-12 col-md-6 col-lg-4">
         <label class="label">- Fin Período académico -</label>
-        <ng-select
-          *ngIf="datesEnd"
-          [items]="datesEnd"
-          bindLabel="name"
-          placeholder="- Fin Período académico -"
-          [(ngModel)]="dateEndSelected"
-        >
-        </ng-select>
+        @if (datesEnd) {
+          <ng-select
+            [items]="datesEnd"
+            bindLabel="name"
+            placeholder="- Fin Período académico -"
+            [(ngModel)]="dateEndSelected"
+            >
+          </ng-select>
+        }
       </div>
 
       <div class="col-12 col-md-6 col-lg-4 form-group">
         <label class="label">Estatus</label>
         <select class="form-control form-group" [(ngModel)]="statusSelected">
-          <option [value]="item.value" *ngFor="let item of status">{{
-            item.label
-          }}</option>
+          @for (item of status; track item) {
+            <option [value]="item.value">{{
+              item.label
+            }}</option>
+          }
         </select>
       </div>
 
@@ -47,7 +51,7 @@
           nbButton
           class="col-12 col-lg-auto"
           (click)="onQueryGraph()"
-        >
+          >
           Consultar
         </button>
       </div>
@@ -59,35 +63,39 @@
     </div>
 
     <!-- Display graph -->
-    <div
-      id="graphic"
-      #graphic
-      class="row justify-content-center"
-      *ngIf="showGraph"
-    >
-      <div class="col-12 col-lg-9">
-        <app-quarterly-graph
-          [data]="data"
-          [title]="statusSelected === '1' ? 'Reporte de padrinos con proyectos' : 'Reporte de padrinos sin proyectos'"
-          [legendy]=" statusSelected === '1' ? 'Número de padrinos con proyectos' : 'Número de padrinos sin proyectos'"
-        ></app-quarterly-graph>
-      </div>
-    </div>
-    
-    <!-- Show message no graph -->
-    <div class="row" *ngIf="!showGraph">
-      <div class="col-12 text-center">
-        <h4>Seleccione los períodos para generar la gráfica</h4>
-        <nb-alert
-          status="primary"
-          [nbSpinner]="showProgress"
-          *ngIf="showProgress"
-          nbSpinnerStatus="control"
+    @if (showGraph) {
+      <div
+        id="graphic"
+        #graphic
+        class="row justify-content-center"
         >
-          Cargando datos...
-        </nb-alert>
+        <div class="col-12 col-lg-9">
+          <app-quarterly-graph
+            [data]="data"
+            [title]="statusSelected === '1' ? 'Reporte de padrinos con proyectos' : 'Reporte de padrinos sin proyectos'"
+            [legendy]=" statusSelected === '1' ? 'Número de padrinos con proyectos' : 'Número de padrinos sin proyectos'"
+          ></app-quarterly-graph>
+        </div>
       </div>
-    </div>
+    }
+
+    <!-- Show message no graph -->
+    @if (!showGraph) {
+      <div class="row">
+        <div class="col-12 text-center">
+          <h4>Seleccione los períodos para generar la gráfica</h4>
+          @if (showProgress) {
+            <nb-alert
+              status="primary"
+              [nbSpinner]="showProgress"
+              nbSpinnerStatus="control"
+              >
+              Cargando datos...
+            </nb-alert>
+          }
+        </div>
+      </div>
+    }
   </nb-card-body>
   <nb-card-footer class="text-right">
     <button
@@ -97,7 +105,7 @@
       status="success"
       nbButton
       class="col-12 col-lg-auto"
-    >
+      >
       Exportar <nb-icon icon="download-outline"></nb-icon>
     </button>
   </nb-card-footer>

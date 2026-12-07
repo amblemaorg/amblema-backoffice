@@ -7,18 +7,20 @@ import { Utility } from 'src/app/_helpers/utility';
     selector: 'app-select-status',
     template: `
         <div class="form-group">
-            <label for="controller-status" class="label">Estatus</label>
-            <select
-                name="controller-status"
-                id="controller-status"
-                class="form-control form-group"
-                [formControl]="control"
-                (change)="onChange($event.target.value)">
-                <option *ngFor="let item of status" [value]="item.value">{{ item.name }}</option>
-            </select>
-            <app-reactive-validation [validationErrors]="validationErrors"></app-reactive-validation>
+          <label for="controller-status" class="label">Estatus</label>
+          <select
+            name="controller-status"
+            id="controller-status"
+            class="form-control form-group"
+            [formControl]="control"
+            (change)="onChange($event.target.value)">
+            @for (item of status; track item) {
+              <option [value]="item.value">{{ item.name }}</option>
+            }
+          </select>
+          <app-reactive-validation [validationErrors]="validationErrors"></app-reactive-validation>
         </div>
-    `,
+        `,
     standalone: false
 })
 export class SelectStatusComponent extends AbstractReactiveSelect implements OnInit {

@@ -4,25 +4,29 @@ import { AbstractReactive } from '../abstract-reactive';
 @Component({
     selector: 'app-text-area-custom',
     template: `
-        <div *ngIf="show && control">
+        @if (show && control) {
+          <div>
             <label [for]='id' class="label">{{label}}</label>
             <textarea
-                [id]='id'
-                [name]='id'
-                nbInput
-                fullWidth
-                [attr.maxLength]="max ? max : null"
-                rows="5"
-                [formControl]="control"
+              [id]='id'
+              [name]='id'
+              nbInput
+              fullWidth
+              [attr.maxLength]="max ? max : null"
+              rows="5"
+              [formControl]="control"
                 [ngClass]="{ 'form-group' : max === null, 'is-valid' : control.valid && submitted,
                 'is-invalid' : control.invalid && submitted}"
-                [status]=" control.valid && submitted ? 'success' : control.invalid && submitted ? 'danger' : 'basic' "
-                [placeholder]="placeholder"></textarea>
-                <small *ngIf="max > 0" class="mt-2 d-block label text-right"> {{ length }} / {{ max }}</small>
+              [status]=" control.valid && submitted ? 'success' : control.invalid && submitted ? 'danger' : 'basic' "
+            [placeholder]="placeholder"></textarea>
+            @if (max > 0) {
+              <small class="mt-2 d-block label text-right"> {{ length }} / {{ max }}</small>
+            }
             <app-reactive-validation [patternMessage]='patternMsg'
             [validationErrors]="validationErrors"></app-reactive-validation>
-        </div>
-    `,
+          </div>
+        }
+        `,
     standalone: false
 })
 

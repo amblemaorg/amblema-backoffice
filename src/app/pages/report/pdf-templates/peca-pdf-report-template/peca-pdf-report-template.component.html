@@ -1,19 +1,18 @@
-<ng-container *ngFor="let th of table.th; index as idxTh">
+@for (th of table.th; track th; let idxTh = $index) {
   <table class="table" style="margin-top: 50px">
     <thead>
       <tr>
-        <ng-container *ngFor="let cell of th">
+        @for (cell of th; track cell) {
           <th [style]="getStyleCell()">
             {{ cell.text }}
           </th>
-        </ng-container>
+        }
       </tr>
     </thead>
-
     <tbody>
-      <ng-container *ngFor="let row of table.tbody[idxTh]; index as idxTbody">
+      @for (row of table.tbody[idxTh]; track row; let idxTbody = $index) {
         <tr>
-          <ng-container *ngFor="let cell of row; index as idxCell">
+          @for (cell of row; track cell; let idxCell = $index) {
             <td
               [style]="
                 getStyleCell('columnBody', {
@@ -22,12 +21,12 @@
                   cell: cell
                 })
               "
-            >
+              >
               {{ cell.text }}
             </td>
-          </ng-container>
+          }
         </tr>
-      </ng-container>
+      }
     </tbody>
   </table>
-</ng-container>
+}

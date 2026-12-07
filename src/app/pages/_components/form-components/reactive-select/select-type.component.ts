@@ -6,20 +6,22 @@ import { Validators } from '@angular/forms';
     selector: 'app-select-type',
     template: `
         <div class="form-group">
-            <label [for]="label" [hidden]="label == ''" class="label">{{label}}</label>
-            <select
-                name="type"
-                id="type"
-                class="form-control form-group"
-                [formControl]="control"
-                [attr.disabled]="off ? true : null"
-                (change)="onChange($event.target.value)">
-                <option *ngFor="let item of types" [value]="item.value">{{ item.value }}</option>
-            </select>
-            <app-reactive-validation [validationErrors]="validationErrors">
-            </app-reactive-validation>
+          <label [for]="label" [hidden]="label == ''" class="label">{{label}}</label>
+          <select
+            name="type"
+            id="type"
+            class="form-control form-group"
+            [formControl]="control"
+            [attr.disabled]="off ? true : null"
+            (change)="onChange($event.target.value)">
+            @for (item of types; track item) {
+              <option [value]="item.value">{{ item.value }}</option>
+            }
+          </select>
+          <app-reactive-validation [validationErrors]="validationErrors">
+          </app-reactive-validation>
         </div>
-    `,
+        `,
     standalone: false
 })
 export class SelectTypeComponent extends AbstractReactiveSelect implements OnInit {

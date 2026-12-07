@@ -95,7 +95,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   // Save
   onSaveWebHome() {
-    this.subscription = this.store.dispatch(new SetWebHome(this.form.value)).subscribe(response => {
+    this.subscription = this.store.dispatch(new SetWebHome(this.form.value)).subscribe((response: any) => {
       this.showProgress = true;
       this.subscription = this.webHomeService.setContentWebHome({ homePage: response.webhome }).subscribe((event: HttpEvent<any>) => {
 

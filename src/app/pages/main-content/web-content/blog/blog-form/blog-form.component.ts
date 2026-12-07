@@ -18,6 +18,7 @@ import { Store } from '@ngxs/store';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 import { Post } from 'src/app/_models/web/blog.model';
 import { Utility } from 'src/app/_helpers/utility';
+import { quillHtmlValueGetter } from 'src/app/_helpers/quill-value.helper';
 import { BlogService } from 'src/app/services/web-content/blog.service';
 import { SetPost, UpdatePost } from 'src/app/store/web-content/blog.action';
 import { HttpEvent, HttpEventType } from '@angular/common/http';
@@ -43,6 +44,7 @@ export class BlogFormComponent implements OnInit, OnChanges {
   oldPost: Post;
 
   maxEdit = 0;
+  readonly valueGetter = quillHtmlValueGetter;
   modules = {
     formula: true,
     toolbar: [

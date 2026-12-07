@@ -150,3 +150,19 @@ de `angular2-smart-table` 3 se corrigieron en el código, salvo dos de comportam
 aceptan: la primera fila ya no sale seleccionada al cargar, y pegar con el ratón no filtra
 ni se guarda en la edición en línea hasta pulsar una tecla. Tras la revisión final, el service
 worker cachea también `media/` (fuentes de Nebular que esbuild saca de `assets`).
+
+### Fase 5 — Angular 18.2, NGXS 18 y Quill 2 (HTML guardado por los editores)
+
+- **Payload:** `ngx-quill` 26 lee el valor con `quill.getSemanticHTML()`, que en Quill 2.0.3
+  escribe cada espacio como `&nbsp;` y la línea vacía como `<p></p>`. Los dos editores (blog y
+  `app-textarea-editor`) usan ahora un `valueGetter` común (`src/app/_helpers/quill-value.helper.ts`)
+  que devuelve espacios normales y `<p><br></p>`, como Quill 1. Las referencias
+  `blog-create-formatted` y `web-content-formatted` coinciden sin regenerarlas; el editor vacío
+  sigue guardando `null`.
+- **Payload (solo listas con sangría, no cubierto por el E2E):** las listas numeradas y con viñetas
+  salen igual que en Quill 1 (`<ol><li>…</li></ol>`, `<ul><li>…</li></ul>`), pero un elemento con
+  sangría ya no lleva `class="ql-indent-1"`: Quill 2 lo anida en una sublista. Quill 1:
+  `<ul><li>Punto a</li><li class="ql-indent-1">Punto anidado</li><li>Punto b</li></ul>`;
+  Quill 2: `<ul><li>Punto a<ul><li>Punto anidado</li></ul></li><li>Punto b</li></ul>`. Solo el
+  editor del blog ofrece listas y sangría. El HTML anidado es estándar; falta comprobar cómo lo
+  pinta la web pública.

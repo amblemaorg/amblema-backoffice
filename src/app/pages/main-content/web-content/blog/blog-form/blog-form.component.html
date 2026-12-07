@@ -40,6 +40,7 @@
         #editor
         (onContentChanged)="onContentChanged($event)"
         [modules]="modules"
+        [valueGetter]="valueGetter"
       ></quill-editor>
 
       <p class="mt-2 label"> {{ maxEdit }} / 15556 </p>

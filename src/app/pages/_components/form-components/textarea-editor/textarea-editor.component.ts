@@ -7,6 +7,7 @@ import {
 } from "@angular/core";
 import { AbstractControl, ValidatorFn, Validators } from "@angular/forms";
 import { QuillEditorComponent } from "ngx-quill";
+import { quillHtmlValueGetter } from "src/app/_helpers/quill-value.helper";
 import { StringHelper } from "src/app/_helpers/string.helper";
 import { AbstractReactive } from "../abstract-reactive";
 
@@ -40,6 +41,7 @@ export class TextareaEditorComponent
   @ViewChild("quillEditor") quillEditor: QuillEditorComponent;
 
   readonly modules = TEXTAREA_EDITOR_MODULES;
+  readonly valueGetter = quillHtmlValueGetter;
 
   length = 0;
   value = "";

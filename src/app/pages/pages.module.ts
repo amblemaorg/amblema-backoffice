@@ -6,7 +6,7 @@ import {
   NbTokenLocalStorage,
   NbAuthModule,
 } from "@nebular/auth";
-import { HttpClientModule } from "@angular/common/http";
+import { provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import {
   NbLayoutModule,
   NbSidebarModule,
@@ -54,82 +54,66 @@ import { GeneralEnrolledState } from "../store/_enrolled/enrolled.action";
 import { AddressState } from "../store/_address/address.action";
 import { ActivityStrategyState } from "../store/activity-strategy.action";
 import { SharedModule } from "./_components/shared/shared.module";
-@NgModule({
-  declarations: [PagesComponent, HeaderComponent],
-  imports: [
-    // -- NGXS --
-    NgxsModule.forFeature(
-      [
-        /* Auth */
-        RolesState,
-
-        /* Content web */
-        LearningState,
-        WebHomeState,
-        WebAboutState,
-        WebSponsorState,
-        WebCoordinatorState,
-        PostsState,
-
-        /* Users */
-        AdminUserState,
-        CoordinatorUserState,
-        SponsorUserState,
-        SchoolUserState,
-
-        /* PECA */
-        LapseActivityState,
-        ProjectState,
-        StepState,
-        EnvironmentalProjectState,
-
-        // -- Requests --
-        UserCreationRequestState,
-        ProjectRequestState,
-        RequestContentState,
-        ProjectValidationRequestState,
-        NotificationState,
-
-        // --Enrolled --
-        SchoolYearEnrolledState,
-        GeneralEnrolledState,
-
-        AddressState,
-        ActivityStrategyState,
-      ]
-    ),
-    // NgxsStoragePluginModule.forRoot({
-
-    // }),
-
-    RouterModule,
-    DashboardRoutingModule,
-    CommonModule,
-    SharedModule,
-
-    //Nb
-    NbListModule,
-    NbPopoverModule,
-    HttpClientModule,
-    NbLayoutModule,
-    NbSidebarModule.forRoot(),
-    NbAuthModule.forRoot({}),
-    NbCardModule,
-    NbIconModule,
-    NbActionsModule,
-    NbInputModule,
-    NbSelectModule,
-    NbUserModule,
-    NbMenuModule.forRoot(),
-    NbContextMenuModule,
-    NbBadgeModule,
-    NbToastrModule.forRoot(),
-  ],
-  exports: [NbIconModule],
-  providers: [
-    MenuSetUp,
-    CustomToastrService,
-    { provide: NbTokenStorage, useClass: NbTokenLocalStorage },
-  ],
-})
+@NgModule({ declarations: [PagesComponent, HeaderComponent],
+    exports: [NbIconModule], imports: [
+        // -- NGXS --
+        NgxsModule.forFeature([
+            /* Auth */
+            RolesState,
+            /* Content web */
+            LearningState,
+            WebHomeState,
+            WebAboutState,
+            WebSponsorState,
+            WebCoordinatorState,
+            PostsState,
+            /* Users */
+            AdminUserState,
+            CoordinatorUserState,
+            SponsorUserState,
+            SchoolUserState,
+            /* PECA */
+            LapseActivityState,
+            ProjectState,
+            StepState,
+            EnvironmentalProjectState,
+            // -- Requests --
+            UserCreationRequestState,
+            ProjectRequestState,
+            RequestContentState,
+            ProjectValidationRequestState,
+            NotificationState,
+            // --Enrolled --
+            SchoolYearEnrolledState,
+            GeneralEnrolledState,
+            AddressState,
+            ActivityStrategyState,
+        ]),
+        // NgxsStoragePluginModule.forRoot({
+        // }),
+        RouterModule,
+        DashboardRoutingModule,
+        CommonModule,
+        SharedModule,
+        //Nb
+        NbListModule,
+        NbPopoverModule,
+        NbLayoutModule,
+        NbSidebarModule.forRoot(),
+        NbAuthModule.forRoot({}),
+        NbCardModule,
+        NbIconModule,
+        NbActionsModule,
+        NbInputModule,
+        NbSelectModule,
+        NbUserModule,
+        NbMenuModule.forRoot(),
+        NbContextMenuModule,
+        NbBadgeModule,
+        NbToastrModule.forRoot()], providers: [
+        MenuSetUp,
+        CustomToastrService,
+        { provide: NbTokenStorage, useClass: NbTokenLocalStorage },
+        provideHttpClient(withInterceptorsFromDi()),
+    ] })
 export class PagesModule {}

@@ -14,7 +14,7 @@ import {
 import { NbEvaIconsModule } from "@nebular/eva-icons";
 import { AuthGuard } from "./_guards/auth.guard";
 import { NbAuthModule } from "@nebular/auth";
-import { HttpClientModule, HTTP_INTERCEPTORS } from "@angular/common/http";
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 
 import { Utility } from "./_helpers/utility";
 import { CustomToastrService } from "./services/helper/custom-toastr.service";
@@ -34,12 +34,9 @@ import { NgxsModule } from "@ngxs/store";
 
 registerLocaleData(localeVe, "es-VE");
 
-@NgModule({
-    declarations: [AppComponent],
-    imports: [
-        BrowserModule.withServerTransition({ appId: "serverApp" }),
+@NgModule({ declarations: [AppComponent],
+    bootstrap: [AppComponent], imports: [BrowserModule.withServerTransition({ appId: "serverApp" }),
         AppRoutingModule,
-        HttpClientModule,
         AuthModule,
         BrowserAnimationsModule,
         NbThemeModule.forRoot({ name: "default" }),
@@ -56,15 +53,18 @@ registerLocaleData(localeVe, "es-VE");
                 strictContentSecurityPolicy: true,
             },
             developmentMode: !environment.production,
+            // NGXS 18 flipped both defaults to false; keep the 3.8 behaviour.
+            selectorOptions: {
+                suppressErrors: true,
+                injectContainerState: true,
+            },
         }),
         DialogModule,
         ServiceWorkerModule.register("ngsw-worker.js", {
             enabled: environment.production,
         }),
         // PipesModule
-        PipesModule,
-    ],
-    providers: [
+        PipesModule], providers: [
         CustomToastrService,
         AuthGuard,
         ThemeService,
@@ -80,7 +80,6 @@ registerLocaleData(localeVe, "es-VE");
             useClass: AuthJWTInterceptor,
             multi: true,
         },
-    ],
-    bootstrap: [AppComponent]
-})
+        provideHttpClient(withInterceptorsFromDi()),
+    ] })
 export class AppModule {}

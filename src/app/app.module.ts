@@ -27,7 +27,7 @@ import { AuthJWTInterceptor } from "./_intercepts/auth-jwt-interceptor";
 import { ModalModule } from "ngx-bootstrap/modal";
 import { DialogConfirmationComponent } from "./pages/_components/shared/dialog/dialog-confirmation/dialog-confirmation.component";
 import { DialogModule } from "./pages/_components/shared/dialog/dialog.module";
-import { ThemeService } from "ng2-charts";
+import { provideCharts, withDefaultRegisterables } from "ng2-charts";
 import { ServiceWorkerModule } from "@angular/service-worker";
 import { environment } from "../environments/environment";
 import { NgxsModule } from "@ngxs/store";
@@ -67,7 +67,7 @@ registerLocaleData(localeVe, "es-VE");
         PipesModule], providers: [
         CustomToastrService,
         AuthGuard,
-        ThemeService,
+        provideCharts(withDefaultRegisterables()),
         // -- Custom Helper --
         Utility,
         {

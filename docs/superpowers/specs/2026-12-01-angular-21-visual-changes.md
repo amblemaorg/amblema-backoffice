@@ -166,3 +166,11 @@ worker cachea también `media/` (fuentes de Nebular que esbuild saca de `assets`
   Quill 2: `<ul><li>Punto a<ul><li>Punto anidado</li></ul></li><li>Punto b</li></ul>`. Solo el
   editor del blog ofrece listas y sangría. El HTML anidado es estándar; falta comprobar cómo lo
   pinta la web pública.
+
+### Fase 5 — `ng2-charts` 7 y chart.js 4 (gráficas)
+
+- **Visual:** las dos gráficas de línea (`enrolled-schools-chart` y `sponsor-status-chart`) salen
+  1 px más altas con chart.js 4 (366 a 367 y 367 a 368 px) por el nuevo cálculo del tamaño del
+  lienzo, y el suavizado de la línea y del texto cambia por el desplazamiento de un píxel. No hay
+  opción de chart.js 4 que lo restituya. Referencias regeneradas (dos ejecuciones completas de
+  `readonly` posteriores). El resto de gráficas y capturas no cambia.

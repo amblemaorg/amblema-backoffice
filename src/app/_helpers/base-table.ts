@@ -9,6 +9,8 @@ export class BaseTable {
   // Settings
   source: LocalDataSource = new LocalDataSource();
   settings: any = {
+    // angular2-smart-table 3 no longer adds form-control to filter inputs itself.
+    filter: { inputClass: 'form-control' },
     noDataMessage: 'No hay registros',
     mode: 'external',
     actions: {

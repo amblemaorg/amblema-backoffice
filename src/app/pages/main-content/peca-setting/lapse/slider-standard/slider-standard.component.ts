@@ -31,7 +31,7 @@ export class SliderStandardComponent extends FormSliderComponent
             `<img src="${value}" style="width:100px;">`
           );
         },
-        filter: false,
+        isFilterable: false,
         isSortable: false,
       },
       description: {

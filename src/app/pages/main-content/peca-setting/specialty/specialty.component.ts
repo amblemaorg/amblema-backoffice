@@ -23,6 +23,7 @@ export class SpecialtyComponent implements OnInit, OnDestroy, AfterViewInit {
     private specialtyService: SpecialtyService
   ) {
     this.settings = {
+      filter: { inputClass: "form-control" },
       actions: {
         columnTitle: "Acciones",
         add: true,

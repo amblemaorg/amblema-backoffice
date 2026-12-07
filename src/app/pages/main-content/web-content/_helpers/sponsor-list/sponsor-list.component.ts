@@ -41,6 +41,7 @@ export class SponsorListComponent implements OnInit, OnDestroy {
 
   // -- Table set up --
   settings = {
+    filter: { inputClass: 'form-control' },
     noDataMessage: 'No hay registros',
     actions: {
       columnTitle: 'Acciones',
@@ -55,7 +56,7 @@ export class SponsorListComponent implements OnInit, OnDestroy {
       image: {
         title: 'Imagen de perfil',
         type: 'html',
-        filter: false,
+        isFilterable: false,
         valuePrepareFunction: (cell: any) => {
           return this.sanitizer.bypassSecurityTrustHtml(
             `<img src="${cell}" style="width:100px;">`

@@ -58,7 +58,7 @@ export class FormSliderComponent extends BaseTable implements OnInit, OnDestroy 
         valuePrepareFunction: (value) => {
           return this.sanitizer.bypassSecurityTrustHtml(`<img src="${value}" style="width:100px;">`);
         },
-        filter: false,
+        isFilterable: false,
         isSortable: false
       },
       description: {

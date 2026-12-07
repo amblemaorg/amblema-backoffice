@@ -145,7 +145,7 @@ export class RequestsValidateInformationComponent
       updatedAt: {
         title: "Fecha",
         type: "string",
-        filter: false,
+        isFilterable: false,
         valuePrepareFunction: (lastLoginTime: any) => {
           return new DatePipe("es-VE").transform(
             lastLoginTime,

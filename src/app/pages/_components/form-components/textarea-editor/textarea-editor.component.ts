@@ -61,7 +61,8 @@ export class TextareaEditorComponent
 
           if (this.quillEditor) {
             // that avoids entering more characters if user has reached the limit
-            this.quillEditor.elementRef.nativeElement.addEventListener(
+            // elementRef is private in ngx-quill 23; same host element as before.
+            (this.quillEditor as any).elementRef.nativeElement.addEventListener(
               "keypress",
               (event) => {
                 if (this.length + 1 <= this.maxLength) {

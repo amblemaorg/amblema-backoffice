@@ -14,6 +14,19 @@ import { ButtonDeleteComponent } from '../button-delete/button-delete.component'
 import { ButtonOrderComponent } from '../button-order/button-order.component';
 import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
+import { Cell } from 'angular2-smart-table';
+
+/**
+ * Give a custom cell renderer its value and row: since angular2-smart-table 3 the table
+ * only calls componentInitFunction and no longer sets these inputs itself.
+ *
+ * :param instance: Renderer component instance.
+ * :param cell: Rendered cell.
+ */
+function initRenderer(instance: any, cell: Cell): void {
+  instance.value = cell.getValue();
+  instance.rowData = cell.getRow().getData();
+}
 
 @Component({
   selector: 'app-activity-board',
@@ -116,8 +129,9 @@ export class ActivityBoardComponent extends BaseTable
           type: 'custom',
           renderComponent: SpecialToggleComponent,
           isSortable: true,
-          filter: false,
-          onComponentInitFunction(instance: any) {
+          isFilterable: false,
+          componentInitFunction(instance: any, cell: Cell) {
+            initRenderer(instance, cell);
             instance.save.subscribe();
           },
         },
@@ -134,8 +148,9 @@ export class ActivityBoardComponent extends BaseTable
           type: 'custom',
           renderComponent: ButtonDeleteComponent,
           isSortable: true,
-          filter: false,
-          onComponentInitFunction(instance: any) {
+          isFilterable: false,
+          componentInitFunction(instance: any, cell: Cell) {
+            initRenderer(instance, cell);
 
             instance.save.subscribe();
           },
@@ -146,8 +161,9 @@ export class ActivityBoardComponent extends BaseTable
           type: 'custom',
           renderComponent: ButtonOrderComponent,
           isSortable: true,
-          filter: false,
-          onComponentInitFunction(instance: any) {
+          isFilterable: false,
+          componentInitFunction(instance: any, cell: Cell) {
+            initRenderer(instance, cell);
             instance.save.subscribe();
           },
         }*/  

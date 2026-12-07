@@ -23,6 +23,7 @@ export class CoordinatorReportComponent implements OnInit, OnDestroy {
   subscriptionService: Subscription;
 
   settings: any = {
+    filter: { inputClass: "form-control" },
     noDataMessage: "No hay registros",
     actions: {
       add: false,

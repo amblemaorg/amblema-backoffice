@@ -1,0 +1,14 @@
+[
+  {
+    "method": "POST",
+    "path": "/pecasetting/activities",
+    "status": 200,
+    "body": {
+      "id": "ambleCoins",
+      "lapse": "2",
+      "isStandard": true,
+      "status": "2",
+      "order": 2
+    }
+  }
+]

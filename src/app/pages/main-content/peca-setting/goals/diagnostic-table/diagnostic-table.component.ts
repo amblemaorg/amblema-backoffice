@@ -23,6 +23,7 @@ export class DiagnosticTableComponent implements OnInit, OnDestroy {
     private goalGradeService: GoalService
   ) {
     this.settings = {
+      filter: { inputClass: "form-control" },
       actions: {
         columnTitle: "Acciones",
         add: false,

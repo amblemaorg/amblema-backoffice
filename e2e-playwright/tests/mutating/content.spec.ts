@@ -85,7 +85,12 @@ test.describe('content', () => {
     const editRow = rowsWithAction(page, 'save');
     await expect(editRow).toHaveCount(1);
     await expect(editRow.locator('input[disabled]')).toHaveValue('Cuarto grado');
-    await editRow.locator('td').nth(column).locator('input').fill(GOAL);
+    // Type with real key presses: the angular2-smart-table 3 inline editor stores the cell
+    // value on keyup only, not on the input event that fill() dispatches (2.x used both).
+    const goalInput = editRow.locator('td').nth(column).locator('input');
+    await goalInput.press('ControlOrMeta+a');
+    await goalInput.pressSequentially(GOAL);
+    await expect(goalInput).toHaveValue(GOAL);
     const log = recordWrites(page);
     await rowAction(editRow, 'save').click();
 

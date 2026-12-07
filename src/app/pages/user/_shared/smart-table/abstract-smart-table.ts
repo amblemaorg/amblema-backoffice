@@ -5,6 +5,8 @@ import { STATUS } from 'src/app/_helpers/convention/status';
 
 export abstract class AbstractSmartTable implements SmartTable {
   settings: SettingSmartTable = {
+    // angular2-smart-table 3 no longer adds form-control to filter inputs itself.
+    filter: { inputClass: 'form-control' },
     noDataMessage: 'No hay registros',
     mode: 'external',
     actions: {

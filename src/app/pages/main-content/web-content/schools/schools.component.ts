@@ -37,10 +37,12 @@ export class SchoolsComponent extends BaseTable implements TableActions {
       },
       content: {
         title: 'Contenido web',
-        filter: false,
+        isFilterable: false,
         isSortable: false,
         type: 'custom',
-        renderComponent: SchoolSettingsComponent
+        renderComponent: SchoolSettingsComponent,
+        // Required since angular2-smart-table 3; the renderer reads no cell data.
+        componentInitFunction: () => {},
       }
     };
   }

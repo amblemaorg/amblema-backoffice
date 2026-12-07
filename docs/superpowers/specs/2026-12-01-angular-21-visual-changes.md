@@ -103,3 +103,22 @@ commits nuevos (nada que integrar). `readonly` 104/104 dos veces seguidas, `muta
 `amblema_qa` sin cambios. En la fase: 3 referencias regeneradas (`content-steps-*`, `ngx-quill`
 20) y 2 payloads aceptados por Fidel, ambos por el datepicker de `ngx-bootstrap` 8 (`birthdate` del
 coordinador y fecha de las olimpíadas).
+
+### Fase 4 — Angular 16.2 y `angular2-smart-table` 3.8.0 (sin referencias regeneradas)
+
+La 3.x cambia varios comportamientos de la tabla que en la primera verificación rompieron 32
+capturas. Se corrigieron en el código para conservar el aspecto y el comportamiento de la 2.10.1:
+
+- **Filtros de columna:** la 2.x añadía `class="form-control"` a sus inputs; la 3.x solo aplica
+  `settings.filter.inputClass`. Se añade `filter: { inputClass: 'form-control' }` a todos los
+  `settings` de tabla.
+- **`filter: false` de columna:** la 3.x lo ignora (usa `isFilterable`) y pintaba un filtro en
+  columnas sin él (imagen de los sliders, tablero de lapsos, escuelas, patrocinadores…).
+  Renombrado a `isFilterable: false` (12 columnas).
+- **Flecha de orden:** la 3.x usa los glifos ▲/▼; la 2.x, un triángulo CSS que el tema de Nebular
+  recolorea y gira. Restaurado el triángulo en `styles.scss`.
+- **Cambio que se acepta (sin captura afectada):** la 2.x seleccionaba la primera fila al cargar
+  (fondo `#edf1f7`); la 3.x ya no lo hace y no ofrece ajuste para ello. La diferencia de color
+  queda por debajo del umbral de Playwright, así que ninguna referencia cambia.
+- **Comportamiento:** el filtro de texto de la 3.x reacciona a `keyup`/`change`, no al evento
+  `input`: pegar con el ratón no filtra hasta salir del campo. Teclear funciona igual.

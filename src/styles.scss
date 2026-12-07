@@ -11,6 +11,21 @@
   @include nb-tables-angular2-smart-table-theme();
 }
 
+// angular2-smart-table 3 draws the sort arrow as a ▲/▼ glyph; 2.x drew a CSS border
+// triangle, which the Nebular theme above recolours, resizes and rotates for "desc".
+// Restore the 2.x triangle (less specific than the theme, more than the library's rule).
+angular2-smart-table tr.angular2-smart-titles a.sort.asc::after,
+angular2-smart-table tr.angular2-smart-titles a.sort.desc::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-bottom: 4px solid rgba(0, 0, 0, 0.3);
+  border-top: 4px solid transparent;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+}
+
 body {
   font-family: 'Montserrat', sans-serif !important;
   color: nb-theme(text-basic-color);

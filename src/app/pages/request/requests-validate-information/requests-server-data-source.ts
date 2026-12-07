@@ -62,8 +62,9 @@ export class RequestsServerDataSource extends ServerDataSource {
     }
 
     protected addFilterRequestParams(httpParams: HttpParams): HttpParams {
-        if (this.filterConf.filters) {
-            this.filterConf.filters.forEach((fieldConf) => {
+        // Since angular2-smart-table 3 filterConf is the list of filters itself.
+        if (this.filterConf) {
+            this.filterConf.forEach((fieldConf) => {
                 if (fieldConf['search']) {
                     let searchValue = fieldConf['search'];
                     

@@ -23,6 +23,7 @@ export class WorkPositionComponent implements OnInit, OnDestroy, AfterViewInit {
     private workpositionService: WorkPositionService
   ) {
     this.settings = {
+      filter: { inputClass: "form-control" },
       actions: {
         columnTitle: "Acciones",
         add: true,

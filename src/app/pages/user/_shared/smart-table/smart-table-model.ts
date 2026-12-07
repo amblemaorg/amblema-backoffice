@@ -15,6 +15,9 @@ export interface SettingSmartTable {
     display?: boolean;
     perPage?: number;
   };
+  filter?: {
+    inputClass?: string;
+  };
   add?: boolean | {
     addButtonContent?: string;
     createButtonContent?: string;

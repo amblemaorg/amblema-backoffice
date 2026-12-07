@@ -7,6 +7,7 @@ import { LearningState, SetMedia, DeleteMedia, UpdateMedia } from 'src/app/store
 import { Observable, Subscription } from 'rxjs';
 import { DomSanitizer } from '@angular/platform-browser';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
+import { Cell } from 'angular2-smart-table';
 
 @Component({
   selector: 'app-general-media-form',
@@ -58,9 +59,11 @@ export class GeneralMediaFormComponent extends BaseTable implements OnDestroy, O
         title: 'Archivo',
         type: 'html',
         width: '250px',
-        filter: false,
+        isFilterable: false,
         isSortable: false,
-        valuePrepareFunction: (value, row: SliderMedia) => {
+        // Since angular2-smart-table 3 the second argument is the cell, not the row.
+        valuePrepareFunction: (value, cell: Cell) => {
+          const row = cell.getRow().getData() as SliderMedia;
           if (row.type === this.options[0].value) {
             return this.sanitizer.bypassSecurityTrustHtml(`<img src="${value}" style="width:100px;">`);
           } else if (row.type === this.options[1].value) {

@@ -53,7 +53,7 @@ export class RolesActionsComponent extends BaseTable
       },
       status: {
         title: 'Estatus',
-        filter: false,
+        isFilterable: false,
         type: 'html',
         width: '150px',
         valuePrepareFunction: (value) => {

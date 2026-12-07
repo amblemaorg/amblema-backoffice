@@ -38,6 +38,7 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
   
   isNotInscription = false;
   settings: any = {
+    filter: { inputClass: 'form-control' },
     rowClassFunction: (row) => {
       if (row.data.annualPreparationStatus === null && row.isInEditing) {
         row.isInEditing = false;

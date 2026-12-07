@@ -224,4 +224,48 @@ test.describe('production build behind nginx', () => {
     expect(leaks).toEqual([]);
     reportBlocked();
   });
+
+  test('rolls back to the Angular 11 bundle', async ({ page }) => {
+    test.setTimeout(180_000);
+    const leaks = await blockAmblema(page);
+    const oldMain = entryScript('old', /src="(main-es2015\.[^"]+\.js)"/);
+    const newMain = entryScript('new', /src="(main-[^"]+\.js)"/);
+    expect(newMain).not.toBe(oldMain);
+
+    // The user runs the new bundle with its service worker in control and in NORMAL state.
+    serve('new');
+    await page.goto('/');
+    expect(await page.content()).toContain(newMain);
+    await waitForController(page);
+    await expect
+      .poll(() => page.evaluate(async () => (await fetch('/ngsw/state')).text()), { timeout: SERVICE_WORKER_TIMEOUT })
+      .toMatch(/Driver state: NORMAL/);
+
+    // Rollback: same origin, the Angular 11 folder is served again.
+    const manifestHash = (): Promise<string> =>
+      page.evaluate(async () => ((await (await fetch('/ngsw/state')).text()).match(/Latest manifest hash: (\S+)/) ?? [])[1]);
+    const newHash = await manifestHash();
+    serve('old');
+    const errors = collectErrors(page);
+    let reloads = 0;
+    let loaded = false;
+    while (reloads < 2 && !loaded) {
+      reloads += 1;
+      await page.reload({ waitUntil: 'load' });
+      loaded = (await page.content()).includes(oldMain);
+      if (!loaded) {
+        // The reload makes the worker check for the older version; wait for it to be cached.
+        await expect.poll(manifestHash, { timeout: SERVICE_WORKER_TIMEOUT }).not.toBe(newHash);
+      }
+    }
+    console.log(`document loaded the old ${oldMain} after ${reloads} reload(s): ${loaded}`);
+    expect(loaded, `old ${oldMain} after at most 2 reloads`).toBe(true);
+    await expect(page.getByRole('heading', { name: 'Iniciar sesión' })).toBeVisible();
+    expect(await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name))).not.toEqual(
+      expect.arrayContaining([expect.stringContaining(newMain)]),
+    );
+    expect(errors).toEqual([]);
+    expect(leaks).toEqual([]);
+    reportBlocked();
+  });
 });

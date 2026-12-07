@@ -177,3 +177,13 @@ Comprobado el 2026-12-07 en el registro de npm (peers, `engines.node`) y en el t
 - [ ] **Step 2: Build limpio y suite completa dos veces.** `npm run build:dist && npm run verify:dist && npm run verify:dist && npm run verify:mutating:dist`, y builds de `production` y `staging` en `/tmp` del contenedor. Expected: 106/106 dos veces, 41/41, `amblema_qa` sin cambios, producción y staging con `index.html`, `ngsw.json` y `ngsw-worker.js`.
 - [ ] **Step 3: Inventario, registro visual y README al día**, con el número de errores de ESLint de la 21.
 - [ ] **Step 4: Commit** — `Close phase 5 of the Angular upgrade` — rama local `angular21`, y presentar a Fidel el registro de cambios de la fase. Revisión final de la fase completa por un revisor nuevo antes de darla por cerrada.
+
+## Enmiendas durante la ejecución
+
+Lo anterior es el plan tal como se aprobó. Estas enmiendas recogen lo que cambió al ejecutarlo y prevalecen sobre la tabla de «Decisiones» y sobre el ruling de Quill. Las versiones realmente instaladas están en `docs/superpowers/specs/2026-12-01-angular-21-dependency-inventory.md`, que es la fuente de verdad.
+
+- **`@angular/cdk` 21.0.6, no 21.2.14** (tabla, columna 21): Nebular 17.0.0 importa `_VIEW_REPEATER_STRATEGY`, que la cdk 21.1.0 eliminó, y el build falla con "No matching export". No se sube hasta que Nebular lo corrija. `@angular/google-maps` sí quedó en 21.2.14.
+- **`angular2-smart-table` 4.1.1 en Angular 18, 19 y 20** (tabla, fila de smart-table, que decía 4.2.0 desde la 18): la 4.2.0 usa `ChangeDetectionStrategy.Eager`, que solo enlaza con Angular ≥ 21.2. Pasa a 4.2.0, junto con `lodash-es` 4.18.1, en la 21.
+- **Quill 2, HTML guardado** (ruling de Quill): la barra del blog sí tiene listas, sangrado, cabeceras, alineación y color; solo la de `TEXTAREA_EDITOR_MODULES` es la reducida. Por eso se descartó `quill.root.innerHTML`. Los dos editores usan `quillHtmlValueGetter` (`src/app/_helpers/quill-value.helper.ts`): `getSemanticHTML()` con `&nbsp;` → espacio y `<p></p>` → `<p><br></p>`, y `null` con el editor vacío.
+- **Datepicker:** con `ngx-bootstrap` 19 hizo falta un arreglo en el wrapper `reactive-datepicker` para que se voltee cerca del borde inferior; desde la 20 lo hace de forma nativa y el wrapper se retiró en el salto a la 21.
+- **Migración de control flow:** la que ejecuta la actualización de `@angular/core` en la 21 se revirtió (fuera de alcance, ver «Global Constraints»); queda para la fase 6b.

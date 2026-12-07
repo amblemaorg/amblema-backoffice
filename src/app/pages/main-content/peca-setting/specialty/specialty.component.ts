@@ -7,9 +7,10 @@ import { AuthService } from "src/app/services/user/auth.service";
 import { ALL_ACTIONS } from "src/app/store/_shader/all-actions";
 
 @Component({
-  selector: "app-specialty",
-  templateUrl: "./specialty.component.html",
-  styleUrls: ["./specialty.component.scss"],
+    selector: "app-specialty",
+    templateUrl: "./specialty.component.html",
+    styleUrls: ["./specialty.component.scss"],
+    standalone: false
 })
 export class SpecialtyComponent implements OnInit, OnDestroy, AfterViewInit {
   subscription: Subscription;

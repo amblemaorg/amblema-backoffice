@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-school-settings',
-  templateUrl: './school-settings.component.html',
-  styleUrls: ['./school-settings.component.scss']
+    selector: 'app-school-settings',
+    templateUrl: './school-settings.component.html',
+    styleUrls: ['./school-settings.component.scss'],
+    standalone: false
 })
 export class SchoolSettingsComponent implements OnInit {
 

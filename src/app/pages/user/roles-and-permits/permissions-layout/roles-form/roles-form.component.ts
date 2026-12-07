@@ -12,8 +12,9 @@ import { Role } from 'src/app/_models/permission.model';
 import { HttpEvent, HttpEventType } from '@angular/common/http';
 
 @Component({
-  selector: 'app-roles-form',
-  templateUrl: './roles-form.component.html',
+    selector: 'app-roles-form',
+    templateUrl: './roles-form.component.html',
+    standalone: false
 })
 export class RolesFormComponent implements OnDestroy, OnChanges, OnInit {
 

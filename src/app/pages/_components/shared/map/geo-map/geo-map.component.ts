@@ -22,10 +22,11 @@ import { AddressService } from 'src/app/services/address.service';
 import { take } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-geo-map',
-  templateUrl: './geo-map.component.html',
-  styleUrls: ['./geo-map.component.scss'],
-  providers: [GeocodeService],
+    selector: 'app-geo-map',
+    templateUrl: './geo-map.component.html',
+    styleUrls: ['./geo-map.component.scss'],
+    providers: [GeocodeService],
+    standalone: false
 })
 export class GeoMapComponent implements OnInit, OnChanges, AfterViewInit {
   @Select(AddressState.states) states$: Observable<any[]>;

@@ -4,9 +4,10 @@ import { SponsorUserState } from 'src/app/store/user/sponsor-user.action';
 import { Observable, Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-sponsors-users-view',
-  templateUrl: './sponsors-users-view.component.html',
-  styles: []
+    selector: 'app-sponsors-users-view',
+    templateUrl: './sponsors-users-view.component.html',
+    styles: [],
+    standalone: false
 })
 export class SponsorsUsersViewComponent implements OnInit, OnDestroy {
 

@@ -31,8 +31,9 @@ import { ACTION } from 'src/app/_helpers/text-content/text-crud';
 import { take } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-sponsors-users-form',
-  templateUrl: './sponsors-users-form.component.html',
+    selector: 'app-sponsors-users-form',
+    templateUrl: './sponsors-users-form.component.html',
+    standalone: false
 })
 export class SponsorsUsersFormComponent implements OnChanges, OnDestroy {
   @Input() mode: string;

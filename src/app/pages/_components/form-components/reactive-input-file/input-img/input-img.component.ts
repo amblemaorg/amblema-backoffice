@@ -4,8 +4,8 @@ import { AbstractControl, UntypedFormControl } from '@angular/forms';
 import { ImageHelper, IMAGE_MAX_SIDE } from 'src/app/_helpers/image.helper';
 
 @Component({
-  selector: 'app-input-img',
-  template: `
+    selector: 'app-input-img',
+    template: `
     <div
       style="height: auto;"
       class="custom-file d-flex justify-content-center"
@@ -38,7 +38,8 @@ import { ImageHelper, IMAGE_MAX_SIDE } from 'src/app/_helpers/image.helper';
       </label>
     </div>
   `,
-  styleUrls: ['./input-img.component.scss'],
+    styleUrls: ['./input-img.component.scss'],
+    standalone: false
 })
 export class InputImgComponent implements OnInit {
   @Input() control: AbstractControl | null = new UntypedFormControl();

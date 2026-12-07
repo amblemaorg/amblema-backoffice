@@ -3,8 +3,8 @@ import { AbstractReactiveSelect } from './abstract-reactive-select';
 import { SEX } from '../../../../_helpers/convention/sex-type';
 
 @Component({
-  selector: 'app-select-sex',
-  template: `
+    selector: 'app-select-sex',
+    template: `
     <div class="form-group">
       <label for="sex" class="label">Sexo</label>
         <select
@@ -18,7 +18,8 @@ import { SEX } from '../../../../_helpers/convention/sex-type';
       <app-reactive-validation [validationErrors]="validationErrors"></app-reactive-validation>
     </div>
   `,
-  styles: []
+    styles: [],
+    standalone: false
 })
 export class SelectSexComponent extends AbstractReactiveSelect implements OnInit {
 

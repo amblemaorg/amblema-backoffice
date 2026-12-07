@@ -8,9 +8,10 @@ import { Quizze, Learning } from 'src/app/_models/learning.model';
 import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
-  selector: 'app-quizz-form',
-  templateUrl: './quizz-form.component.html',
-  styles: []
+    selector: 'app-quizz-form',
+    templateUrl: './quizz-form.component.html',
+    styles: [],
+    standalone: false
 })
 export class QuizzFormComponent extends BaseTable implements OnInit, OnDestroy, TableActions {
 

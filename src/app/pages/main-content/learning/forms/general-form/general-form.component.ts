@@ -10,9 +10,10 @@ import { CustomToastrService } from "src/app/services/helper/custom-toastr.servi
 import { Router } from "@angular/router";
 
 @Component({
-  selector: "app-general-form",
-  templateUrl: "./general-form.component.html",
-  styles: [],
+    selector: "app-general-form",
+    templateUrl: "./general-form.component.html",
+    styles: [],
+    standalone: false
 })
 export class GeneralFormComponent
   extends AbtractStepForm

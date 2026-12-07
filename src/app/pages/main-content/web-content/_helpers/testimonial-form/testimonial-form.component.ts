@@ -13,8 +13,9 @@ import { Subscription } from 'rxjs';
 import { DialogConfirmationComponent } from 'src/app/pages/_components/shared/dialog/dialog-confirmation/dialog-confirmation.component';
 
 @Component({
-  selector: 'app-testimonial-form',
-  templateUrl: './testimonial-form.component.html',
+    selector: 'app-testimonial-form',
+    templateUrl: './testimonial-form.component.html',
+    standalone: false
 })
 export class TestimonialFormComponent extends BaseTable
   implements OnInit, TableActions, OnDestroy {

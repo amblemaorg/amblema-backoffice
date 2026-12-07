@@ -2,9 +2,10 @@ import { Component, Input, AfterViewInit, OnInit } from '@angular/core';
 import { AbstractControl, UntypedFormControl, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'app-type-company',
-  templateUrl: './type-company.component.html',
-  styles: []
+    selector: 'app-type-company',
+    templateUrl: './type-company.component.html',
+    styles: [],
+    standalone: false
 })
 export class TypeCompanyComponent implements AfterViewInit, OnInit {
 

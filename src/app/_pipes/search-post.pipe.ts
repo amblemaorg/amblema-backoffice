@@ -3,7 +3,8 @@ import { Post } from '../_models/web/blog.model';
 import { stringify } from 'querystring';
 
 @Pipe({
-  name: 'search'
+    name: 'search',
+    standalone: false
 })
 export class SearchPostPipe implements PipeTransform {
     transform(items: Post[], filter: string): any {

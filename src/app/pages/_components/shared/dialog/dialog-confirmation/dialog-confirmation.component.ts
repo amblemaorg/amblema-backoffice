@@ -5,9 +5,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 
 @Component({
-  selector: 'app-dialog-confirmation',
-  templateUrl: './dialog-confirmation.component.html',
-  styleUrls: ['./dialog-confirmation.component.scss'],
+    selector: 'app-dialog-confirmation',
+    templateUrl: './dialog-confirmation.component.html',
+    styleUrls: ['./dialog-confirmation.component.scss'],
+    standalone: false
 })
 export class DialogConfirmationComponent implements OnInit {
   public active = false;

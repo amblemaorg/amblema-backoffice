@@ -19,8 +19,9 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-roles-table',
-  templateUrl: './roles-table.component.html',
+    selector: 'app-roles-table',
+    templateUrl: './roles-table.component.html',
+    standalone: false
 })
 export class RolesTableComponent extends BaseTable
   implements TableActions, OnInit {

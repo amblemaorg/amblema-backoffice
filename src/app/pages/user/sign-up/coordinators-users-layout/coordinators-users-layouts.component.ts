@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-coordinators-users-layouts',
-  template: `
+    selector: 'app-coordinators-users-layouts',
+    template: `
     <div class="row">
       <div class="col-12">
           <nb-card>
@@ -14,7 +14,8 @@ import { Component } from '@angular/core';
           </nb-card>
       </div>
     </div>
-  `
+  `,
+    standalone: false
 })
 export class CoordinatorsUsersLayoutsComponent {
   constructor() {}

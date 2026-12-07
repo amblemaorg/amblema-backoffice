@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-diagnostic-radio',
-  templateUrl: './diagnostic-radio.component.html',
-  styleUrls: ['./diagnostic-radio.component.scss']
+    selector: 'app-diagnostic-radio',
+    templateUrl: './diagnostic-radio.component.html',
+    styleUrls: ['./diagnostic-radio.component.scss'],
+    standalone: false
 })
 export class DiagnosticRadioComponent implements OnInit {
 

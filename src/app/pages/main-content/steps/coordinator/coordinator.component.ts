@@ -9,9 +9,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-coordinator',
-  templateUrl: './coordinator.component.html',
-  styles: []
+    selector: 'app-coordinator',
+    templateUrl: './coordinator.component.html',
+    styles: [],
+    standalone: false
 })
 export class CoordinatorComponent implements OnInit {
 

@@ -8,9 +8,10 @@ import { Subscription } from 'rxjs';
 import { ModalService } from 'src/app/services/helper/modal.service';
 
 @Component({
-  selector: 'app-button-order',
-  templateUrl: './button-order.component.html',
-  styleUrls: ['./button-order.component.scss'],
+    selector: 'app-button-order',
+    templateUrl: './button-order.component.html',
+    styleUrls: ['./button-order.component.scss'],
+    standalone: false
 })
 export class ButtonOrderComponent implements OnInit {
   @Input() value: any;

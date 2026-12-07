@@ -24,9 +24,10 @@ import { SetPost, UpdatePost } from 'src/app/store/web-content/blog.action';
 import { HttpEvent, HttpEventType } from '@angular/common/http';
 
 @Component({
-  selector: 'app-blog-form',
-  templateUrl: './blog-form.component.html',
-  styleUrls: ['./blog-form.component.scss']
+    selector: 'app-blog-form',
+    templateUrl: './blog-form.component.html',
+    styleUrls: ['./blog-form.component.scss'],
+    standalone: false
 })
 export class BlogFormComponent implements OnInit, OnChanges {
   @Input() ID: string;

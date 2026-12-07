@@ -4,8 +4,8 @@ import { AbstractControl, UntypedFormControl, Validators } from '@angular/forms'
 import { Utility } from 'src/app/_helpers/utility';
 
 @Component({
-  selector: 'app-form-document',
-  template: `
+    selector: 'app-form-document',
+    template: `
     <div class="row">
       <div class="col-12">
         <label class="label" *ngIf="onlyCompany">RIF de la empresa</label>
@@ -31,6 +31,7 @@ import { Utility } from 'src/app/_helpers/utility';
       </div>
     </div>
   `,
+    standalone: false
 })
 export class FormDocumentComponent extends AbstractReactive
   implements OnChanges, AfterViewInit {

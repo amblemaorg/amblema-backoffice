@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-admin-users-layout',
-  template: `
+    selector: 'app-admin-users-layout',
+    template: `
     <div class="row">
       <div class="col-12">
         <nb-card>
@@ -13,6 +13,7 @@ import { Component } from '@angular/core';
         </nb-card>
       </div>
     </div>
-  `
+  `,
+    standalone: false
 })
 export class AdminUsersLayoutComponent {}

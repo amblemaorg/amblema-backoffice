@@ -17,8 +17,9 @@ import { RolesState } from 'src/app/store/role.action';
 import { DetailsForm } from '../../../_shared/details-form';
 
 @Component({
-  selector: 'app-coordinators-users-form',
-  templateUrl: './coordinators-users-form.component.html',
+    selector: 'app-coordinators-users-form',
+    templateUrl: './coordinators-users-form.component.html',
+    standalone: false
 })
 export class CoordinatorsUsersFormComponent extends DetailsForm implements OnInit, OnChanges, OnDestroy {
 

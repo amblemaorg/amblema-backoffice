@@ -11,9 +11,10 @@ import { CustomToastrService } from 'src/app/services/helper/custom-toastr.servi
 declare var $: any;
 
 @Component({
-  selector: 'app-stepper-content',
-  templateUrl: './stepper-content.component.html',
-  styleUrls: ['./stepper-content.component.scss']
+    selector: 'app-stepper-content',
+    templateUrl: './stepper-content.component.html',
+    styleUrls: ['./stepper-content.component.scss'],
+    standalone: false
 })
 export class StepperContentComponent implements OnInit, OnChanges {
 

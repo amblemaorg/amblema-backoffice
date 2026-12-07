@@ -4,8 +4,8 @@ import { Validators } from '@angular/forms';
 import { NORMAL_TEXT_PATTERN } from '../shared/constant/validation-patterns-list';
 
 @Component({
-  selector: 'app-input-position',
-  template: `
+    selector: 'app-input-position',
+    template: `
     <div class="form-group">
       <label for='position' class="label">Cargo</label>
       <input
@@ -24,7 +24,8 @@ import { NORMAL_TEXT_PATTERN } from '../shared/constant/validation-patterns-list
         class="form-control form-group" />
       <app-reactive-validation [patternMessage]='MESSAGES.TEXT_MESSAGE' [validationErrors]="validationErrors"></app-reactive-validation>
     </div>
-  `
+  `,
+    standalone: false
 })
 export class InputPositionComponent extends AbstractReactiveInput implements AfterViewInit {
   constructor( private cd: ChangeDetectorRef ) {

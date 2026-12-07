@@ -3,9 +3,10 @@ import { FILLING_NEEDED_MESSAGE, MIN_MESSAGE, MAX_MESSAGE } from '../_shared/val
 import { PATTERNS_LIST } from '../_shared/validation-patterns';
 
 @Component({
-  selector: 'app-reactive-validation',
-  templateUrl: './reactive-validation.component.html',
-  styles: []
+    selector: 'app-reactive-validation',
+    templateUrl: './reactive-validation.component.html',
+    styles: [],
+    standalone: false
 })
 export class ReactiveValidationComponent implements OnChanges {
 

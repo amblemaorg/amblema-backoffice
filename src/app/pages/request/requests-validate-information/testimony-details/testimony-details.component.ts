@@ -5,10 +5,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-testimony-details',
-  templateUrl: './testimony-details.component.html',
-  styleUrls: ['./testimony-details.component.scss'],
-
+    selector: 'app-testimony-details',
+    templateUrl: './testimony-details.component.html',
+    styleUrls: ['./testimony-details.component.scss'],
+    standalone: false
 })
 export class TestimonyDetailsComponent extends InformationDetailsComponent implements AfterViewInit {
 

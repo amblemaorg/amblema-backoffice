@@ -6,10 +6,11 @@ import { Subscription } from 'rxjs';
 import { SortHelper } from 'src/app/_helpers/sort.helper';
 
 @Component({
-  selector: 'app-math-olympics-report',
-  templateUrl: './math-olympics-report.component.html',
-  styleUrls: ['./math-olympics-report.component.scss'],
-  providers: [PDFReportMath, DatePipe],
+    selector: 'app-math-olympics-report',
+    templateUrl: './math-olympics-report.component.html',
+    styleUrls: ['./math-olympics-report.component.scss'],
+    providers: [PDFReportMath, DatePipe],
+    standalone: false
 })
 export class MathOlympicsReportComponent implements OnInit, OnDestroy {
   public dateInitSelected: any = null;

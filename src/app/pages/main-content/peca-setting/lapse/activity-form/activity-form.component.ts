@@ -24,10 +24,11 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-activity-form',
-  templateUrl: './activity-form.component.html',
-  styleUrls: ['./activity-form.component.scss'],
-  providers: [BsModalService],
+    selector: 'app-activity-form',
+    templateUrl: './activity-form.component.html',
+    styleUrls: ['./activity-form.component.scss'],
+    providers: [BsModalService],
+    standalone: false
 })
 export class ActivityFormComponent
   extends StepsFormComponent

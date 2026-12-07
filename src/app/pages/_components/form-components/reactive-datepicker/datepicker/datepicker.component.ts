@@ -5,9 +5,10 @@ import { PositioningService } from 'ngx-bootstrap/positioning';
 import { defineLocale, esLocale } from 'ngx-bootstrap/chronos';
 
 @Component({
-  selector: 'app-datepicker',
-  templateUrl: './datepicker.component.html',
-  styleUrls: ['./datepicker.component.scss']
+    selector: 'app-datepicker',
+    templateUrl: './datepicker.component.html',
+    styleUrls: ['./datepicker.component.scss'],
+    standalone: false
 })
 export class DatepickerComponent extends AbstractReactive implements OnInit {
 

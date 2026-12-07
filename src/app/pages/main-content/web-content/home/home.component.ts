@@ -21,8 +21,9 @@ import { CustomToastrService } from 'src/app/services/helper/custom-toastr.servi
 import { HttpEvent, HttpEventType } from '@angular/common/http';
 
 @Component({
-  selector: 'app-home',
-  templateUrl: './home.component.html',
+    selector: 'app-home',
+    templateUrl: './home.component.html',
+    standalone: false
 })
 export class HomeComponent implements OnInit, OnDestroy {
 

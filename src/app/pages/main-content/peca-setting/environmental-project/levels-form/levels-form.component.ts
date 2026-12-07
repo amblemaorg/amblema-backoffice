@@ -22,9 +22,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-levels-form',
-  templateUrl: './levels-form.component.html',
-  styleUrls: ['./levels-form.component.scss'],
+    selector: 'app-levels-form',
+    templateUrl: './levels-form.component.html',
+    styleUrls: ['./levels-form.component.scss'],
+    standalone: false
 })
 export class LevelsFormComponent implements OnInit, OnDestroy {
   @Select(EnvironmentalProjectState.environmentalProjectStorable)

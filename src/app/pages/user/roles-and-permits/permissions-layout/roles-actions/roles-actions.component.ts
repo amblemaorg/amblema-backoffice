@@ -9,10 +9,10 @@ import { UntypedFormControl } from '@angular/forms';
 import { RolesState, SelectedRole, UpdateActions } from 'src/app/store/role.action';
 
 @Component({
-  selector: 'app-roles-actions',
-  templateUrl: './roles-actions.component.html',
-  styles: [
-    `
+    selector: 'app-roles-actions',
+    templateUrl: './roles-actions.component.html',
+    styles: [
+        `
       .table-bordered td,
       .table-bordered th {
         border-color: #edf1f7;
@@ -29,7 +29,8 @@ import { RolesState, SelectedRole, UpdateActions } from 'src/app/store/role.acti
         padding-top: 12px;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class RolesActionsComponent extends BaseTable
   implements OnInit, OnDestroy {

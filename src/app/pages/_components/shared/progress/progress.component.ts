@@ -3,9 +3,10 @@ import { Subscription } from 'rxjs';
 import { LoadingService } from 'src/app/services/helper/loading.service';
 
 @Component({
-  selector: 'app-progress',
-  templateUrl: './progress.component.html',
-  styleUrls: ['./progress.component.scss']
+    selector: 'app-progress',
+    templateUrl: './progress.component.html',
+    styleUrls: ['./progress.component.scss'],
+    standalone: false
 })
 export class ProgressComponent implements AfterViewInit, OnDestroy {
 

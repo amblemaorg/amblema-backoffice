@@ -28,7 +28,8 @@ import { EMAIL_PATTERN } from '../shared/constant/validation-patterns-list';
                 [validationErrors]="validationErrors">
                 </app-reactive-validation>
         </div>
-    `
+    `,
+    standalone: false
 })
 
 export class InputEmailComponent extends AbstractReactiveInput implements AfterViewInit {

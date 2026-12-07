@@ -15,9 +15,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-school-board',
-  templateUrl: './school-board.component.html',
-  styles: [],
+    selector: 'app-school-board',
+    templateUrl: './school-board.component.html',
+    styles: [],
+    standalone: false
 })
 export class SchoolBoardComponent extends BaseTable {
   @Select(GeneralEnrolledState.enrolledSchools) data$: Observable<

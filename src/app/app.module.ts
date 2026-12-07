@@ -1,6 +1,6 @@
 import { PipesModule } from "./_pipes/pipes.module";
 import { BrowserModule } from "@angular/platform-browser";
-import { NgModule } from "@angular/core";
+import { APP_ID, NgModule } from "@angular/core";
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
@@ -35,7 +35,7 @@ import { NgxsModule } from "@ngxs/store";
 registerLocaleData(localeVe, "es-VE");
 
 @NgModule({ declarations: [AppComponent],
-    bootstrap: [AppComponent], imports: [BrowserModule.withServerTransition({ appId: "serverApp" }),
+    bootstrap: [AppComponent], imports: [BrowserModule,
         AppRoutingModule,
         AuthModule,
         BrowserAnimationsModule,
@@ -81,5 +81,7 @@ registerLocaleData(localeVe, "es-VE");
             multi: true,
         },
         provideHttpClient(withInterceptorsFromDi()),
+        // Angular 19 removed BrowserModule.withServerTransition; APP_ID is its replacement.
+        { provide: APP_ID, useValue: "serverApp" },
     ] })
 export class AppModule {}

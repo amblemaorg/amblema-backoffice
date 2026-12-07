@@ -16,9 +16,10 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { GetSponsorUsers } from 'src/app/store/user/sponsor-user.action';
 
 @Component({
-  selector: 'app-sponsor-list',
-  templateUrl: './sponsor-list.component.html',
-  styleUrls: ['./sponsor-list.component.scss'],
+    selector: 'app-sponsor-list',
+    templateUrl: './sponsor-list.component.html',
+    styleUrls: ['./sponsor-list.component.scss'],
+    standalone: false
 })
 export class SponsorListComponent implements OnInit, OnDestroy {
   @Select(WebSponsorState.sponsorHave) sponsorHave$: Observable<SponsorList[]>;

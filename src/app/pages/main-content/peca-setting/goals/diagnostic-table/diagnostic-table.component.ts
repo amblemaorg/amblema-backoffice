@@ -7,9 +7,10 @@ import { AuthService } from "src/app/services/user/auth.service";
 import { ALL_ACTIONS } from "src/app/store/_shader/all-actions";
 
 @Component({
-  selector: "app-diagnostic-table",
-  templateUrl: "./diagnostic-table.component.html",
-  styleUrls: ["./diagnostic-table.component.scss"],
+    selector: "app-diagnostic-table",
+    templateUrl: "./diagnostic-table.component.html",
+    styleUrls: ["./diagnostic-table.component.scss"],
+    standalone: false
 })
 export class DiagnosticTableComponent implements OnInit, OnDestroy {
   subscription: Subscription;

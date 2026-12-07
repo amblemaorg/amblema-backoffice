@@ -17,9 +17,10 @@ import { WebCoordinatorService } from 'src/app/services/web-content/web-coordina
 import { HttpEvent, HttpEventType } from '@angular/common/http';
 
 @Component({
-  selector: 'app-coordinators',
-  templateUrl: './coordinators.component.html',
-  styleUrls: ['./coordinators.component.scss']
+    selector: 'app-coordinators',
+    templateUrl: './coordinators.component.html',
+    styleUrls: ['./coordinators.component.scss'],
+    standalone: false
 })
 export class CoordinatorsComponent implements OnInit, OnDestroy {
 

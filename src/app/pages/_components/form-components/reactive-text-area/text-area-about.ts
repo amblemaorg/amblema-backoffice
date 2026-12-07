@@ -16,7 +16,8 @@
                 [placeholder]="'Texto sobre nosotros'"></textarea>
             <app-reactive-validation [patternMessage]='patternMsg' [validationErrors]="validationErrors"></app-reactive-validation>
         </div>
-    `
+    `,
+    standalone: false
 })
 
 export class TextAreaAboutComponent extends AbstractReactive {

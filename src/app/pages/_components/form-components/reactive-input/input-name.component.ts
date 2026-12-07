@@ -4,8 +4,8 @@ import { Validators } from '@angular/forms';
 import { NORMAL_TEXT_PATTERN, NAME_WITH_SLASH_PATTERN } from '../shared/constant/validation-patterns-list';
 
 @Component({
-  selector: 'app-input-name',
-  template: `
+    selector: 'app-input-name',
+    template: `
     <div class="form-group">
       <label for='name' class="label">{{label}}</label>
       <input
@@ -24,7 +24,8 @@ import { NORMAL_TEXT_PATTERN, NAME_WITH_SLASH_PATTERN } from '../shared/constant
         class="form-control form-group" />
       <app-reactive-validation [patternMessage]='allowSlash ? MESSAGES.NAME_SLASH_MESSAGE : MESSAGES.NAME_MESSAGE' [validationErrors]="validationErrors"></app-reactive-validation>
     </div>
-  `
+  `,
+    standalone: false
 })
 export class InputNameComponent extends AbstractReactiveInput implements AfterViewInit {
 

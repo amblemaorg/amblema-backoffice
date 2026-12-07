@@ -5,9 +5,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-yearbook-order',
-  templateUrl: './yearbook-order.component.html',
-  styleUrls: ['./yearbook-order.component.scss']
+    selector: 'app-yearbook-order',
+    templateUrl: './yearbook-order.component.html',
+    styleUrls: ['./yearbook-order.component.scss'],
+    standalone: false
 })
 export class YearbookOrderComponent implements OnInit {
 

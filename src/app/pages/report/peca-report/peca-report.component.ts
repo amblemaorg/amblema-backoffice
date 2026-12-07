@@ -31,10 +31,11 @@ interface ReportGroup {
 }
 
 @Component({
-  selector: "app-peca-report",
-  templateUrl: "./peca-report.component.html",
-  styleUrls: ["./peca-report.component.scss"],
-  providers: [PDFReportPeca, DatePipe],
+    selector: "app-peca-report",
+    templateUrl: "./peca-report.component.html",
+    styleUrls: ["./peca-report.component.scss"],
+    providers: [PDFReportPeca, DatePipe],
+    standalone: false
 })
 export class PecaReportComponent implements OnInit, OnDestroy {
   private subscriptions = new Subscription();

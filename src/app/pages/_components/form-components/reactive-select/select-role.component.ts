@@ -22,7 +22,8 @@ import { Role } from 'src/app/_models/permission.model';
             </select>
             <app-reactive-validation [validationErrors]="validationErrors"></app-reactive-validation>
         </div>
-    `
+    `,
+    standalone: false
 })
 export class SelectRoleComponent extends AbstractReactiveSelect implements OnInit {
     @Select(RolesState.roles) role$: Observable<Role[]>;

@@ -24,7 +24,8 @@ import { NUMBER_PATTERN } from '../shared/constant/validation-patterns-list';
                 class="form-control form-group" />
             <app-reactive-validation [patternMessage]='patternMsg' [validationErrors]="validationErrors"></app-reactive-validation>
         </div>
-    `
+    `,
+    standalone: false
 })
 
 export class InputDocumentComponent extends AbstractReactiveInput implements AfterViewInit {

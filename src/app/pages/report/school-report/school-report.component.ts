@@ -10,10 +10,11 @@ import * as XLSX from "xlsx";
 import { saveAs } from "file-saver";
 
 @Component({
-  selector: "app-school-report",
-  templateUrl: "./school-report.component.html",
-  styleUrls: ["./school-report.component.scss"],
-  providers: [PDFReport, DatePipe],
+    selector: "app-school-report",
+    templateUrl: "./school-report.component.html",
+    styleUrls: ["./school-report.component.scss"],
+    providers: [PDFReport, DatePipe],
+    standalone: false
 })
 export class SchoolReportComponent implements OnInit, OnDestroy {
   subscriptionService: Subscription;

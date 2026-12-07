@@ -15,9 +15,10 @@ import { AddressService } from 'src/app/services/address.service';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 
 @Component({
-  selector: 'app-address-form',
-  templateUrl: './address-form.component.html',
-  styleUrls: ['./address-form.component.scss'],
+    selector: 'app-address-form',
+    templateUrl: './address-form.component.html',
+    styleUrls: ['./address-form.component.scss'],
+    standalone: false
 })
 export class AddressFormComponent implements OnDestroy, OnInit {
   @Input() address: AbstractControl | null = new UntypedFormControl();

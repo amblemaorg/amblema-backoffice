@@ -6,8 +6,9 @@ import { GetLapActivities } from '../store/lapse-activities.action';
 import { GetSchoolYearsEnrolled } from '../store/_enrolled/school-year-enrolled.action';
 
 @Component({
-  selector: 'app-pages',
-  templateUrl: 'pages.component.html',
+    selector: 'app-pages',
+    templateUrl: 'pages.component.html',
+    standalone: false
 })
 export class PagesComponent implements AfterViewInit, OnDestroy {
 

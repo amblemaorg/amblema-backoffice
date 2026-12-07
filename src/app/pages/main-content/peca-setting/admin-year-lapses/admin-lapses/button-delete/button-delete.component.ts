@@ -9,9 +9,10 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-button-delete',
-  templateUrl: './button-delete.component.html',
-  styleUrls: ['./button-delete.component.scss'],
+    selector: 'app-button-delete',
+    templateUrl: './button-delete.component.html',
+    styleUrls: ['./button-delete.component.scss'],
+    standalone: false
 })
 export class ButtonDeleteComponent implements OnInit {
   @Input() value: any;

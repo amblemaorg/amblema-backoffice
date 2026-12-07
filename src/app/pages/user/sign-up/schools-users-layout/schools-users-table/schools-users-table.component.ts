@@ -23,9 +23,9 @@ import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 declare var $: any;
 
 @Component({
-  selector: 'app-schools-users-table',
-  templateUrl: './schools-users-table.component.html',
-  styles: [`
+    selector: 'app-schools-users-table',
+    templateUrl: './schools-users-table.component.html',
+    styles: [`
     .loading-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.45); display: flex; align-items: center;
@@ -44,6 +44,7 @@ declare var $: any;
     @keyframes spin { to { transform: rotate(360deg); } }
     .loading-text { margin: 0; font-size: 14px; font-weight: 500; color: #2d3748; }
   `],
+    standalone: false
 })
 export class SchoolsUsersTableComponent extends BaseTable
   implements TableActions, OnInit {

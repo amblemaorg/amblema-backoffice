@@ -10,8 +10,9 @@ import { Select, Store } from '@ngxs/store';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-sponsor',
-  templateUrl: './sponsor.component.html',
+    selector: 'app-sponsor',
+    templateUrl: './sponsor.component.html',
+    standalone: false
 })
 export class SponsorComponent implements OnInit {
 

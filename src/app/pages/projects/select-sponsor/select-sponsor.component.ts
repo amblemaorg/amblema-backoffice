@@ -9,9 +9,10 @@ import { Project } from 'src/app/_models/project.model';
 import { ACTION } from 'src/app/_helpers/text-content/text-crud';
 
 @Component({
-  selector: 'app-select-sponsor',
-  templateUrl: './select-sponsor.component.html',
-  styleUrls: ['./select-sponsor.component.scss']
+    selector: 'app-select-sponsor',
+    templateUrl: './select-sponsor.component.html',
+    styleUrls: ['./select-sponsor.component.scss'],
+    standalone: false
 })
 export class SelectSponsorComponent implements OnInit, OnChanges {
   @Select(SponsorUserState.sponsorUsersCompact) sponsorUsers$: Observable<SponsorUser[]>;

@@ -5,9 +5,10 @@ import { Observable } from 'rxjs';
 import { SchoolYearEnrolled } from 'src/app/_models/_enrolled/school-year.model';
 
 @Component({
-  selector: 'app-admin-year',
-  templateUrl: './admin-year.component.html',
-  styles: []
+    selector: 'app-admin-year',
+    templateUrl: './admin-year.component.html',
+    styles: [],
+    standalone: false
 })
 export class AdminYearComponent {
 

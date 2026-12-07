@@ -20,7 +20,8 @@ import { AbstractReactive } from '../abstract-reactive';
                 [placeholder]="'Descripción'"></textarea>
             <app-reactive-validation [patternMessage]='patternMsg' [validationErrors]="validationErrors"></app-reactive-validation>
         </div>
-    `
+    `,
+    standalone: false
 })
 
 export class TextAreaDescriptionComponent extends AbstractReactive {

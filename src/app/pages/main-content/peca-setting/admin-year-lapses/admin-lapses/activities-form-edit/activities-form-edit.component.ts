@@ -15,9 +15,10 @@ import { Activity } from 'src/app/_models/lapse-activities.model';
 import { Observable } from 'rxjs';
 
 @Component({
-  selector: 'app-activities-form-edit',
-  templateUrl: './activities-form-edit.component.html',
-  styleUrls: ['./activities-form-edit.component.scss'],
+    selector: 'app-activities-form-edit',
+    templateUrl: './activities-form-edit.component.html',
+    styleUrls: ['./activities-form-edit.component.scss'],
+    standalone: false
 })
 export class ActivitiesFormEditComponent
   extends StepsFormComponent

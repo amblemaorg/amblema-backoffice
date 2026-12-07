@@ -3,9 +3,10 @@ import { Component, Input, Output, EventEmitter, OnChanges, OnInit, SimpleChange
 import paginate from 'jw-paginate';
 
 @Component({
-  selector: 'app-paginator',
-  templateUrl: './paginator.component.html',
-  styleUrls: ['./paginator.component.scss']
+    selector: 'app-paginator',
+    templateUrl: './paginator.component.html',
+    styleUrls: ['./paginator.component.scss'],
+    standalone: false
 })
 export class PaginatorComponent implements OnChanges, OnInit {
   @Input() items: Array<any>;

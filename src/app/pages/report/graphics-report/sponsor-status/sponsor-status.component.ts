@@ -7,9 +7,10 @@ import { SponsorGraphicStatusService } from 'src/app/services/report/sponsor-gra
 import { HttpEvent, HttpEventType } from '@angular/common/http';
 
 @Component({
-  selector: 'app-sponsor-status',
-  templateUrl: './sponsor-status.component.html',
-  styleUrls: ['./sponsor-status.component.scss'],
+    selector: 'app-sponsor-status',
+    templateUrl: './sponsor-status.component.html',
+    styleUrls: ['./sponsor-status.component.scss'],
+    standalone: false
 })
 export class SponsorStatusComponent extends MathOlympicsReportComponent {
   public data: ChartAverage[] = [];

@@ -19,9 +19,10 @@ import {
 } from 'src/app/store/project.action';
 
 @Component({
-  selector: 'app-project-form',
-  templateUrl: './project-form.component.html',
-  styles: [],
+    selector: 'app-project-form',
+    templateUrl: './project-form.component.html',
+    styles: [],
+    standalone: false
 })
 export class ProjectFormComponent implements OnChanges, OnInit, OnDestroy {
   @Input() mode: string;

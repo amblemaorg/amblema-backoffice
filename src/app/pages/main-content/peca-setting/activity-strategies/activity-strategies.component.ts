@@ -21,9 +21,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-activity-strategies',
-  templateUrl: './activity-strategies.component.html',
-  styles: [],
+    selector: 'app-activity-strategies',
+    templateUrl: './activity-strategies.component.html',
+    styles: [],
+    standalone: false
 })
 export class ActivityStrategiesComponent implements OnInit {
   @Select(ActivityStrategyState.activityStrategy) $data: Observable<any>;

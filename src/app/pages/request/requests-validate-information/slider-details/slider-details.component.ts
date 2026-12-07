@@ -5,9 +5,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-slider-details',
-  templateUrl: './slider-details.component.html',
-  styleUrls: ['./slider-details.component.scss']
+    selector: 'app-slider-details',
+    templateUrl: './slider-details.component.html',
+    styleUrls: ['./slider-details.component.scss'],
+    standalone: false
 })
 export class SliderDetailsComponent extends InformationDetailsComponent implements OnInit {
 

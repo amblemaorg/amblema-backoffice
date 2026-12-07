@@ -29,15 +29,16 @@ function initRenderer(instance: any, cell: Cell): void {
 }
 
 @Component({
-  selector: 'app-activity-board',
-  templateUrl: './activity-board.component.html',
-  // The global smart table style (_normalize.scss) lays the action icons out
-  // in a flex row aligned left: the single edit icon is centered here only
-  styles: [`
+    selector: 'app-activity-board',
+    templateUrl: './activity-board.component.html',
+    // The global smart table style (_normalize.scss) lays the action icons out
+    // in a flex row aligned left: the single edit icon is centered here only
+    styles: [`
     :host ::ng-deep angular2-smart-table .angular2-smart-actions angular2-st-tbody-custom {
       justify-content: center;
     }
   `],
+    standalone: false
 })
 export class ActivityBoardComponent extends BaseTable
   implements TableActions, OnInit {

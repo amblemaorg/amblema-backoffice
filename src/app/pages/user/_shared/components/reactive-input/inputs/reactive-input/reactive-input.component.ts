@@ -2,8 +2,9 @@ import { Component } from '@angular/core';
 import { AbstractReactiveComponent } from '../abstract-reactive.component';
 
 @Component({
-  selector: 'app-reactive-input',
-  templateUrl: './reactive-input.component.html',
-  styleUrls: ['./reactive-input.component.scss']
+    selector: 'app-reactive-input',
+    templateUrl: './reactive-input.component.html',
+    styleUrls: ['./reactive-input.component.scss'],
+    standalone: false
 })
 export class ReactiveInputComponent extends AbstractReactiveComponent {}

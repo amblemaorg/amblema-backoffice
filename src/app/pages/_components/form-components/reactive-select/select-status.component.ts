@@ -18,7 +18,8 @@ import { Utility } from 'src/app/_helpers/utility';
             </select>
             <app-reactive-validation [validationErrors]="validationErrors"></app-reactive-validation>
         </div>
-    `
+    `,
+    standalone: false
 })
 export class SelectStatusComponent extends AbstractReactiveSelect implements OnInit {
 

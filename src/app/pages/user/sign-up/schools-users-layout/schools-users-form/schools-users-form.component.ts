@@ -34,8 +34,9 @@ import { AddressState } from 'src/app/store/_address/address.action';
 
 
 @Component({
-  selector: 'app-schools-users-form',
-  templateUrl: './schools-users-form.component.html',
+    selector: 'app-schools-users-form',
+    templateUrl: './schools-users-form.component.html',
+    standalone: false
 })
 export class SchoolsUsersFormComponent
   extends BaseForm

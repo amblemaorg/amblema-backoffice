@@ -24,9 +24,10 @@ import { AdminUser } from 'src/app/_models/user/admin-user.model';
 import { Validators } from '@angular/forms';
 
 @Component({
-  selector: 'app-modal-form-admin',
-  templateUrl: './modal-form-admin.component.html',
-  styles: [],
+    selector: 'app-modal-form-admin',
+    templateUrl: './modal-form-admin.component.html',
+    styles: [],
+    standalone: false
 })
 export class ModalFormAdminComponent extends UserAdminForm
   implements BaseFormUser, OnInit, OnDestroy {

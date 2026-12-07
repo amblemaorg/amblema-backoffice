@@ -10,10 +10,11 @@ import * as XLSX from "xlsx";
 import { saveAs } from "file-saver";
 
 @Component({
-  selector: "app-sponsor-report",
-  templateUrl: "./sponsor-report.component.html",
-  styleUrls: ["./sponsor-report.component.scss"],
-  providers: [PDFReport, DatePipe],
+    selector: "app-sponsor-report",
+    templateUrl: "./sponsor-report.component.html",
+    styleUrls: ["./sponsor-report.component.scss"],
+    providers: [PDFReport, DatePipe],
+    standalone: false
 })
 export class SponsorReportComponent implements OnInit, OnDestroy {
   subscriptionService: Subscription;

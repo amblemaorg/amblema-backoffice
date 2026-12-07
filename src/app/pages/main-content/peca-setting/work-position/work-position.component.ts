@@ -7,9 +7,10 @@ import { AuthService } from "src/app/services/user/auth.service";
 import { ALL_ACTIONS } from "src/app/store/_shader/all-actions";
 
 @Component({
-  selector: "app-work-position",
-  templateUrl: "./work-position.component.html",
-  styleUrls: ["./work-position.component.scss"],
+    selector: "app-work-position",
+    templateUrl: "./work-position.component.html",
+    styleUrls: ["./work-position.component.scss"],
+    standalone: false
 })
 export class WorkPositionComponent implements OnInit, OnDestroy, AfterViewInit {
   subscription: Subscription;

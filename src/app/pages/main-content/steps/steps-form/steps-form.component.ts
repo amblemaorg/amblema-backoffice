@@ -23,10 +23,11 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-steps-form',
-  templateUrl: './steps-form.component.html',
-  styles: [],
-  providers: [BsModalService],
+    selector: 'app-steps-form',
+    templateUrl: './steps-form.component.html',
+    styles: [],
+    providers: [BsModalService],
+    standalone: false
 })
 export class StepsFormComponent implements OnInit, OnDestroy {
 

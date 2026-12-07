@@ -13,9 +13,10 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { DialogConfirmationComponent } from 'src/app/pages/_components/shared/dialog/dialog-confirmation/dialog-confirmation.component';
 
 @Component({
-  selector: 'app-award-form',
-  templateUrl: './award-form.component.html',
-  styleUrls: ['./award-form.component.scss'],
+    selector: 'app-award-form',
+    templateUrl: './award-form.component.html',
+    styleUrls: ['./award-form.component.scss'],
+    standalone: false
 })
 export class AwardFormComponent extends BaseTable implements TableActions {
   @Input() awards: Award[];

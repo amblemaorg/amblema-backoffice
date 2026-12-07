@@ -7,9 +7,10 @@ import { DialogConfirmationComponent } from 'src/app/pages/_components/shared/di
 import { BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
-  selector: 'app-slider-standard',
-  templateUrl: './slider-standard.component.html',
-  styleUrls: ['./slider-standard.component.scss'],
+    selector: 'app-slider-standard',
+    templateUrl: './slider-standard.component.html',
+    styleUrls: ['./slider-standard.component.scss'],
+    standalone: false
 })
 export class SliderStandardComponent extends FormSliderComponent
   implements OnChanges {

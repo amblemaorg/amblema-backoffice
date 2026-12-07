@@ -32,9 +32,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-creation-requests',
-  templateUrl: './creation-requests.component.html',
-  styleUrls: ['./creation-requests.component.scss'],
+    selector: 'app-creation-requests',
+    templateUrl: './creation-requests.component.html',
+    styleUrls: ['./creation-requests.component.scss'],
+    standalone: false
 })
 export class CreationRequestsComponent extends BaseTable implements OnInit {
   @Select(UserCreationRequestState.creationRequests) data$: Observable<

@@ -4,9 +4,10 @@ import { BsLocaleService } from 'ngx-bootstrap/datepicker';
 import { defineLocale, esLocale } from 'ngx-bootstrap/chronos';
 
 @Component({
-  selector: 'app-datepicker-range',
-  templateUrl: './datepicker-range.component.html',
-  styleUrls: ['./datepicker-range.component.scss']
+    selector: 'app-datepicker-range',
+    templateUrl: './datepicker-range.component.html',
+    styleUrls: ['./datepicker-range.component.scss'],
+    standalone: false
 })
 export class DatepickerRangeComponent extends AbstractReactive implements OnInit {
 

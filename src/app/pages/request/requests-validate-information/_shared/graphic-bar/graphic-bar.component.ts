@@ -5,9 +5,10 @@ import { ChartConfiguration, ChartDataset, ChartType } from 'chart.js';
 const DEFAULT_BAR_COLOR = '#2c819a';
 
 @Component({
-  selector: 'app-graphic-bar',
-  templateUrl: './graphic-bar.component.html',
-  styleUrls: ['./graphic-bar.component.scss'],
+    selector: 'app-graphic-bar',
+    templateUrl: './graphic-bar.component.html',
+    styleUrls: ['./graphic-bar.component.scss'],
+    standalone: false
 })
 export class GraphicBarComponent implements OnInit {
   // -- Init data

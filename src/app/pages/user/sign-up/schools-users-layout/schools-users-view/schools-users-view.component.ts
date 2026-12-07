@@ -5,9 +5,10 @@ import { Observable, Subscription } from 'rxjs';
 import { SchoolUser } from 'src/app/_models/user/school.model';
 
 @Component({
-  selector: 'app-schools-users-view',
-  templateUrl: './schools-users-view.component.html',
-  styles: []
+    selector: 'app-schools-users-view',
+    templateUrl: './schools-users-view.component.html',
+    styles: [],
+    standalone: false
 })
 export class SchoolsUsersViewComponent implements OnInit {
 

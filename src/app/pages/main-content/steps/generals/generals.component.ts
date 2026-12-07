@@ -9,8 +9,9 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-generals',
-  templateUrl: './generals.component.html',
+    selector: 'app-generals',
+    templateUrl: './generals.component.html',
+    standalone: false
 })
 export class GeneralsComponent implements OnInit, OnDestroy {
   @Select(StepState.generalSteps) steps$: Observable<Step[]>;

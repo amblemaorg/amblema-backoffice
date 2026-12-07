@@ -13,9 +13,10 @@ import { Subscription } from 'rxjs';
 import { BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
-  selector: 'app-form-simple-step',
-  templateUrl: './form-simple-step.component.html',
-  styleUrls: ['./form-simple-step.component.scss'],
+    selector: 'app-form-simple-step',
+    templateUrl: './form-simple-step.component.html',
+    styleUrls: ['./form-simple-step.component.scss'],
+    standalone: false
 })
 export class FormSimpleStepComponent
   extends StepsFormComponent

@@ -2,8 +2,9 @@ import { Component, Input, OnInit } from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder } from '@angular/forms';
 
 @Component({
-  selector: 'app-content-text',
-  templateUrl: './content-text.component.html',
+    selector: 'app-content-text',
+    templateUrl: './content-text.component.html',
+    standalone: false
 })
 export class ContentTextComponent implements OnInit {
   @Input() about?: number;

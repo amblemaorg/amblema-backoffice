@@ -23,9 +23,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-amblema-confirmation-request',
-  templateUrl: './amblema-confirmation-request.component.html',
-  styleUrls: ['./amblema-confirmation-request.component.scss'],
+    selector: 'app-amblema-confirmation-request',
+    templateUrl: './amblema-confirmation-request.component.html',
+    styleUrls: ['./amblema-confirmation-request.component.scss'],
+    standalone: false
 })
 export class AmblemaConfirmationRequestComponent extends BaseTable
   implements OnInit, OnDestroy {

@@ -3,8 +3,8 @@ import { AbstractReactiveSelect } from './abstract-reactive-select';
 import { Validators } from '@angular/forms';
 
 @Component({
-  selector: 'app-select-post-status',
-  template: `
+    selector: 'app-select-post-status',
+    template: `
   <div class="form-group">
   <label for="status" class="label">Estatus</label>
     <select
@@ -18,7 +18,8 @@ import { Validators } from '@angular/forms';
   <app-reactive-validation [validationErrors]="validationErrors"></app-reactive-validation>
 </div>
   `,
-  styles: []
+    styles: [],
+    standalone: false
 })
 export class SelectPostStatusComponent extends AbstractReactiveSelect implements OnInit {
 

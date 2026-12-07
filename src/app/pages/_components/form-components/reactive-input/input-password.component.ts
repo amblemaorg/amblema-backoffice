@@ -26,7 +26,8 @@ import { Validators } from '@angular/forms';
                 [patternMessage]='MESSAGES.MAX_PW_MESSAGE'
                 [validationErrors]="validationErrors"></app-reactive-validation>
         </div>
-    `
+    `,
+    standalone: false
 })
 
 export class InputPasswordComponent extends AbstractReactiveInput implements AfterViewInit {

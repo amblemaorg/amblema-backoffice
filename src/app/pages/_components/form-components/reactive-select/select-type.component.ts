@@ -19,7 +19,8 @@ import { Validators } from '@angular/forms';
             <app-reactive-validation [validationErrors]="validationErrors">
             </app-reactive-validation>
         </div>
-    `
+    `,
+    standalone: false
 })
 export class SelectTypeComponent extends AbstractReactiveSelect implements OnInit {
     @Input() off: boolean | null = false;

@@ -3,10 +3,10 @@ import { ChartConfiguration, ChartDataset, ChartType } from 'chart.js';
 import { ChartAverage } from '../../_model/average-graph.model';
 
 @Component({
-  selector: 'app-quarterly-graph',
-  templateUrl: './quarterly-graph.component.html',
-  styleUrls: ['./quarterly-graph.component.scss'],
-
+    selector: 'app-quarterly-graph',
+    templateUrl: './quarterly-graph.component.html',
+    styleUrls: ['./quarterly-graph.component.scss'],
+    standalone: false
 })
 export class QuarterlyGraphComponent implements OnInit {
   @Input() legendy: string | null = 'Eje Y';

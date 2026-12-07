@@ -16,7 +16,8 @@ import { AbstractReactive } from '../abstract-reactive';
                 [placeholder]="'Lectura'"></textarea>
             <app-reactive-validation [patternMessage]='patternMsg' [validationErrors]="validationErrors"></app-reactive-validation>
         </div>
-    `
+    `,
+    standalone: false
 })
 
 export class TextAreaReadingComponent extends AbstractReactive { }

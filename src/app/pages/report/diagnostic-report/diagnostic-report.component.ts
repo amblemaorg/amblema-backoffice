@@ -19,10 +19,11 @@ import { GetSchoolUsersCompact } from "src/app/store/user/school-user.action";
 import { SortHelper } from "src/app/_helpers/sort.helper";
 
 @Component({
-  selector: "app-diagnostic-report",
-  templateUrl: "./diagnostic-report.component.html",
-  styleUrls: ["./diagnostic-report.component.scss"],
-  providers: [DatePipe, PDFReport],
+    selector: "app-diagnostic-report",
+    templateUrl: "./diagnostic-report.component.html",
+    styleUrls: ["./diagnostic-report.component.scss"],
+    providers: [DatePipe, PDFReport],
+    standalone: false
 })
 export class DiagnosticReportComponent implements OnInit, OnDestroy {
   @Select(SchoolYearEnrolledState.schoolYearsEnrolled)

@@ -59,9 +59,10 @@ const labelOf = (options: { value: string; title: string }[], value: string): st
 };
 
 @Component({
-  selector: "app-requests-validate-information",
-  templateUrl: "./requests-validate-information.component.html",
-  styleUrls: ["./requests-validate-information.component.scss"],
+    selector: "app-requests-validate-information",
+    templateUrl: "./requests-validate-information.component.html",
+    styleUrls: ["./requests-validate-information.component.scss"],
+    standalone: false
 })
 export class RequestsValidateInformationComponent
   extends BaseTable

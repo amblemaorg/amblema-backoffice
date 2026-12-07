@@ -33,9 +33,10 @@ import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 import { SetCoordinatorUser } from 'src/app/store/user/coordinator-user.action';
 
 @Component({
-  selector: 'app-project-requests',
-  templateUrl: './project-requests.component.html',
-  styleUrls: ['./project-requests.component.scss'],
+    selector: 'app-project-requests',
+    templateUrl: './project-requests.component.html',
+    styleUrls: ['./project-requests.component.scss'],
+    standalone: false
 })
 export class ProjectRequestsComponent extends BaseTable implements OnInit {
   @Select(ProjectRequestState.projectRquests) data$: Observable<

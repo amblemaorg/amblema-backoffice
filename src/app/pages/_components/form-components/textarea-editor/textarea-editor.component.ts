@@ -27,9 +27,10 @@ export const TEXTAREA_EDITOR_MODULES = {
 };
 
 @Component({
-  selector: "app-textarea-editor",
-  templateUrl: "./textarea-editor.component.html",
-  styleUrls: ["./textarea-editor.component.scss"],
+    selector: "app-textarea-editor",
+    templateUrl: "./textarea-editor.component.html",
+    styleUrls: ["./textarea-editor.component.scss"],
+    standalone: false
 })
 export class TextareaEditorComponent
   extends AbstractReactive

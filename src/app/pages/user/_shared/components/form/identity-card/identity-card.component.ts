@@ -4,9 +4,10 @@ import { NUMBER_PATTERN } from '../../../components/reactive-input/_shared/valid
 import { DOCUMENT_TYPE } from './document-type-values';
 
 @Component({
-  selector: 'app-identity-card',
-  templateUrl: './identity-card.component.html',
-  styleUrls: ['./identity-card.component.scss'],
+    selector: 'app-identity-card',
+    templateUrl: './identity-card.component.html',
+    styleUrls: ['./identity-card.component.scss'],
+    standalone: false
 })
 export class IdentityCardComponent implements OnInit {
   @Input() cardType: AbstractControl | null = new UntypedFormControl();

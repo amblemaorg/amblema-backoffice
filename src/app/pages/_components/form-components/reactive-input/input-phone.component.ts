@@ -26,7 +26,8 @@ import { NUMBER_PATTERN } from '../shared/constant/validation-patterns-list';
                 [patternMessage]='MESSAGES.PHONE_MESSAGE'
                 [validationErrors]="validationErrors"></app-reactive-validation>
         </div>
-    `
+    `,
+    standalone: false
 })
 
 export class InputPhoneComponent extends AbstractReactiveInput implements AfterViewInit, OnInit {

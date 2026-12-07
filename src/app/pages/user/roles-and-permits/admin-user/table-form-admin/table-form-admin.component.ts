@@ -15,9 +15,10 @@ import { ModalFormAdminComponent } from '../modal-form-admin/modal-form-admin.co
 import { DialogConfirmationComponent } from 'src/app/pages/_components/shared/dialog/dialog-confirmation/dialog-confirmation.component';
 
 @Component({
-  selector: 'app-table-form-admin',
-  templateUrl: './table-form-admin.component.html',
-  styleUrls: ['./table-form-admin.component.scss'],
+    selector: 'app-table-form-admin',
+    templateUrl: './table-form-admin.component.html',
+    styleUrls: ['./table-form-admin.component.scss'],
+    standalone: false
 })
 export class TableFormAdminComponent extends AbstractSmartTable
   implements OnInit, OnDestroy {

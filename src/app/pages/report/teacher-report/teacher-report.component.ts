@@ -22,10 +22,11 @@ import { SchoolUserService } from "src/app/services/user/school-user.service";
 import { SortHelper } from "src/app/_helpers/sort.helper";
 
 @Component({
-  selector: "app-teacher-report",
-  templateUrl: "./teacher-report.component.html",
-  styleUrls: ["./teacher-report.component.scss"],
-  providers: [PDFReport, DatePipe],
+    selector: "app-teacher-report",
+    templateUrl: "./teacher-report.component.html",
+    styleUrls: ["./teacher-report.component.scss"],
+    providers: [PDFReport, DatePipe],
+    standalone: false
 })
 export class TeacherReportComponent implements OnInit, OnDestroy {
   subscriptionService: Subscription;

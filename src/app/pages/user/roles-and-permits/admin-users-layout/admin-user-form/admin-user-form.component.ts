@@ -23,8 +23,9 @@ import { Role, DEVNAME_ROLE } from 'src/app/_models/permission.model';
 import { DetailsForm } from '../../../_shared/details-form';
 
 @Component({
-  selector: 'app-admin-user-form',
-  templateUrl: './admin-user-form.component.html',
+    selector: 'app-admin-user-form',
+    templateUrl: './admin-user-form.component.html',
+    standalone: false
 })
 export class AdminUserFormComponent extends DetailsForm
   implements OnInit, OnChanges, OnDestroy {

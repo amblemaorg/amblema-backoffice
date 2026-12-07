@@ -3,11 +3,10 @@ import { AbstractControl, UntypedFormControl } from '@angular/forms';
 import { FormLocalAddressAbstractComponent } from 'src/app/pages/_components/form-components/forms/form-local-address/form-local-address.abstract.component';
 
 @Component({
-  selector: 'app-address-coordinator',
-
-  templateUrl: './address-coordinator.component.html',
-  styles: [
-    `
+    selector: 'app-address-coordinator',
+    templateUrl: './address-coordinator.component.html',
+    styles: [
+        `
       .button-left {
         border-radius: 0 !important;
         border-top-left-radius: 0.25rem !important;
@@ -20,7 +19,8 @@ import { FormLocalAddressAbstractComponent } from 'src/app/pages/_components/for
         border-bottom-right-radius: 0.25rem !important;
       }
     `,
-  ],
+    ],
+    standalone: false
 })
 export class AddressCoordinatorComponent extends FormLocalAddressAbstractComponent {
   @Input() addressHome: AbstractControl | null = new UntypedFormControl();

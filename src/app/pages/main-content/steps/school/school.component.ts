@@ -9,9 +9,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-school',
-  templateUrl: './school.component.html',
-  styles: []
+    selector: 'app-school',
+    templateUrl: './school.component.html',
+    styles: [],
+    standalone: false
 })
 export class SchoolComponent implements OnInit {
 

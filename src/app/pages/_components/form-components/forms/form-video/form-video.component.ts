@@ -4,9 +4,10 @@ import { UntypedFormGroup, UntypedFormControl, UntypedFormBuilder, Validators } 
 import { Video } from 'src/app/_models/media.model';
 
 @Component({
-  selector: 'app-form-video',
-  templateUrl: './form-video.component.html',
-  styles: []
+    selector: 'app-form-video',
+    templateUrl: './form-video.component.html',
+    styles: [],
+    standalone: false
 })
 export class FormVideoComponent extends BaseTable implements TableActions {
 

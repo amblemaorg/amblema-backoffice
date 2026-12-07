@@ -6,9 +6,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-photos-school-details',
-  templateUrl: './photos-school-details.component.html',
-  styleUrls: ['./photos-school-details.component.scss'],
+    selector: 'app-photos-school-details',
+    templateUrl: './photos-school-details.component.html',
+    styleUrls: ['./photos-school-details.component.scss'],
+    standalone: false
 })
 export class PhotosSchoolDetailsComponent extends InformationDetailsComponent
   implements AfterViewInit {

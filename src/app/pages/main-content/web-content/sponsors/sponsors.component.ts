@@ -17,9 +17,10 @@ import { WebSponsorService } from 'src/app/services/web-content/web-sponsor.serv
 import { HttpEvent, HttpEventType } from '@angular/common/http';
 
 @Component({
-  selector: 'app-sponsors',
-  templateUrl: './sponsors.component.html',
-  styleUrls: ['./sponsors.component.scss'],
+    selector: 'app-sponsors',
+    templateUrl: './sponsors.component.html',
+    styleUrls: ['./sponsors.component.scss'],
+    standalone: false
 })
 export class SponsorsComponent implements OnInit, OnDestroy {
   @Select(WebSponsorState.webSponsor) data$: Observable<WebSponsor>;

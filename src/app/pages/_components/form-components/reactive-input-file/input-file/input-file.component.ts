@@ -10,8 +10,8 @@ import { FileValidator, EXTENSIONS } from '../../../shared/file-validator';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 
 @Component({
-  selector: 'app-input-file',
-  template: `
+    selector: 'app-input-file',
+    template: `
     <div class="form-group" *ngIf="control">
       <button
         nbButton
@@ -60,7 +60,8 @@ import { CustomToastrService } from 'src/app/services/helper/custom-toastr.servi
       </nb-alert>
     </div>
   `,
-  styleUrls: ['./input-file.component.scss'],
+    styleUrls: ['./input-file.component.scss'],
+    standalone: false
 })
 export class InputFileComponent
   extends AbstractReactive

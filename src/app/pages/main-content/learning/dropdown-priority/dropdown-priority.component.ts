@@ -6,9 +6,10 @@ import { Learning } from 'src/app/_models/learning.model';
 import { AbstractControl, UntypedFormControl } from '@angular/forms';
 
 @Component({
-  selector: 'app-dropdown-priority',
-  templateUrl: './dropdown-priority.component.html',
-  styleUrls: ['./dropdown-priority.component.scss']
+    selector: 'app-dropdown-priority',
+    templateUrl: './dropdown-priority.component.html',
+    styleUrls: ['./dropdown-priority.component.scss'],
+    standalone: false
 })
 export class DropdownPriorityComponent implements OnInit, OnDestroy {
 

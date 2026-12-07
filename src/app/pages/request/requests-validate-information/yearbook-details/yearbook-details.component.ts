@@ -9,9 +9,10 @@ import { Store } from '@ngxs/store';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 
 @Component({
-  selector: 'app-yearbook-details',
-  templateUrl: './yearbook-details.component.html',
-  styleUrls: [`./yearbook-details.component.scss`],
+    selector: 'app-yearbook-details',
+    templateUrl: './yearbook-details.component.html',
+    styleUrls: [`./yearbook-details.component.scss`],
+    standalone: false
 })
 export class YearbookDetailsComponent extends InformationDetailsComponent {
   public canEdit = new AuthService().isAllowed(

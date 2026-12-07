@@ -4,9 +4,10 @@ import { CoordinatorUserState } from 'src/app/store/user/coordinator-user.action
 import { Observable, Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-coordinators-users-view',
-  templateUrl: './coordinators-users-view.component.html',
-  styleUrls: ['./coordinators-users-view.component.scss']
+    selector: 'app-coordinators-users-view',
+    templateUrl: './coordinators-users-view.component.html',
+    styleUrls: ['./coordinators-users-view.component.scss'],
+    standalone: false
 })
 export class CoordinatorsUsersViewComponent implements OnInit, OnDestroy {
 

@@ -14,10 +14,11 @@ import * as XLSX from "xlsx";
 import { saveAs } from "file-saver";
 
 @Component({
-  selector: "app-coordinator-report",
-  templateUrl: "./coordinator-report.component.html",
-  styleUrls: ["./coordinator-report.component.scss"],
-  providers: [PDFReport, DatePipe],
+    selector: "app-coordinator-report",
+    templateUrl: "./coordinator-report.component.html",
+    styleUrls: ["./coordinator-report.component.scss"],
+    providers: [PDFReport, DatePipe],
+    standalone: false
 })
 export class CoordinatorReportComponent implements OnInit, OnDestroy {
   subscriptionService: Subscription;

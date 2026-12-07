@@ -6,8 +6,9 @@ import { Store } from '@ngxs/store';
 import { SelectActivity } from 'src/app/store/lapse-activities.action';
 
 @Component({
-  selector: 'app-lapse',
-  templateUrl: './lapse.component.html'
+    selector: 'app-lapse',
+    templateUrl: './lapse.component.html',
+    standalone: false
 })
 export class LapseComponent implements OnInit, OnDestroy {
 

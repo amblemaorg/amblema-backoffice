@@ -6,9 +6,10 @@ import { Observable, Subscription } from 'rxjs';
 import { Learning } from 'src/app/_models/learning.model';
 
 @Component({
-  selector: 'app-secondary-media-form',
-  templateUrl: './secondary-media-form.component.html',
-  styles: []
+    selector: 'app-secondary-media-form',
+    templateUrl: './secondary-media-form.component.html',
+    styles: [],
+    standalone: false
 })
 export class SecondaryMediaFormComponent implements OnInit, OnDestroy {
 

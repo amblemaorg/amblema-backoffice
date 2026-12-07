@@ -4,9 +4,10 @@ import { OlympicsHistoryService } from 'src/app/services/olympics-history.servic
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 
 @Component({
-  selector: 'app-olympics-history',
-  templateUrl: './olympics-history.component.html',
-  styleUrls: ['./olympics-history.component.scss']
+    selector: 'app-olympics-history',
+    templateUrl: './olympics-history.component.html',
+    styleUrls: ['./olympics-history.component.scss'],
+    standalone: false
 })
 export class OlympicsHistoryComponent implements OnInit {
 

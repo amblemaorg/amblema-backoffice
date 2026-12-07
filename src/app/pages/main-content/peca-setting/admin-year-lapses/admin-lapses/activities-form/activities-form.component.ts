@@ -12,9 +12,10 @@ import { AddLapseActivity } from 'src/app/store/lapse-activities.action';
 import { HttpEventType, HttpEvent } from '@angular/common/http';
 
 @Component({
-  selector: 'app-activities-form',
-  templateUrl: './activities-form.component.html',
-  styleUrls: ['./activities-form.component.scss'],
+    selector: 'app-activities-form',
+    templateUrl: './activities-form.component.html',
+    styleUrls: ['./activities-form.component.scss'],
+    standalone: false
 })
 export class ActivitiesFormComponent
   extends StepsFormComponent

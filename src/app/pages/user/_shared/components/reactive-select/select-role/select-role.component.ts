@@ -6,9 +6,10 @@ import { Observable } from 'rxjs';
 import { Role } from 'src/app/_models/permission.model';
 
 @Component({
-  selector: 'app-select-role',
-  templateUrl: './select-role.component.html',
-  styleUrls: ['./select-role.component.scss'],
+    selector: 'app-select-role',
+    templateUrl: './select-role.component.html',
+    styleUrls: ['./select-role.component.scss'],
+    standalone: false
 })
 export class SelectRoleComponent extends AbstractReactiveSelect
   implements OnInit {

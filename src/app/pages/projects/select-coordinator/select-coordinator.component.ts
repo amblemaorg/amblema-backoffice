@@ -9,9 +9,10 @@ import { Project } from 'src/app/_models/project.model';
 import { CoordinatorUserState, GetCoordinatorUsersCompact } from 'src/app/store/user/coordinator-user.action';
 
 @Component({
-  selector: 'app-select-coordinator',
-  templateUrl: './select-coordinator.component.html',
-  styleUrls: ['./select-coordinator.component.scss']
+    selector: 'app-select-coordinator',
+    templateUrl: './select-coordinator.component.html',
+    styleUrls: ['./select-coordinator.component.scss'],
+    standalone: false
 })
 export class SelectCoordinatorComponent implements OnInit, OnChanges {
   @Select(CoordinatorUserState.coordinatorUsersCompact) coordinatorUsers$: Observable<CoordinatorUser[]>;

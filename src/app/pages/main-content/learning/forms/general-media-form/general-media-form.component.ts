@@ -10,9 +10,10 @@ import { CustomToastrService } from 'src/app/services/helper/custom-toastr.servi
 import { Cell } from 'angular2-smart-table';
 
 @Component({
-  selector: 'app-general-media-form',
-  templateUrl: './general-media-form.component.html',
-  styles: []
+    selector: 'app-general-media-form',
+    templateUrl: './general-media-form.component.html',
+    styles: [],
+    standalone: false
 })
 export class GeneralMediaFormComponent extends BaseTable implements OnDestroy, OnInit, TableActions {
 

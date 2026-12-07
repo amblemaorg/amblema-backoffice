@@ -22,7 +22,8 @@ import { AbstractReactive } from '../abstract-reactive';
             <app-reactive-validation [patternMessage]='patternMsg'
             [validationErrors]="validationErrors"></app-reactive-validation>
         </div>
-    `
+    `,
+    standalone: false
 })
 
 export class TextAreaCustomComponent extends AbstractReactive implements AfterContentChecked {

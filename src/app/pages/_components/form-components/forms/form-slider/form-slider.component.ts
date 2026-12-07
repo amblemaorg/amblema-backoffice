@@ -10,9 +10,10 @@ import { Subscription } from 'rxjs';
 import { BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
-  selector: 'app-form-slider',
-  templateUrl: './form-slider.component.html',
-  styleUrls: ['./form-slider.component.scss']
+    selector: 'app-form-slider',
+    templateUrl: './form-slider.component.html',
+    styleUrls: ['./form-slider.component.scss'],
+    standalone: false
 })
 export class FormSliderComponent extends BaseTable implements OnInit, OnDestroy {
 

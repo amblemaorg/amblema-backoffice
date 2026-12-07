@@ -1,7 +1,8 @@
 import { Component, Input } from "@angular/core";
 import { AbstractControl, UntypedFormControl } from "@angular/forms";
 @Component({
-  template: "",
+    template: "",
+    standalone: false
 })
 export abstract class FormLocalAddressAbstractComponent {
   /** inputs */

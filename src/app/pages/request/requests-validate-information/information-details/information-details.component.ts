@@ -12,9 +12,10 @@ import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 import { AuthService } from 'src/app/services/user/auth.service';
 
 @Component({
-  selector: 'app-information-details',
-  templateUrl: './information-details.component.html',
-  styleUrls: ['./information-details.component.scss'],
+    selector: 'app-information-details',
+    templateUrl: './information-details.component.html',
+    styleUrls: ['./information-details.component.scss'],
+    standalone: false
 })
 export class InformationDetailsComponent implements OnInit, OnDestroy {
   @Select(RequestContentState.selectedContentRequest) data$: Observable<{

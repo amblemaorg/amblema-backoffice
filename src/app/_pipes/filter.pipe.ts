@@ -3,7 +3,8 @@ import { StringHelper } from "../_helpers/string.helper";
 import { Pipe, PipeTransform } from "@angular/core";
 
 @Pipe({
-  name: "Filter",
+    name: "Filter",
+    standalone: false
 })
 export class FilterPipe implements PipeTransform {
   /**

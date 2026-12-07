@@ -16,7 +16,8 @@ import { AbstractReactive } from '../abstract-reactive';
                 [placeholder]="'Matemáticas'"></textarea>
             <app-reactive-validation [patternMessage]='patternMsg' [validationErrors]="validationErrors"></app-reactive-validation>
         </div>
-    `
+    `,
+    standalone: false
 })
 
 export class TextAreaMathComponent extends AbstractReactive { }

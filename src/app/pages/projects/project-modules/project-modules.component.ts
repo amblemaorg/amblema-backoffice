@@ -6,9 +6,10 @@ import { Subscription } from 'rxjs';
 import { PROJECT_PHASE } from 'src/app/_helpers/convention/phase';
 
 @Component({
-  selector: 'app-project-modules',
-  templateUrl: './project-modules.component.html',
-  styleUrls: ['./project-modules.component.scss'],
+    selector: 'app-project-modules',
+    templateUrl: './project-modules.component.html',
+    styleUrls: ['./project-modules.component.scss'],
+    standalone: false
 })
 export class ProjectModulesComponent implements OnInit, OnDestroy {
   projectId: string;

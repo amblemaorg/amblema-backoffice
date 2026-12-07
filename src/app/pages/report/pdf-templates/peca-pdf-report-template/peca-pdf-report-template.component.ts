@@ -1,9 +1,10 @@
 import { Component, Input, OnInit } from "@angular/core";
 
 @Component({
-  selector: "app-peca-pdf-report-template",
-  templateUrl: "./peca-pdf-report-template.component.html",
-  styleUrls: ["./peca-pdf-report-template.component.scss"],
+    selector: "app-peca-pdf-report-template",
+    templateUrl: "./peca-pdf-report-template.component.html",
+    styleUrls: ["./peca-pdf-report-template.component.scss"],
+    standalone: false
 })
 export class PecaPdfReportTemplateComponent implements OnInit {
   @Input() settings;

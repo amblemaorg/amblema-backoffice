@@ -13,9 +13,10 @@ import { BsModalService } from "ngx-bootstrap/modal";
 import { DialogConfirmationComponent } from "src/app/pages/_components/shared/dialog/dialog-confirmation/dialog-confirmation.component";
 
 @Component({
-  selector: "app-special-toggle",
-  templateUrl: "./special-toggle.component.html",
-  styleUrls: ["./special-toggle.component.scss"],
+    selector: "app-special-toggle",
+    templateUrl: "./special-toggle.component.html",
+    styleUrls: ["./special-toggle.component.scss"],
+    standalone: false
 })
 export class SpecialToggleComponent implements OnInit {
   @Input() value: any;

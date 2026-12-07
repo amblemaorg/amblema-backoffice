@@ -22,9 +22,10 @@ import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 declare var $: any;
 
 @Component({
-  selector: 'app-learning-table',
-  templateUrl: './learning-table.component.html',
-  styleUrls: ['./learning-table.component.scss'],
+    selector: 'app-learning-table',
+    templateUrl: './learning-table.component.html',
+    styleUrls: ['./learning-table.component.scss'],
+    standalone: false
 })
 export class LearningTableComponent extends BaseTable
   implements OnInit, OnDestroy, TableActions {

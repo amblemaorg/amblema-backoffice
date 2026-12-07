@@ -11,10 +11,11 @@ import { HttpEventType, HttpEvent } from '@angular/common/http';
 import { SchoolYearEnrolled } from 'src/app/_models/_enrolled/school-year.model';
 
 @Component({
-  selector: 'app-enrolled-schools-report',
-  templateUrl: './enrolled-schools-report.component.html',
-  styleUrls: ['./enrolled-schools-report.component.scss'],
-  providers: [GraphPdfService],
+    selector: 'app-enrolled-schools-report',
+    templateUrl: './enrolled-schools-report.component.html',
+    styleUrls: ['./enrolled-schools-report.component.scss'],
+    providers: [GraphPdfService],
+    standalone: false
 })
 export class EnrolledSchoolsReportComponent extends MathOlympicsReportComponent {
   public data: ChartAverage[] = [];

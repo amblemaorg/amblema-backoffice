@@ -24,7 +24,8 @@ import { AbstractReactiveInput } from './abstract-reactive-input';
                 class="form-control" />
                 <small *ngIf="max > 0" class="mt-2 d-block label text-right"> {{ length }} / {{ max }}</small>
             <app-reactive-validation [patternMessage]='patternMsg' [validationErrors]="validationErrors"></app-reactive-validation>
-        </div>`
+        </div>`,
+    standalone: false
 })
 
 export class InputCustomComponent  extends AbstractReactiveInput implements AfterContentChecked {

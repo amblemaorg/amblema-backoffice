@@ -3,8 +3,8 @@ import { AbstractReactiveSelect } from './abstract-reactive-select';
 import { Validators } from '@angular/forms';
 
 @Component({
-  selector: 'app-select-tag',
-  template: `
+    selector: 'app-select-tag',
+    template: `
     <div class="form-group">
       <label for="tag" class="label">Etiqueta</label>
         <select
@@ -18,7 +18,8 @@ import { Validators } from '@angular/forms';
       <app-reactive-validation [validationErrors]="validationErrors"></app-reactive-validation>
     </div>
   `,
-  styles: []
+    styles: [],
+    standalone: false
 })
 export class SelectTagComponent extends AbstractReactiveSelect implements OnInit {
   readonly tags = [

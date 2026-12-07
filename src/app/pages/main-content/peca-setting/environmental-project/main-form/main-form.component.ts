@@ -22,9 +22,10 @@ import { EnvironmentalProjectService } from 'src/app/services/environmental-proj
 import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 @Component({
-  selector: 'app-main-form',
-  templateUrl: './main-form.component.html',
-  styleUrls: ['./main-form.component.scss'],
+    selector: 'app-main-form',
+    templateUrl: './main-form.component.html',
+    styleUrls: ['./main-form.component.scss'],
+    standalone: false
 })
 export class MainFormComponent implements OnInit, OnDestroy, AfterViewInit {
   @Select(EnvironmentalProjectState.environmentalProjectStorable)

@@ -10,7 +10,8 @@ export class FormModeService {
     value: '1',
   });
 
-  setMode(value = '1' || '2') {
+  // '1' || '2' always evaluated to '1' (TS 5.6+ rejects it as TS2872); same default.
+  setMode(value = '1') {
     this.mode$.next({
       label: value === '1' ? 'Registrar' : 'Editar',
       value,

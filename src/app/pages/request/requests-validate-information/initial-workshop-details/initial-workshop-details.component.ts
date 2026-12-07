@@ -6,9 +6,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-initial-workshop-details',
-  templateUrl: './initial-workshop-details.component.html',
-  styleUrls: ['./initial-workshop-details.component.scss'],
+    selector: 'app-initial-workshop-details',
+    templateUrl: './initial-workshop-details.component.html',
+    styleUrls: ['./initial-workshop-details.component.scss'],
+    standalone: false
 })
 export class InitialWorkshopDetailsComponent extends InformationDetailsComponent
   implements AfterViewInit {

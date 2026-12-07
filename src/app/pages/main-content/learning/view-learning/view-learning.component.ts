@@ -4,9 +4,10 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { Cell } from 'angular2-smart-table';
 
 @Component({
-  selector: 'app-view-learning',
-  templateUrl: './view-learning.component.html',
-  styles: []
+    selector: 'app-view-learning',
+    templateUrl: './view-learning.component.html',
+    styles: [],
+    standalone: false
 })
 export class ViewLearningComponent implements OnInit, OnChanges {
 

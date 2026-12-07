@@ -9,9 +9,10 @@ import { errorMessages } from 'src/app/_helpers/text-content/error-manager';
 import { FormLocalAddressAbstractComponent } from './form-local-address.abstract.component';
 
 @Component({
-  selector: 'app-form-local-address',
-  templateUrl: './form-local-address.component.html',
-  styleUrls: ['./form-local-address.component.scss']
+    selector: 'app-form-local-address',
+    templateUrl: './form-local-address.component.html',
+    styleUrls: ['./form-local-address.component.scss'],
+    standalone: false
 })
 export class FormLocalAddressComponent extends FormLocalAddressAbstractComponent implements OnInit {
 

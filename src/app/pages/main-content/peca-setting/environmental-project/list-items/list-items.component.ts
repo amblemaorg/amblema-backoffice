@@ -7,9 +7,10 @@ import { DialogConfirmationComponent } from 'src/app/pages/_components/shared/di
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-list-items',
-  templateUrl: './list-items.component.html',
-  styleUrls: ['./list-items.component.scss'],
+    selector: 'app-list-items',
+    templateUrl: './list-items.component.html',
+    styleUrls: ['./list-items.component.scss'],
+    standalone: false
 })
 export class ListItemsComponent implements OnInit {
   @Input() title: string;

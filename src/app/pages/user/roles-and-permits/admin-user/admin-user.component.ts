@@ -5,9 +5,10 @@ import { FormModeService } from '../../_services/form-mode.service';
 import { FORM_MODALITY } from '../../_shared/abstract-form-mode';
 
 @Component({
-  selector: 'app-admin-user',
-  templateUrl: './admin-user.component.html',
-  styles: [],
+    selector: 'app-admin-user',
+    templateUrl: './admin-user.component.html',
+    styles: [],
+    standalone: false
 })
 export class AdminUserComponent {
   constructor(

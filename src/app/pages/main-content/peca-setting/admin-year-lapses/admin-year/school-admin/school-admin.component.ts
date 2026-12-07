@@ -17,9 +17,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
 
 @Component({
-  selector: 'app-school-admin',
-  templateUrl: './school-admin.component.html',
-  styles: [],
+    selector: 'app-school-admin',
+    templateUrl: './school-admin.component.html',
+    styles: [],
+    standalone: false
 })
 export class SchoolAdminComponent implements OnInit {
   @Select(GeneralEnrolledState.availableSchools) data$: Observable<

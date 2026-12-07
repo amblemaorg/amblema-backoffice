@@ -4,9 +4,10 @@ import { AdminUserState } from 'src/app/store/user/admin-user.action';
 import { Observable } from 'rxjs';
 
 @Component({
-  selector: 'app-admin-user-view',
-  templateUrl: './admin-user-view.component.html',
-  styles: []
+    selector: 'app-admin-user-view',
+    templateUrl: './admin-user-view.component.html',
+    styles: [],
+    standalone: false
 })
 export class AdminUserViewComponent implements OnInit {
   @Select( AdminUserState.adminUser ) data$: Observable<any>;

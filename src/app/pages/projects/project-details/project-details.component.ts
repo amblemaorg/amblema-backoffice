@@ -12,9 +12,10 @@ import { SortHelper } from 'src/app/_helpers/sort.helper';
 declare var $: any;
 
 @Component({
-  selector: 'app-project-details',
-  templateUrl: './project-details.component.html',
-  styleUrls: ['./project-details.component.scss'],
+    selector: 'app-project-details',
+    templateUrl: './project-details.component.html',
+    styleUrls: ['./project-details.component.scss'],
+    standalone: false
 })
 export class ProjectDetailsComponent implements OnChanges, OnInit {
   @Input() data: any;

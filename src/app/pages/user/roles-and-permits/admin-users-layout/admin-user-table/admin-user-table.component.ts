@@ -20,9 +20,10 @@ import { AuthService } from 'src/app/services/user/auth.service';
 declare var $: any;
 
 @Component({
-  selector: 'app-admin-user-table',
-  templateUrl: './admin-user-table.component.html',
-  providers: [BsModalService],
+    selector: 'app-admin-user-table',
+    templateUrl: './admin-user-table.component.html',
+    providers: [BsModalService],
+    standalone: false
 })
 export class AdminUserTableComponent extends BaseTable implements TableActions, OnInit {
   @Select(AdminUserState.adminUsers) data$: Observable<AdminUser[]>;

@@ -3,9 +3,10 @@ import { SchoolSettingsComponent } from './school-settings/school-settings.compo
 import { BaseTable, TableActions } from 'src/app/_helpers/base-table';
 
 @Component({
-  selector: 'app-schools',
-  templateUrl: './schools.component.html',
-  styleUrls: ['./schools.component.scss']
+    selector: 'app-schools',
+    templateUrl: './schools.component.html',
+    styleUrls: ['./schools.component.scss'],
+    standalone: false
 })
 export class SchoolsComponent extends BaseTable implements TableActions {
 

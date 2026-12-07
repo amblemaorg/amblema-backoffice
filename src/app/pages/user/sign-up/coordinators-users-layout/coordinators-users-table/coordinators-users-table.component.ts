@@ -24,9 +24,9 @@ declare var $: any;
 const RESEND_PASSWORD = 'RESEND_PASSWORD';
 
 @Component({
-  selector: 'app-coordinators-users-table',
-  templateUrl: './coordinators-users-table.component.html',
-  styles: [`
+    selector: 'app-coordinators-users-table',
+    templateUrl: './coordinators-users-table.component.html',
+    styles: [`
     .loading-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.45); display: flex; align-items: center;
@@ -47,6 +47,7 @@ const RESEND_PASSWORD = 'RESEND_PASSWORD';
     /* 150px global min-width (_normalize.scss) + 30px for the resend password button */
     :host ::ng-deep angular2-smart-table td.angular2-smart-actions { min-width: 180px; }
   `],
+    standalone: false
 })
 export class CoordinatorsUsersTableComponent extends BaseTable
   implements OnInit, TableActions {

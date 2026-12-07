@@ -9,9 +9,10 @@ import { Project } from 'src/app/_models/project.model';
 import { ACTION } from 'src/app/_helpers/text-content/text-crud';
 
 @Component({
-  selector: 'app-select-school',
-  templateUrl: './select-school.component.html',
-  styleUrls: ['./select-school.component.scss']
+    selector: 'app-select-school',
+    templateUrl: './select-school.component.html',
+    styleUrls: ['./select-school.component.scss'],
+    standalone: false
 })
 export class SelectSchoolComponent implements OnInit, OnChanges {
   @Select(SchoolUserState.schoolUsersCompact) schoolUsers$: Observable<SchoolUser[]>;

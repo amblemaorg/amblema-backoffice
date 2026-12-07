@@ -6,9 +6,10 @@ import { Observable, Subscription } from 'rxjs';
 import { Learning } from 'src/app/_models/learning.model';
 
 @Component({
-  selector: 'app-secondary-form',
-  templateUrl: './secondary-form.component.html',
-  styles: []
+    selector: 'app-secondary-form',
+    templateUrl: './secondary-form.component.html',
+    styles: [],
+    standalone: false
 })
 export class SecondaryFormComponent implements OnInit, OnDestroy {
 

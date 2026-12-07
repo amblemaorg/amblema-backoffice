@@ -22,6 +22,10 @@ export const API_URL = process.env.E2E_API_URL ?? 'http://localhost:10505';
 /** Storage state of the "mutating" project, rewritten by `reseedAndLogin` (tests/mutating/session.ts). */
 export const MUTATING_STATE = '.auth/mutating.json';
 
+/** Set only by tools/smoke-prod.sh: registers the "smoke" project (see below). */
+const SMOKE_PROD = process.env.SMOKE_PROD === '1';
+export const SMOKE_PORT = Number(process.env.SMOKE_PORT ?? 2106);
+
 for (const url of [BASE_URL, API_URL]) {
   const { hostname } = new URL(url);
   if (!['localhost', '127.0.0.1'].includes(hostname)) {
@@ -48,7 +52,9 @@ export default defineConfig({
   retries: 0,
   // The run guard prints nothing; it must stay registered (see tests/mutating/run-guard.ts).
   reporter: [['list'], ['html', { open: 'never' }], ['./tests/mutating/run-guard.ts']],
-  globalSetup: './global-setup.ts',
+  // The smoke project (SMOKE_PROD=1, tools/smoke-prod.sh) serves its own production build
+  // and needs neither the dist server nor the backend seed.
+  globalSetup: SMOKE_PROD ? undefined : './global-setup.ts',
   webServer: FRONTEND === 'dist'
     ? {
         command: `node tools/serve-dist.js .dist ${DIST_PORT}`,
@@ -83,7 +89,7 @@ export default defineConfig({
       fullyParallel: true,
       use: browser,
       dependencies: ['setup'],
-      testIgnore: [/auth\.setup\.ts/, /mutating\//],
+      testIgnore: [/auth\.setup\.ts/, /mutating\//, /smoke\//],
     },
     {
       // Phase 3 flows that write to amblema_qa: serial, after a fresh seed. Each spec
@@ -96,5 +102,25 @@ export default defineConfig({
       use: { ...browser, storageState: MUTATING_STATE },
       testMatch: /mutating\/.*\.spec\.ts/,
     },
+    // Production build behind the production nginx + service worker (tests/smoke/). Only
+    // registered with SMOKE_PROD=1 (`npm run smoke:prod`), so it never joins `verify:dist`,
+    // `verify:mutating:dist` or a bare `playwright test`.
+    ...(SMOKE_PROD
+      ? [
+          {
+            name: 'smoke',
+            fullyParallel: false,
+            workers: 1,
+            testMatch: /smoke\/.*\.spec\.ts/,
+            use: {
+              ...devices['Desktop Chrome'],
+              baseURL: `http://localhost:${SMOKE_PORT}`,
+              // Chromium resolves amblema.org to nothing: also covers requests that the
+              // service worker makes itself, which page.route cannot intercept.
+              launchOptions: { args: ['--host-resolver-rules=MAP amblema.org ~NOTFOUND, MAP *.amblema.org ~NOTFOUND'] },
+            },
+          },
+        ]
+      : []),
   ],
 });

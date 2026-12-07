@@ -229,3 +229,29 @@ editar o borrar.
 
 **Usuarios de QA:** `qa-superadmin@example.invalid` / `QaAdm26!`. El resto de los
 usuarios `qa-*@example.invalid` usan `QaUser26`.
+
+## Prueba de humo de producción (`smoke`)
+
+`npm run smoke:prod` (sin backend ni `.dist`; necesita el contenedor `amblema-backoffice-dev-qa`
+y la imagen `devbinaural/nginx-angular:latest`) comprueba el despliegue real:
+
+- Copia `/app` a `/tmp/smoke` **dentro del contenedor**, apunta allí el `fileReplacements` de
+  `production` a un `environment.smoke.ts` (producción activada, API local) y construye con
+  `--configuration production`. Falla si el bundle contiene `amblema.org/api`. El repo no se toca.
+- Extrae de git el bundle de Angular 11 (`SMOKE_OLD_REF`, por defecto `3b1c3783`) como «viejo».
+- Sirve ambos desde **un solo origen** (`SMOKE_PORT`, 2106 por defecto) con la imagen y
+  `vhost-template.conf` de producción; `dist/browser` es un symlink que el test de actualización
+  cambia de `old` a `new` (mismo origen, así se ejercita el service worker real).
+- Ejecuta el proyecto `smoke` (`tests/smoke/prod-sw.spec.ts`): ficheros y tipos que sirve nginx,
+  registro del service worker y actualización desde Angular 11. Todo corta `amblema.org`
+  (`page.route` más `--host-resolver-rules`, que cubre las peticiones del propio service worker).
+- El proyecto solo existe con `SMOKE_PROD=1` (lo pone el script): no entra en `verify:dist`,
+  `verify:mutating:dist` ni en un `playwright test` sin proyecto.
+- Al salir (también si falla) borra el contenedor `amblema-smoke-prod-nginx`, `/tmp/smoke*` del
+  contenedor y el directorio temporal del host. `SMOKE_KEEP=1` los conserva.
+- `/manifest.webmanifest` se comprueba solo como 200 y «no `text/html`»: nginx 1.17.8 no tiene tipo
+  para `.webmanifest` y lo sirve como `application/octet-stream`. La propuesta
+  `location = /manifest.webmanifest { default_type application/manifest+json; }` en
+  `vhost-template.conf` queda pendiente de Fidel (el vhost no se ha tocado).
+- Un único origen y puerto (`SMOKE_PORT`) en vez de dos puertos nuevo/viejo: el test de
+  actualización cambia el symlink servido, que es lo que ejercita el service worker.

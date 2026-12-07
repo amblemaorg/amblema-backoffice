@@ -61,6 +61,9 @@ export class TextareaEditorComponent
         this.control.valueChanges.subscribe((valueChanges) => {
           this.value = this.control.value ? this.control.value : "";
           this.length = StringHelper.replaceHtmlTags(this.value).length; // set length to small counter
+          // ngx-quill 30 no longer runs model updates in zone.run() with markForCheck(), and
+          // Quill's listeners live outside the Angular zone: schedule the counter refresh.
+          this.cd.markForCheck();
 
           if (this.quillEditor) {
             // that avoids entering more characters if user has reached the limit

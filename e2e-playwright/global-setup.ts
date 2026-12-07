@@ -46,7 +46,8 @@ async function assertFrontendUsesLocalApi(): Promise<void> {
  * :return: Source of every fetched module.
  */
 async function fetchWithStaticImports(entries: string[]): Promise<string[]> {
-  const staticImport = /(?:\bfrom|\bimport)\s*["'](\.{1,2}\/[^"']+\.js)["']/g;
+  // Relative (`./chunk.js`, build output) or root-absolute (`/chunk.js`, Angular 21 dev server).
+  const staticImport = /(?:\bfrom|\bimport)\s*["']((?:\.{1,2}\/|\/(?!\/))[^"']+\.js)["']/g;
   const seen = new Set<string>(entries);
   const queue = [...entries];
   const sources: string[] = [];

@@ -11,7 +11,8 @@ import { DatepickerRangeComponent } from './datepicker-range/datepicker-range.co
   declarations: [DatepickerComponent, DatepickerRangeComponent],
   imports: [
     CommonModule,
-    BsDatepickerModule.forRoot(),
+    // ngx-bootstrap 21 removed forRoot(); in 20 it already had no providers.
+    BsDatepickerModule,
     FormsModule,
     ReactiveFormsModule,
     NbInputModule,

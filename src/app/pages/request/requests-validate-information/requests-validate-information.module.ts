@@ -24,7 +24,9 @@ import { TestimonyDetailsComponent } from './testimony-details/testimony-details
 import { ProgressModule } from '../../_components/shared/progress/progress.module';
 import { SpecialActivityDetailsComponent } from './special-activity-details/special-activity-details.component';
 import { YearbookDetailsComponent } from './yearbook-details/yearbook-details.component';
-import { ModalModule } from 'ngx-bootstrap/modal';
+import { BsModalService, ModalModule } from 'ngx-bootstrap/modal';
+import { ComponentLoaderFactory } from 'ngx-bootstrap/component-loader';
+import { PositioningService } from 'ngx-bootstrap/positioning';
 import { SpanPlanningComponent } from './span-planning/span-planning.component';
 import { PhotosSchoolDetailsComponent } from './photos-school-details/photos-school-details.component';
 
@@ -54,12 +56,15 @@ import { BaseChartDirective } from 'ng2-charts';
         NbButtonModule,
         CommonModule,
         NbAlertModule,
-        ModalModule.forRoot(),
+        ModalModule,
         ProgressModule,
         NbInputModule,
         RequestsValidateInformationRoutingModule,
         NbDialogModule.forChild(),
         BaseChartDirective,
-    ]
+    ],
+    // ngx-bootstrap 21 removed ModalModule.forRoot(). Keep the module-level instances it
+    // provided, so modals opened from this lazy module keep using its injector.
+    providers: [BsModalService, ComponentLoaderFactory, PositioningService],
 })
 export class RequestsValidateInformationModule {}

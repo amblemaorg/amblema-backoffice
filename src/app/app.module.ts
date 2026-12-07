@@ -45,7 +45,8 @@ registerLocaleData(localeVe, "es-VE");
         NbAuthModule.forRoot(),
         NbToastrModule.forRoot(),
         NbMenuModule.forRoot(),
-        ModalModule.forRoot(),
+        // ngx-bootstrap 21 removed forRoot(); its providers are providedIn: 'root'.
+        ModalModule,
         // NGXS 3.8+ resolves its root config in the root injector: forRoot must live here.
         // States are registered lazily with forFeature in PagesModule.
         NgxsModule.forRoot([], {

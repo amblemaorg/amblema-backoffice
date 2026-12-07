@@ -174,3 +174,16 @@ worker cachea también `media/` (fuentes de Nebular que esbuild saca de `assets`
   lienzo, y el suavizado de la línea y del texto cambia por el desplazamiento de un píxel. No hay
   opción de chart.js 4 que lo restituya. Referencias regeneradas (dos ejecuciones completas de
   `readonly` posteriores). El resto de gráficas y capturas no cambia.
+
+### Fase 5 — Angular 21.2 y Nebular 17 (datos de locale `es-VE`)
+
+- **Visual:** los datos CLDR de Angular 21 cambian el periodo del día de `es-VE` de `a.` + espacio
+  duro (U+00A0) + `m.` a `a.` + espacio estrecho (U+202F) + `m.`: la hora del pipe `date` con
+  `a` se ve ahora `5:00:00 a.m.` en lugar de `5:00:00 a. m.`. Afecta a la columna «Fecha» de
+  las tablas de solicitudes (proyecto, creación de usuario y validación de información).
+  Referencias `requests-project`, `requests-creation` y `requests-validate-information`
+  regeneradas (dos ejecuciones completas de `readonly` posteriores). Al regenerarlas, el número
+  de la campana pasa de 10 a 11 en las dos primeras: es el recuento real de solicitudes
+  pendientes del seed actual (`notifications/pending`), no un cambio del frontal.
+- **Exportaciones y payloads:** sin cambios (las referencias JSON de exportación y `mutating`
+  coinciden sin regenerarlas).

@@ -124,7 +124,8 @@
       // fix for 100% height child
       height: 1px;
 
-      angular2-st-tbody-edit-delete, angular2-st-tbody-create-cancel, angular2-st-actions {
+      // angular2-smart-table 4 renamed angular2-st-tbody-create-cancel and angular2-st-actions.
+      angular2-st-tbody-edit-delete, angular2-st-tbody-save-cancel, angular2-st-thead-create-cancel {
         display: flex;
         height: 100%;
       }

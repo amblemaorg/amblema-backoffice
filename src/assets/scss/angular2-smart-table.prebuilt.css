@@ -3,6 +3,8 @@
  * selectors of ng2-smart-table to the angular2-smart-* / angular2-st-* ones of
  * angular2-smart-table. Rules copied verbatim, only the prefixes change. Regenerate
  * from node_modules/@nebular/theme/styles/prebuilt/default.css when Nebular is upgraded.
+ * angular2-smart-table 4 renamed angular2-st-tbody-create-cancel and angular2-st-actions to
+ * angular2-st-tbody-save-cancel and angular2-st-thead-create-cancel.
  */
 .nb-theme-default angular2-smart-table table tr th,.nb-theme-default angular2-smart-table table tr th a{font-family:Open Sans, sans-serif;font-size:.9375rem;font-weight:400;line-height:1.25rem;color:#222b45}
 .nb-theme-default angular2-smart-table table tr td{font-family:Open Sans, sans-serif;font-size:.9375rem;font-weight:400;line-height:1.25rem;color:#222b45}
@@ -26,7 +28,7 @@
 .nb-theme-default angular2-smart-table th.angular2-smart-actions-title-add a:hover{text-decoration:none;background-color:#598bff;border-color:#598bff}
 .nb-theme-default angular2-smart-table th.angular2-smart-actions-title-add a:active{background-color:#274bdb;border-color:#274bdb}
 .nb-theme-default angular2-smart-table .angular2-smart-actions{padding:0;height:1px}
-.nb-theme-default angular2-smart-table .angular2-smart-actions angular2-st-tbody-edit-delete,.nb-theme-default angular2-smart-table .angular2-smart-actions angular2-st-tbody-create-cancel,.nb-theme-default angular2-smart-table .angular2-smart-actions angular2-st-actions{display:flex;height:100%}
+.nb-theme-default angular2-smart-table .angular2-smart-actions angular2-st-tbody-edit-delete,.nb-theme-default angular2-smart-table .angular2-smart-actions angular2-st-tbody-save-cancel,.nb-theme-default angular2-smart-table .angular2-smart-actions angular2-st-thead-create-cancel{display:flex;height:100%}
 .nb-theme-default angular2-smart-table .angular2-smart-actions a.angular2-smart-action{display:flex;align-items:center;justify-content:center;height:100%;width:100%;font-size:2rem !important;color:#222b45}
 .nb-theme-default angular2-smart-table .angular2-smart-actions a.angular2-smart-action:not(:last-child){border-right:1px solid #edf1f7}
 .nb-theme-default angular2-smart-table .angular2-smart-actions a.angular2-smart-action:hover{text-decoration:none}

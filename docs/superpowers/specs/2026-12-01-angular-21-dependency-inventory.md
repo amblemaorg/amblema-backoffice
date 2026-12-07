@@ -112,16 +112,17 @@ corregidos con ese dato: `ngx-mask`, `ngx-image-compress`, `ng-multiselect-dropd
 - **`tsconfig.json`:** *cerrado en la fase 6*: `module: preserve` con `moduleResolution: bundler` (antes `commonjs`, que daba TS5095 en `tsc` y el IDE).
 - **`src/main.ts`:** la migración de la 21 dejó una coma final en `bootstrapModule(...)`. Se deja
   tal cual (sin modernizar el estilo).
-- **NG04014 con `ng serve` (*cerrado en la fase 6*, ver más abajo):** la ruta `pages/requests` tiene a
-  la vez `children` y `loadChildren`. La validación de rutas solo corre en desarrollo, así que
-  no afecta a las builds de producción ni al E2E con `dist`. Es anterior a esta fase y no se ha
-  corregido.
+- **NG04014 con `ng serve` (*cerrado en la fase 6*):** la ruta `pages/requests` tenía a
+  la vez `children` y `loadChildren` (igual que `content` y `report`). La validación de rutas solo
+  corre en desarrollo, así que no afectaba a las builds de producción ni al E2E con `dist`. Era
+  anterior a esta fase; se corrigió en ella quitando los `children` duplicados y añadiendo
+  `pathMatch: "full"` a la redirección de `pages`.
 - **`@types/googlemaps` → `@types/google.maps`** y **Node 24:** *cerrados en la fase 6*.
-- **Comprobaciones manuales pendientes:** la leyenda y el título de las dos gráficas de línea
-  con chart.js 4 se ven algo borrosos en las referencias regeneradas (`enrolled-schools-chart`,
-  `sponsor-status-chart`); los colores de las celdas del PDF de PECA (en la 19 se corrigió en el
-  código la pérdida de filas por `this.cell`); cómo pinta la web pública las listas anidadas
-  que guarda Quill 2; el datepicker cerca del borde inferior (ningún test fija el volteo).
+- **Comprobaciones manuales (*cerradas en la fase 6*):** las gráficas de línea borrosas se
+  resolvieron con `devicePixelRatio: 2` (`enrolled-schools-chart`, `sponsor-status-chart`); el
+  volteo del datepicker lo fija `datepicker-flip.spec.ts`; los colores del PDF de PECA y las listas
+  anidadas de Quill 2 en la web pública se comprobaron sin necesidad de cambios. Solo quedan las
+  comprobaciones manuales de Fidel (`.superpowers/sdd/2026-12-07-angular-21-phase-6/manual-checks.md`).
 
 ## Cierre de la fase 6 (2026-12-07)
 

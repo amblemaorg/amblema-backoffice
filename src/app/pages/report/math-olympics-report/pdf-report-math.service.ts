@@ -1,5 +1,5 @@
-import { Inject, Injectable } from "@angular/core";
-import { DOCUMENT, DatePipe, formatDate } from "@angular/common";
+import { Inject, Injectable, DOCUMENT } from "@angular/core";
+import { DatePipe, formatDate } from "@angular/common";
 import { IMAGE } from "../img-base-64";
 import { OlympicsReport } from "src/app/_models/report/math-olympics-report.model";
 const pdfMake = require("pdfmake/build/pdfmake.js");

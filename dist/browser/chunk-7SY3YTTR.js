@@ -1,0 +1,1 @@
+var r=class s{static schoolYearsDesc(e){return[...e||[]].sort((t,a)=>t.startDate&&a.startDate?a.startDate.localeCompare(t.startDate):(a.name||"").localeCompare(t.name||""))}static byName(e){return s.byText(e,t=>t.name)}static byText(e,t){return[...e||[]].sort((a,c)=>(t(a)||"").localeCompare(t(c)||"","es",{sensitivity:"base",numeric:!0}))}};export{r as a};

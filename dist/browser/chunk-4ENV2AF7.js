@@ -1,0 +1,1 @@
+import{$ as r}from"./chunk-VEJPME5W.js";var c=(()=>{class t{constructor(){}open(o){$(`#${o}`).modal("show")}close(o){$(`#${o}`).modal("hide")}open2(o,e){$(`#${o}`).modal("show")}static{this.\u0275fac=function(e){return new(e||t)}}static{this.\u0275prov=r({token:t,factory:t.\u0275fac,providedIn:"root"})}}return t})();export{c as a};

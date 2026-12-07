@@ -1,0 +1,1 @@
+import{X as e}from"./chunk-55QN4MNJ.js";import{Hc as r,Ua as i,aa as t}from"./chunk-VEJPME5W.js";var p=(()=>{class o{static{this.\u0275fac=function(m){return new(m||o)}}static{this.\u0275mod=i({type:o})}static{this.\u0275inj=t({imports:[r,e]})}}return o})();export{p as a};

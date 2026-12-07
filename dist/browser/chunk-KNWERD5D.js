@@ -1,0 +1,1 @@
+var E={CREATE:"CREATE",EDIT:"EDIT",DELETE:"DELETE",VIEW:"VIEW"};export{E as a};

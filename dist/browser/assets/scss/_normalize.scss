@@ -19,13 +19,13 @@ nb-menu {
 /* Smart table */
 
 $value: auto;
-ng2-smart-table {
+angular2-smart-table {
     td {
         &:first-child { min-width: 150px; }
     }
-    .ng2-smart-actions {    
+    .angular2-smart-actions {    
 
-        ng2-st-tbody-custom {
+        angular2-st-tbody-custom {
             position: absolute;
             top: 0;
             display: flex;

@@ -1,0 +1,1 @@
+var e=class{static replaceHtmlTags(a,r=""){return a=a||"",a.replace(/(<([^>]+)>)/gi,r)}static rmDiacritics(a){return a.toLowerCase().normalize("NFD").replace(/([^n\u0300-\u036f]|n(?!\u0303(?![\u0300-\u036f])))[\u0300-\u036f]+/gi,"$1").normalize()}};export{e as a};

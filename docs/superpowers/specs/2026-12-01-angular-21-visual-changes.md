@@ -122,8 +122,28 @@ capturas. Se corrigieron en el código para conservar el aspecto y el comportami
   queda por debajo del umbral de Playwright, así que ninguna referencia cambia.
 - **Comportamiento:** el filtro de texto de la 3.x reacciona a `keyup`/`change`, no al evento
   `input`: pegar con el ratón no filtra hasta salir del campo. Teclear funciona igual.
+- **Comportamiento:** el editor en línea de la 3.x guarda el valor de la celda solo con `keyup`
+  (la 2.x también con `input`): pegar con el ratón en una celda editable y guardar sin pulsar
+  ninguna tecla guarda el valor anterior. Teclear funciona igual.
 
 ### Fase 4 — Angular 17.3 y Nebular 13 (sin cambios visuales ni de payload)
 
 - Nebular 13, `ngx-bootstrap` 12, `@ng-select/ng-select` 12, `ngx-owl-carousel-o` 17 y `ngx-quill`
   24 (Quill 1.3.7): `readonly` 106/106 y `mutating` 39/39 sin regenerar referencias.
+
+### Fase 4 — builder `application` (sin cambios visuales ni de payload)
+
+- `readonly` 106/106 y `mutating` 39/39 sin regenerar referencias. El minificador de CSS de
+  esbuild descarta 29 reglas inválidas (selectores sueltos `0%` y el `:lang(en)` de Bootstrap
+  para la etiqueta de `custom-file`), que los navegadores ya ignoraban.
+- Solo cambia el E2E: las llamadas a la API pueden empezar más de 500 ms después de los chunks
+  diferidos, y `settle()` espera ahora a que la altura del documento y el número de recursos
+  se estabilicen antes de decidir la captura de página completa.
+
+**Punto de control de la fase 4 (2026-12-07):** Angular 17.3.12, Node 18.20.8, builder
+`application`. `master` sin commits nuevos (nada que integrar). `readonly` 106/106 dos veces
+seguidas, `mutating` 39/39, `amblema_qa` sin cambios; builds de producción y staging con
+service worker. En la fase, ninguna referencia regenerada ni ningún payload cambiado. Los cambios
+de `angular2-smart-table` 3 se corrigieron en el código, salvo dos de comportamiento, que se
+aceptan: la primera fila ya no sale seleccionada al cargar, y pegar con el ratón no filtra
+ni se guarda en la edición en línea hasta pulsar una tecla.

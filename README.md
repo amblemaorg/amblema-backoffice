@@ -8,9 +8,10 @@ Este proyecto fue generado con [Angular CLI](https://github.com/angular/angular-
 
 ## Build urgente de `master` durante la actualización a Angular 21
 
-La rama `actualizacion-stack` usa Node 22 (22.23.5) en `Dockerfile`; `master` (Angular 11) necesita
+La rama `actualizacion-stack` usa Node 24 (24.23.0) en `Dockerfile`; `master` (Angular 11) necesita
 Node 14. Mientras dure la actualización, las imágenes anteriores quedan etiquetadas como
-`amblema-backoffice-node14` y `amblema-backoffice-node18` (la de la fase 4, Angular 16–17).
+`amblema-backoffice-node14`, `amblema-backoffice-node18` (fase 4, Angular 16–17) y
+`amblema-backoffice-node22` (fase 5, Angular 18–21 con Node 22).
 Para compilar `master` con la de Node 14, desde un checkout limpio de `master` (sus propios
 `node_modules`):
 

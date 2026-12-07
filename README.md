@@ -36,15 +36,19 @@ El despliegue ya no usa imágenes Docker ni scripts (`build.sh`, `deploy.sh`, `p
 
 ### Vuelta atrás
 
-Restaurar el `dist/browser` anterior, desde git o desde la copia del servidor:
+Restaurar el `dist/browser` anterior de forma exacta. Localizar el commit con
+`git log --oneline -- dist/browser` y restaurar sin superponer (también elimina los ficheros
+rastreados que no existan en ese commit, como `chunk-*.js` o `safety-worker.js` nuevos, que de otro
+modo quedarían junto al bundle viejo y el service worker podría mezclarlos):
 
 ```bash
-git checkout <commit-anterior> -- dist/browser
+git restore --source=<commit-anterior> --staged --worktree -- dist/browser
 git commit -m "Roll back dist/browser to <commit-anterior>"
 ```
 
-y desplegar ese commit. Alternativa: copiar de nuevo la copia del servidor de `dist/browser` previa
-al despliegue.
+y desplegar ese commit. En el servidor, la copia previa es el `dist/browser` que tenía su checkout
+antes del pull: basta devolver ese checkout al commit anterior (por ejemplo `git reset --hard
+<commit-anterior>`) para recuperarla.
 
 ### Credenciales
 

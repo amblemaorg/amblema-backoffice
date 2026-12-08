@@ -64,3 +64,78 @@
     {{ submitting ? 'Rechazando...' : 'Rechazar' }}
   </button>
 </app-modal>
+
+<!-- Detalle completo de solicitud -->
+<app-modal [ID]="detailModalId" [size]="'normal'"
+  [title]="viewing ? 'Solicitud de ' + fullName(viewing) : 'Detalle de solicitud'">
+  <div *ngIf="viewing" content class="detail-grid">
+    <div class="row">
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Nombre completo</span>
+        <span class="detail-value">{{ fullName(viewing) }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Cédula / Pasaporte</span>
+        <span class="detail-value">{{ viewing.cardId || '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Género</span>
+        <span class="detail-value">{{ viewing.gender || '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Teléfono</span>
+        <span class="detail-value">{{ viewing.phone || '—' }}</span>
+      </div>
+      <div class="col-12 detail-item">
+        <span class="detail-label">Correo electrónico</span>
+        <span class="detail-value">{{ viewing.email }}</span>
+      </div>
+      <div class="col-12 detail-item">
+        <span class="detail-label">Institución educativa</span>
+        <span class="detail-value">{{ viewing.institution }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Cargo / Rol</span>
+        <span class="detail-value">{{ viewing.role || '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Estudiantes atendidos</span>
+        <span class="detail-value">{{ viewing.studentCount !== null && viewing.studentCount !== undefined ? viewing.studentCount : '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Estado</span>
+        <span class="detail-value">{{ viewing.state || '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Municipio</span>
+        <span class="detail-value">{{ viewing.municipality || '—' }}</span>
+      </div>
+      <div class="col-12 detail-item">
+        <span class="detail-label">Notas sobre el aula</span>
+        <span class="detail-value detail-notes">{{ viewing.classroomNotes || '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Año escolar</span>
+        <span class="detail-value">{{ (viewing.schoolYear && viewing.schoolYear.name) || '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Fecha de solicitud</span>
+        <span class="detail-value">{{ formatDateValue(viewing.createdAt) }}</span>
+      </div>
+      <ng-container *ngIf="viewing.status !== 'pending'">
+        <div class="col-12 col-md-6 detail-item">
+          <span class="detail-label">Revisó</span>
+          <span class="detail-value">{{ (viewing.reviewedBy && viewing.reviewedBy.name) || '—' }}</span>
+        </div>
+        <div class="col-12 col-md-6 detail-item">
+          <span class="detail-label">Fecha de revisión</span>
+          <span class="detail-value">{{ formatDateValue(viewing.reviewedAt) }}</span>
+        </div>
+      </ng-container>
+      <div *ngIf="viewing.status === 'rejected' && viewing.rejectionReason" class="col-12 detail-item">
+        <span class="detail-label">Motivo del rechazo</span>
+        <span class="detail-value detail-notes">{{ viewing.rejectionReason }}</span>
+      </div>
+    </div>
+  </div>
+</app-modal>

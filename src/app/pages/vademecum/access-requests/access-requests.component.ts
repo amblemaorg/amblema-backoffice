@@ -47,6 +47,7 @@ export class AccessRequestsComponent implements OnInit, OnDestroy {
   private readonly search$ = new Subject<void>();
 
   readonly rejectFormId = 'vademecum-reject-form';
+  readonly detailModalId = 'vademecum-request-detail';
   readonly maxReasonLength = MAX_REASON_LENGTH;
 
   schoolYears: SchoolYearEnrolled[] = [];
@@ -99,9 +100,10 @@ export class AccessRequestsComponent implements OnInit, OnDestroy {
     true,
   );
 
-  // Rechazo con motivo (en ventana)
+  // Rechazo con motivo y detalle (en ventana)
   rejecting: AccessRequest | null = null;
   rejectReason = '';
+  viewing: AccessRequest | null = null;
   submitting = false;
 
   constructor(
@@ -135,6 +137,7 @@ export class AccessRequestsComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     hideModal(this.rejectFormId);
+    hideModal(this.detailModalId);
     this.destroy$.next();
     this.destroy$.complete();
   }
@@ -165,6 +168,11 @@ export class AccessRequestsComponent implements OnInit, OnDestroy {
   }
 
   onRequestAction(event: { action: string; data: AccessRequest }): void {
+    if (event.action === 'view') {
+      this.viewing = event.data;
+      showModal(this.detailModalId);
+      return;
+    }
     if (!this.isPendingTab || this.submitting) {
       return;
     }
@@ -175,6 +183,11 @@ export class AccessRequestsComponent implements OnInit, OnDestroy {
       this.rejectReason = '';
       showModal(this.rejectFormId);
     }
+  }
+
+  closeDetail(): void {
+    hideModal(this.detailModalId);
+    this.viewing = null;
   }
 
   // --- Autorizaciones ---
@@ -275,6 +288,14 @@ export class AccessRequestsComponent implements OnInit, OnDestroy {
     return `${request.firstName || ''} ${request.lastName || ''}`.trim();
   }
 
+  locationOf(request: AccessRequest): string {
+    return [request.state, request.municipality].filter((part) => !!part).join(' · ') || '—';
+  }
+
+  formatDateValue(value: string | null | undefined): string {
+    return fmtDate(value);
+  }
+
   accountName(authorization: Authorization): string {
     const account = authorization.account;
     if (!account) {
@@ -356,6 +377,8 @@ export class AccessRequestsComponent implements OnInit, OnDestroy {
       email: html('Correo', (row) => row.email),
       phone: html('Teléfono', (row) => row.phone || '—'),
       institution: html('Institución', (row) => row.institution),
+      role: html('Cargo', (row) => row.role || '—'),
+      location: html('Ubicación', (row) => this.locationOf(row)),
       year: {
         title: 'Año',
         valuePrepareFunction: (_: any, row: AccessRequest) => (row.schoolYear && row.schoolYear.name) || '—',
@@ -371,13 +394,15 @@ export class AccessRequestsComponent implements OnInit, OnDestroy {
     if (status === 'rejected') {
       columns.reason = html('Motivo', (row) => row.rejectionReason || '—');
     }
-    const actions: TableIconAction[] =
-      status === 'pending'
+    const actions: TableIconAction[] = [
+      { name: 'view', title: `<span title="Ver detalle">${TABLE_ICONS.view}</span>` },
+      ...(status === 'pending'
         ? [
             { name: 'approve', title: `<span title="Aprobar">${TABLE_ICONS.approve}</span>` },
             { name: 'reject', title: `<span title="Rechazar">${TABLE_ICONS.reject}</span>` },
           ]
-        : [];
+        : []),
+    ];
     return vademecumTableSettings(columns, actions, true);
   }
 

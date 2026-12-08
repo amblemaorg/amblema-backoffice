@@ -16,7 +16,13 @@ export interface AccessRequest {
   email: string;
   cardId: string | null;
   phone: string | null;
+  gender: string | null;
   institution: string;
+  role: string | null;
+  studentCount: number | null;
+  state: string | null;
+  municipality: string | null;
+  classroomNotes: string | null;
   schoolYear: IdName | null;
   status: AccessRequestStatus;
   rejectionReason: string | null;

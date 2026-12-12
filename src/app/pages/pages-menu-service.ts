@@ -231,9 +231,9 @@ export class MenuSetUp {
       ALL_ACTIONS.SCHOOL_YEAR_VIEW
     );
 
-    // -- Amblemario (orden de contenido); se busca por titulo para no depender de su posicion
+    // -- AmbLeMario (orden y descripciones); se busca por link para no depender de posicion ni titulo
     const yearbookOrderOption = this.menu[4].children[2].children.find(
-      (option) => option.title === 'Amblemario'
+      (option) => option.link === '/pages/content/peca-setting/yearbook-order'
     );
     if (yearbookOrderOption) {
       yearbookOrderOption.hidden = !new AuthService().isAllowed(

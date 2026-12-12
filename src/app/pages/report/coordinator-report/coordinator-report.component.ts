@@ -1,6 +1,8 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from "@angular/core";
 import { LocalDataSource } from "ng2-smart-table";
 import { UserReportService } from "src/app/services/report/user-report.service";
+import { StateService } from "src/app/services/state.service";
+import { State } from "src/app/_models/state.model";
 import { Subscription } from "rxjs";
 import {
   ReadlyStatusConvert,
@@ -8,6 +10,10 @@ import {
   FilterAmblemPensum,
 } from "src/app/_helpers/utility";
 import { PDFReport } from "../pdf-report.service";
+import {
+  UserReportExportScope,
+  buildByStateExcelBinary,
+} from "../_shared/user-report-state.helper";
 import { DatePipe } from "@angular/common";
 import { CustomToastrService } from "src/app/services/helper/custom-toastr.service";
 import * as XLSX from "xlsx";
@@ -21,6 +27,9 @@ import { saveAs } from "file-saver";
 })
 export class CoordinatorReportComponent implements OnInit, OnDestroy {
   subscriptionService: Subscription;
+  statesSubscription: Subscription;
+  states: State[] = [];
+  selectedStates: State[] = [];
 
   settings: any = {
     noDataMessage: "No hay registros",
@@ -102,6 +111,7 @@ export class CoordinatorReportComponent implements OnInit, OnDestroy {
   };
 
   source: LocalDataSource = new LocalDataSource();
+  allData: any = [];
   data: any = [];
 
   status = [
@@ -112,6 +122,7 @@ export class CoordinatorReportComponent implements OnInit, OnDestroy {
   statusSelected = "1";
 
   selectedAmbLePensum = null;
+  exportScope: UserReportExportScope = "filters";
 
   disabledBtn = false;
 
@@ -119,23 +130,28 @@ export class CoordinatorReportComponent implements OnInit, OnDestroy {
     private cd: ChangeDetectorRef,
     private toast: CustomToastrService,
     private generatorReport: PDFReport,
-    private userReporteService: UserReportService
+    private userReporteService: UserReportService,
+    private stateService: StateService
   ) {}
 
   async ngOnInit() {
+    this.statesSubscription = this.stateService.getState().subscribe(
+      (response) => (this.states = response.records || []),
+      () => this.toast.error("Error", "No se pudieron cargar los estados")
+    );
     this.subscriptionService = this.userReporteService
       .getUserReport("1", "1")
       .subscribe((usersActive) => {
-        this.data = usersActive.users;
+        this.allData = usersActive.users;
         this.subscriptionService = this.userReporteService
           .getUserReport("1", "2")
           .subscribe((response) => {
             if (response.users.length) {
               response.users.forEach((element) => {
-                this.data = [...this.data, element];
+                this.allData = [...this.allData, element];
               });
             }
-            this.source.load(this.data);
+            this.applyStateFilter();
           });
       });
   }
@@ -144,15 +160,35 @@ export class CoordinatorReportComponent implements OnInit, OnDestroy {
     if (this.subscriptionService) {
       this.subscriptionService.unsubscribe();
     }
+    if (this.statesSubscription) {
+      this.statesSubscription.unsubscribe();
+    }
+  }
+
+  applyStateFilter(): void {
+    if (this.selectedStates && this.selectedStates.length) {
+      const selectedNames = new Set(this.selectedStates.map((s) => s.name));
+      this.data = this.allData.filter((row) => selectedNames.has(row.addressState));
+    } else {
+      this.data = [...this.allData];
+    }
+    this.source.load(this.data);
+  }
+
+  private selectedStateIds(): string {
+    return this.selectedStates && this.selectedStates.length
+      ? this.selectedStates.map((s) => s.id).join(",")
+      : "";
   }
 
   onGenerateReportExcel(): void {
     this.disabledBtn = true;
     const workbookBin = this.makeExcel();
     const octetStream = this.binary2octet(workbookBin);
+    const suffix = this.exportScope === "byState" ? " por estado" : "";
     saveAs(
       new Blob([octetStream], { type: "application/octet-stream" }),
-      `Reporte de coordinadores.xls`
+      `Reporte de coordinadores${suffix}.xls`
     );
 
     setTimeout(() => {
@@ -195,7 +231,8 @@ export class CoordinatorReportComponent implements OnInit, OnDestroy {
       "schools",
       "status",
     ];
-    const data: any[] = this.data.map((record) => {
+    const sourceRows = this.exportScope === "filters" ? this.data : this.allData;
+    const data: any[] = sourceRows.map((record) => {
       const mappedData = Object.entries(record)
         .filter((entry) => {
           if (keysOfInterest.includes(entry[0])) {
@@ -235,6 +272,14 @@ export class CoordinatorReportComponent implements OnInit, OnDestroy {
     const matrixz = data.filter(
       (rows) => rows["Estatus"] === status[this.statusSelected.toString()]
     );
+
+    if (this.exportScope === "byState") {
+      return buildByStateExcelBinary(
+        "Reporte de coordinadores por estado",
+        columnHeaders,
+        matrixz
+      ) as any;
+    }
 
     const values = this.sortedValues(columnHeaders, matrixz);
 
@@ -289,13 +334,23 @@ export class CoordinatorReportComponent implements OnInit, OnDestroy {
 
   onGenerateReport() {
     this.disabledBtn = true;
+    const stateFilter =
+      this.exportScope === "filters" ? this.selectedStateIds() : "";
+    const groupByState = this.exportScope === "byState";
 
     this.subscriptionService = this.userReporteService
-      .getUserReport("1", this.statusSelected, this.selectedAmbLePensum)
+      .getUserReport(
+        "1",
+        this.statusSelected,
+        this.selectedAmbLePensum,
+        null,
+        null,
+        stateFilter
+      )
       .subscribe(
         (response) => {
           if (response.users.length) {
-            this.generatorReport.generateUserReport(response);
+            this.generatorReport.generateUserReport(response, groupByState);
           } else {
             this.toast.info(
               "Información",

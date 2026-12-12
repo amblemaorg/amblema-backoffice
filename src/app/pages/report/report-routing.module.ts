@@ -45,6 +45,27 @@ const routes: Routes = [
       ),
   },
   {
+    path: "coevaluation-report",
+    loadChildren: () =>
+      import("./coevaluation-report/coevaluation-report.module").then(
+        (m) => m.CoevaluationReportModule
+      ),
+  },
+  {
+    path: "coordinator-evaluation-report",
+    loadChildren: () =>
+      import(
+        "./coordinator-evaluation-report/coordinator-evaluation-report.module"
+      ).then((m) => m.CoordinatorEvaluationReportModule),
+  },
+  {
+    path: "hqs-award-report",
+    loadChildren: () =>
+      import("./hqs-award-report/hqs-award-report.module").then(
+        (m) => m.HqsAwardReportModule
+      ),
+  },
+  {
     path: "math-olympics-report",
     loadChildren: () =>
       import("./math-olympics-report/math-olympics-report.module").then(

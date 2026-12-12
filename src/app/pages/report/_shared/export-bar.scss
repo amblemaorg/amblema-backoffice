@@ -1,0 +1,43 @@
+// Cintillo de exportación unificado (mismo estilo que .results-bar de coevaluación).
+.export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.75rem 1rem;
+  margin: 0.25rem 0 0.5rem;
+  background: #eef6f8;
+  border-left: 4px solid #00809a;
+  border-radius: 0.25rem;
+
+  .export-bar-scope {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    .label {
+      margin-bottom: 0;
+    }
+
+    nb-radio-group {
+      gap: 0.25rem 1.25rem;
+    }
+  }
+
+  .export-bar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .export-bar .export-bar-actions {
+    width: 100%;
+
+    button {
+      flex: 1;
+    }
+  }
+}

@@ -6,6 +6,7 @@ import { CoordinatorReportComponent } from './coordinator-report.component';
 import { NbCardModule, NbIconModule, NbSpinnerModule, NbButtonModule, NbRadioModule } from '@nebular/theme';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Ng2SmartTableModule } from 'ng2-smart-table';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 
 @NgModule({
@@ -19,6 +20,7 @@ import { Ng2SmartTableModule } from 'ng2-smart-table';
     ReactiveFormsModule,
     NbSpinnerModule,
     Ng2SmartTableModule,
+    NgSelectModule,
     NbButtonModule,
     NbRadioModule
 

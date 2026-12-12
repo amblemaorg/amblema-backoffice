@@ -1,9 +1,15 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from "@angular/core";
 import { LocalDataSource } from "ng2-smart-table";
 import { UserReportService } from "src/app/services/report/user-report.service";
+import { StateService } from "src/app/services/state.service";
+import { State } from "src/app/_models/state.model";
 import { Subscription } from "rxjs";
 import { ReadlyStatusConvert, FilterStatus } from "src/app/_helpers/utility";
 import { PDFReport } from "../pdf-report.service";
+import {
+  UserReportExportScope,
+  buildByStateExcelBinary,
+} from "../_shared/user-report-state.helper";
 import { DatePipe } from "@angular/common";
 import { CustomToastrService } from "src/app/services/helper/custom-toastr.service";
 import * as XLSX from "xlsx";
@@ -17,6 +23,9 @@ import { saveAs } from "file-saver";
 })
 export class SponsorReportComponent implements OnInit, OnDestroy {
   subscriptionService: Subscription;
+  statesSubscription: Subscription;
+  states: State[] = [];
+  selectedStates: State[] = [];
 
   settings: any = {
     noDataMessage: "No hay registros",
@@ -71,6 +80,7 @@ export class SponsorReportComponent implements OnInit, OnDestroy {
   };
 
   source: LocalDataSource = new LocalDataSource();
+  allData: any = [];
   data: any = [];
 
   status = [
@@ -79,6 +89,7 @@ export class SponsorReportComponent implements OnInit, OnDestroy {
   ];
 
   statusSelected = "1";
+  exportScope: UserReportExportScope = "filters";
 
   disabledBtn = false;
 
@@ -86,23 +97,28 @@ export class SponsorReportComponent implements OnInit, OnDestroy {
     private toast: CustomToastrService,
     private cd: ChangeDetectorRef,
     private generatorReport: PDFReport,
-    private userReporteService: UserReportService
+    private userReporteService: UserReportService,
+    private stateService: StateService
   ) {}
 
   ngOnInit() {
+    this.statesSubscription = this.stateService.getState().subscribe(
+      (response) => (this.states = response.records || []),
+      () => this.toast.error("Error", "No se pudieron cargar los estados")
+    );
     this.subscriptionService = this.userReporteService
       .getUserReport("0", "1")
       .subscribe((usersActive) => {
-        this.data = usersActive.users;
+        this.allData = usersActive.users;
         this.subscriptionService = this.userReporteService
           .getUserReport("0", "2")
           .subscribe((response) => {
             if (response.users.length) {
               response.users.forEach((element) => {
-                this.data = [...this.data, element];
+                this.allData = [...this.allData, element];
               });
             }
-            this.source.load(this.data);
+            this.applyStateFilter();
           });
       });
   }
@@ -111,15 +127,35 @@ export class SponsorReportComponent implements OnInit, OnDestroy {
     if (this.subscriptionService) {
       this.subscriptionService.unsubscribe();
     }
+    if (this.statesSubscription) {
+      this.statesSubscription.unsubscribe();
+    }
+  }
+
+  applyStateFilter(): void {
+    if (this.selectedStates && this.selectedStates.length) {
+      const selectedNames = new Set(this.selectedStates.map((s) => s.name));
+      this.data = this.allData.filter((row) => selectedNames.has(row.addressState));
+    } else {
+      this.data = [...this.allData];
+    }
+    this.source.load(this.data);
+  }
+
+  private selectedStateIds(): string {
+    return this.selectedStates && this.selectedStates.length
+      ? this.selectedStates.map((s) => s.id).join(",")
+      : "";
   }
 
   onGenerateReportExcel(): void {
     this.disabledBtn = true;
     const workbookBin = this.makeExcel();
     const octetStream = this.binary2octet(workbookBin);
+    const suffix = this.exportScope === "byState" ? " por estado" : "";
     saveAs(
       new Blob([octetStream], { type: "application/octet-stream" }),
-      `Reporte de padrinos.xls`
+      `Reporte de padrinos${suffix}.xls`
     );
 
     setTimeout(() => {
@@ -152,7 +188,8 @@ export class SponsorReportComponent implements OnInit, OnDestroy {
       "status",
     ];
 
-    const data: any[] = this.data.map((record) => {
+    const sourceRows = this.exportScope === "filters" ? this.data : this.allData;
+    const data: any[] = sourceRows.map((record) => {
       const mappedData = Object.entries(record)
         .filter((entry) => {
           if (keysOfInterest.includes(entry[0])) {
@@ -200,6 +237,14 @@ export class SponsorReportComponent implements OnInit, OnDestroy {
     const matrixz = data.filter(
       (rows) => rows["Estatus"] === status[this.statusSelected.toString()]
     );
+
+    if (this.exportScope === "byState") {
+      return buildByStateExcelBinary(
+        "Reporte de Padrinos por estado",
+        columnHeaders,
+        matrixz
+      ) as any;
+    }
 
     const values = this.sortedValues(columnHeaders, matrixz);
 
@@ -255,24 +300,29 @@ export class SponsorReportComponent implements OnInit, OnDestroy {
 
   onGenerateReport(): void {
     this.disabledBtn = true;
+    const stateFilter =
+      this.exportScope === "filters" ? this.selectedStateIds() : "";
+    const groupByState = this.exportScope === "byState";
 
-    this.userReporteService.getUserReport("0", this.statusSelected).subscribe(
-      (response) => {
-        if (response.users.length) {
-          this.generatorReport.generateUserReport(response);
-        } else {
-          this.toast.info(
-            "Información",
-            "No hay registro en el estatus seleccionado"
-          );
-        }
+    this.userReporteService
+      .getUserReport("0", this.statusSelected, null, null, null, stateFilter)
+      .subscribe(
+        (response) => {
+          if (response.users.length) {
+            this.generatorReport.generateUserReport(response, groupByState);
+          } else {
+            this.toast.info(
+              "Información",
+              "No hay registro en el estatus seleccionado"
+            );
+          }
 
-        setTimeout(() => {
-          this.disabledBtn = false;
-          this.cd.detectChanges();
-        }, 3500);
-      },
-      () => (this.disabledBtn = false)
-    );
+          setTimeout(() => {
+            this.disabledBtn = false;
+            this.cd.detectChanges();
+          }, 3500);
+        },
+        () => (this.disabledBtn = false)
+      );
   }
 }

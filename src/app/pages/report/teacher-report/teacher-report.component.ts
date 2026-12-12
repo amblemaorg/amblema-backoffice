@@ -2,6 +2,10 @@ import { FilterPipeSearch } from "./../../../_helpers/utility";
 import { Component, OnInit, ChangeDetectorRef, OnDestroy } from "@angular/core";
 import { forkJoin, Subscription } from "rxjs";
 import { PDFReport } from "../pdf-report.service";
+import {
+  UserReportExportScope,
+  buildByStateExcelBinary,
+} from "../_shared/user-report-state.helper";
 import { UserReportService } from "src/app/services/report/user-report.service";
 import { WorkPositionService } from "src/app/services/work-position.service";
 import { LocalDataSource } from "ng2-smart-table";
@@ -18,6 +22,7 @@ import { DomSanitizer } from "@angular/platform-browser";
 import * as XLSX from "xlsx";
 import { saveAs } from "file-saver";
 import { StateService } from "src/app/services/state.service";
+import { State } from "src/app/_models/state.model";
 import { SchoolUserService } from "src/app/services/user/school-user.service";
 import { SortHelper } from "src/app/_helpers/sort.helper";
 
@@ -214,12 +219,14 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
   statusSelected = "1";
 
   workPositionSelected = "";
-  stateSelected = "";
+  selectedStates: State[] = [];
   schoolSelected = "";
   // -- 1 = preinscrito, 2 = inscrito --
   selectedAnnualConvention = null;
+  exportScope: UserReportExportScope = "filters";
 
   source: LocalDataSource = new LocalDataSource();
+  allData: any = [];
   data: any = [];
 
   constructor(
@@ -241,7 +248,8 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
       this.userReporteService.getUserReport("3", "1"),
       this.userReporteService.getUserReport("3", "2"),
     ]).subscribe(([usersActive, usersInactive]) => {
-      this.data = [...usersActive.users, ...usersInactive.users];
+      this.allData = [...usersActive.users, ...usersInactive.users];
+      this.data = [...this.allData];
       this.source.load(this.data);
     });
       this.getworkPositions();
@@ -253,8 +261,14 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
     if (this.subscriptionService) {
       this.subscriptionService.unsubscribe();
     }
-    if(this.subscriptionWorkPosition){
+    if (this.subscriptionWorkPosition) {
       this.subscriptionWorkPosition.unsubscribe();
+    }
+    if (this.subscriptionState) {
+      this.subscriptionState.unsubscribe();
+    }
+    if (this.subscriptionSchool) {
+      this.subscriptionSchool.unsubscribe();
     }
   }
 
@@ -270,15 +284,20 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
     this.subscriptionState = this.stateService
       .getState()
       .subscribe((response) => {
-        this.stateList = response?.records;
-        this.stateList.unshift({"id": "", "name": "Seleccione una opción"});
+        this.stateList = response?.records || [];
       });
   }
   getSchools() {
-    this.subscriptionState = this.schoolService.getSchoolUsers('id,name').subscribe((response) => {
+    this.subscriptionSchool = this.schoolService.getSchoolUsers('id,name').subscribe((response) => {
       this.schoolList = SortHelper.byName(response);
       this.schoolList.unshift({"id": "", "name": "Seleccione una opción"});
     });
+  }
+
+  private selectedStateIds(): string {
+    return this.selectedStates && this.selectedStates.length
+      ? this.selectedStates.map((s) => s.id).join(",")
+      : "";
   }
   
   
@@ -286,9 +305,10 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
     this.disabledBtn = true;
     const workbookBin = this.makeExcel();
     const octetStream = this.binary2octet(workbookBin);
+    const suffix = this.exportScope === "byState" ? " por estado" : "";
     saveAs(
       new Blob([octetStream], { type: "application/octet-stream" }),
-      `Reporte de docentes.xls`
+      `Reporte de docentes${suffix}.xls`
     );
 
     setTimeout(() => {
@@ -332,7 +352,8 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
       // "annualPreparationStatus",
       "status",
     ];
-    const data: any[] = this.data.map((record) => {
+    const sourceRows = this.exportScope === "filters" ? this.data : this.allData;
+    const data: any[] = sourceRows.map((record) => {
       const mappedData = Object.entries(record)
         .filter((entry) => {
           if (keysOfInterest.includes(entry[0])) {
@@ -390,6 +411,14 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
       (rows) => rows["Estatus"] === status[this.statusSelected.toString()]
     );
 
+    if (this.exportScope === "byState") {
+      return buildByStateExcelBinary(
+        "Reporte de docentes por estado",
+        columnHeaders,
+        matrixz
+      ) as any;
+    }
+
     const values = this.sortedValues(columnHeaders, matrixz);
     
     const workbook = XLSX.utils.book_new();
@@ -442,21 +471,23 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
 
   onGenerateReport() {
     this.disabledBtn = true;
+    const useFilters = this.exportScope === "filters";
+    const groupByState = this.exportScope === "byState";
 
     this.subscriptionService = this.userReporteService
       .getUserReport(
         "3",
         this.statusSelected,
         null,
-        this.selectedAnnualConvention,
-        this.workPositionSelected,
-        this.stateSelected,
-        this.schoolSelected,
+        useFilters ? this.selectedAnnualConvention : null,
+        useFilters ? this.workPositionSelected : "",
+        useFilters ? this.selectedStateIds() : "",
+        useFilters ? this.schoolSelected : "",
       )
       .subscribe(
         (response) => {
           if (response.users.length) {
-            this.generatorReport.generateUserReport(response);
+            this.generatorReport.generateUserReport(response, groupByState);
           } else {
             this.toast.info(
               "Información",
@@ -498,7 +529,7 @@ export class TeacherReportComponent implements OnInit, OnDestroy {
         null,
         this.selectedAnnualConvention,
         this.workPositionSelected,
-        this.stateSelected,
+        this.selectedStateIds(),
         this.schoolSelected,
       )
       .subscribe(

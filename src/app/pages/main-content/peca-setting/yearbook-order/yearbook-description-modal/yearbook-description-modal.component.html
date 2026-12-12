@@ -6,7 +6,7 @@
         {{ item?.name }} · Lapso {{ lapse }}
       </div>
     </div>
-    <button nbButton ghost size="small" (click)="cancel()" [disabled]="saving" aria-label="Cerrar">
+    <button type="button" class="btn-modal-close" (click)="cancel()" [disabled]="saving" aria-label="Cerrar">
       <nb-icon icon="close-outline"></nb-icon>
     </button>
   </nb-card-header>

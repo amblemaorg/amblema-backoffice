@@ -41,10 +41,9 @@
                   </td>
                   <td class="col-description">
                     <button
-                      nbButton
-                      size="small"
-                      [appearance]="hasDescription(item) ? 'outline' : 'ghost'"
-                      [status]="hasDescription(item) ? 'primary' : 'basic'"
+                      type="button"
+                      class="btn-description-icon"
+                      [class.has-description]="hasDescription(item)"
                       [nbTooltip]="hasDescription(item) ? 'Editar descripción AmbLeMario' : 'Configurar descripción AmbLeMario'"
                       (click)="openDescriptionModal(lapse, item)"
                       aria-label="Configurar descripción AmbLeMario">

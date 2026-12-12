@@ -24,6 +24,7 @@
                   <th class="col-order">Orden</th>
                   <th>Contenido</th>
                   <th class="col-type">Tipo</th>
+                  <th class="col-description">Descripción</th>
                 </tr>
               </thead>
               <tbody>
@@ -38,9 +39,21 @@
                       {{ item.type === 'graphic' ? 'Gráfico' : 'Actividad' }}
                     </span>
                   </td>
+                  <td class="col-description">
+                    <button
+                      nbButton
+                      size="small"
+                      [appearance]="hasDescription(item) ? 'outline' : 'ghost'"
+                      [status]="hasDescription(item) ? 'primary' : 'basic'"
+                      [nbTooltip]="hasDescription(item) ? 'Editar descripción AmbLeMario' : 'Configurar descripción AmbLeMario'"
+                      (click)="openDescriptionModal(lapse, item)"
+                      aria-label="Configurar descripción AmbLeMario">
+                      <nb-icon icon="edit-2-outline"></nb-icon>
+                    </button>
+                  </td>
                 </tr>
                 <tr *ngIf="!items[lapse].length" class="empty-row">
-                  <td colspan="3">Sin contenido para este lapso</td>
+                  <td colspan="4">Sin contenido para este lapso</td>
                 </tr>
               </tbody>
             </table>

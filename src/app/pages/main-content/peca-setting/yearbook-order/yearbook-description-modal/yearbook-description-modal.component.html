@@ -1,0 +1,42 @@
+<nb-card class="description-modal-card" [nbSpinner]="saving" nbSpinnerStatus="primary">
+  <nb-card-header class="modal-header">
+    <div>
+      <h6 class="modal-title">Descripción AmbLeMario</h6>
+      <div class="modal-subtitle">
+        {{ item?.name }} · Lapso {{ lapse }}
+      </div>
+    </div>
+    <button nbButton ghost size="small" (click)="cancel()" [disabled]="saving" aria-label="Cerrar">
+      <nb-icon icon="close-outline"></nb-icon>
+    </button>
+  </nb-card-header>
+
+  <nb-card-body>
+    <p class="helper-text">
+      Esta descripción se mostrará por defecto en el AmbLeMario (web y PDF) de todos los PECA que no hayan redactado una propia.
+    </p>
+
+    <quill-editor
+      class="yearbook-quill-editor"
+      [(ngModel)]="description"
+      [modules]="quillModules"
+      [readOnly]="!canEdit || saving"
+      placeholder="Escribe la descripción general para el AmbLeMario..."
+      (onEditorCreated)="onEditorCreated($event)">
+    </quill-editor>
+
+    <div class="char-counter" [class.exceeded]="exceedsLimit">
+      {{ plainTextLength }} / {{ maxLength }} caracteres
+      <span *ngIf="exceedsLimit"> — excede el límite del AmbLeMario</span>
+    </div>
+  </nb-card-body>
+
+  <nb-card-footer class="modal-footer">
+    <button nbButton status="basic" (click)="cancel()" [disabled]="saving">
+      Cancelar
+    </button>
+    <button *ngIf="canEdit" nbButton status="success" (click)="save()" [disabled]="saving || exceedsLimit">
+      {{ saving ? 'Guardando...' : 'Guardar' }}
+    </button>
+  </nb-card-footer>
+</nb-card>

@@ -1,0 +1,56 @@
+.description-modal-card {
+  width: 720px;
+  max-width: 94vw;
+  margin-bottom: 0;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.modal-subtitle {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.helper-text {
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.8;
+}
+
+::ng-deep .yearbook-quill-editor .ql-container {
+  min-height: 220px;
+  max-height: 45vh;
+  overflow-y: auto;
+  font-size: 0.9375rem;
+}
+
+.char-counter {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  text-align: right;
+  opacity: 0.7;
+
+  &.exceeded {
+    color: #ff3d71;
+    opacity: 1;
+    font-weight: 600;
+  }
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

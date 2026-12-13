@@ -8,6 +8,17 @@
             <p class="font-weight-bold">Configuración del Reporte</p>
           </div>
           <div class="col-12 col-lg-6 form-group">
+            <label class="label">Estados: </label>
+            <ng-select
+              [items]="states"
+              bindLabel="name"
+              [multiple]="true"
+              placeholder="Todos los estados"
+              [(ngModel)]="selectedStates"
+              (ngModelChange)="applyStateFilter()"
+            ></ng-select>
+          </div>
+          <div class="col-12 col-lg-6 form-group">
             <label class="label">Estatus: </label>
             <select [(ngModel)]="statusSelected" class="form-control">
               <option *ngFor="let item of status" [value]="item.value">
@@ -15,29 +26,41 @@
               </option>
             </select>
           </div>
-          <div
-            class="col-12 col-lg-6 form-group d-block d-lg-flex align-items-end justify-content-end"
-          >
-            <button
-              [nbSpinner]="disabledBtn"
-              [attr.disabled]="!disabledBtn ? null : true"
-              class="col-12 col-lg-auto mr-2 mb-2 mb-lg-0"
-              nbButton
-              (click)="onGenerateReport()"
-              status="success"
-            >
-              Generar reporte PDF <nb-icon icon="download-outline"></nb-icon>
-            </button>
-            <button
-              [nbSpinner]="disabledBtn"
-              [attr.disabled]="!disabledBtn ? null : true"
-              class="col-12 col-lg-auto"
-              nbButton
-              (click)="onGenerateReportExcel()"
-              status="success"
-            >
-              Generar reporte Excel<nb-icon icon="download-outline"></nb-icon>
-            </button>
+          <div class="col-12">
+            <div class="export-bar">
+              <div class="export-bar-scope">
+                <label class="label">Contenido a exportar</label>
+                <nb-radio-group [(ngModel)]="exportScope" class="d-flex flex-wrap">
+                  <nb-radio value="filters">Según los filtros seleccionados</nb-radio>
+                  <nb-radio value="general">General (todos los padrinos)</nb-radio>
+                  <nb-radio value="byState">Por estado</nb-radio>
+                </nb-radio-group>
+              </div>
+              <div class="export-bar-actions">
+                <button
+                  [nbSpinner]="disabledBtn"
+                  [attr.disabled]="!disabledBtn ? null : true"
+                  nbButton
+                  size="small"
+                  (click)="onGenerateReport()"
+                  status="success"
+                >
+                  <span>Exportar a PDF</span>
+                  <nb-icon icon="file-text-outline"></nb-icon>
+                </button>
+                <button
+                  [nbSpinner]="disabledBtn"
+                  [attr.disabled]="!disabledBtn ? null : true"
+                  nbButton
+                  size="small"
+                  (click)="onGenerateReportExcel()"
+                  status="success"
+                >
+                  <span>Exportar a Excel</span>
+                  <nb-icon icon="grid-outline"></nb-icon>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>

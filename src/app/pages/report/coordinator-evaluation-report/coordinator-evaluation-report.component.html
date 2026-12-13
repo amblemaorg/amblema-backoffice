@@ -1,0 +1,174 @@
+<nb-card class="coord-eval-report">
+  <nb-card-header>Reporte de valoración general de la escuela</nb-card-header>
+  <nb-card-body>
+    <!-- Filtros -->
+    <div class="row filters">
+      <div class="col-12 col-md-6 col-xl-4 form-group">
+        <label class="label">Período académico *</label>
+        <ng-select
+          [items]="schoolYearOptions$ | async"
+          bindLabel="name"
+          placeholder="Seleccionar el período escolar"
+          [(ngModel)]="selectedSchoolYear"
+        ></ng-select>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4 form-group">
+        <label class="label">Estados</label>
+        <ng-select
+          [items]="states"
+          bindLabel="name"
+          [multiple]="true"
+          placeholder="Todos los estados"
+          [(ngModel)]="selectedStates"
+        ></ng-select>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4 form-group">
+        <label class="label">Escuela</label>
+        <ng-select
+          [items]="schools$ | async"
+          bindLabel="name"
+          placeholder="Todas las escuelas"
+          [(ngModel)]="selectedSchool"
+        ></ng-select>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4 form-group">
+        <label class="label">Coordinador</label>
+        <ng-select
+          [items]="coordinators$ | async"
+          bindLabel="name"
+          placeholder="Todos los coordinadores"
+          [(ngModel)]="selectedCoordinator"
+        ></ng-select>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4 form-group">
+        <label class="label">Estatus</label>
+        <ng-select
+          [items]="statusOptions"
+          bindLabel="label"
+          placeholder="Todos los estatus"
+          [(ngModel)]="selectedStatus"
+        ></ng-select>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4 form-group d-flex align-items-end">
+        <button
+          nbButton
+          status="primary"
+          class="w-100"
+          [nbSpinner]="loading"
+          [disabled]="!selectedSchoolYear || loading || exporting"
+          (click)="onSearch()"
+        >
+          <span>{{ loading ? 'Consultando...' : 'Consultar' }}</span>
+          <nb-icon icon="search-outline"></nb-icon>
+        </button>
+      </div>
+    </div>
+
+    <ng-container *ngIf="hasData(report)">
+      <!-- Barra de resultados -->
+      <div class="results-bar">
+        <div class="results-summary">
+          <span class="results-year">{{ report.schoolYear.name }}</span>
+          <span class="results-filters">{{ appliedFiltersLabel }}</span>
+        </div>
+        <div class="results-actions">
+          <button
+            nbButton
+            size="small"
+            [nbSpinner]="exportingFormat === 'pdf'"
+            [disabled]="exporting || loading"
+            (click)="onExport('pdf')"
+          >
+            <span>{{ exportingFormat === 'pdf' ? 'Generando PDF...' : 'Exportar a PDF' }}</span>
+            <nb-icon icon="file-text-outline"></nb-icon>
+          </button>
+          <button
+            nbButton
+            size="small"
+            [nbSpinner]="exportingFormat === 'xlsx'"
+            [disabled]="exporting || loading"
+            (click)="onExport('xlsx')"
+          >
+            <span>{{ exportingFormat === 'xlsx' ? 'Generando Excel...' : 'Exportar a Excel' }}</span>
+            <nb-icon icon="grid-outline"></nb-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Qué se exporta -->
+      <div class="export-scope">
+        <label class="label">Contenido a exportar</label>
+        <nb-radio-group [(ngModel)]="exportScope" class="d-flex flex-wrap" [disabled]="exporting">
+          <nb-radio value="filters">Según los filtros seleccionados</nb-radio>
+          <nb-radio value="general">General (todas las escuelas)</nb-radio>
+          <nb-radio value="byState">Por estado</nb-radio>
+        </nb-radio-group>
+      </div>
+
+      <!-- Conteos -->
+      <div class="counts">
+        <span class="count-chip chip-total">Total escuelas <b>{{ report.counts.total }}</b></span>
+        <span class="count-chip chip-completed">Completadas <b>{{ report.counts.completed }}</b></span>
+        <span class="count-chip chip-pending">Pendientes <b>{{ report.counts.pending }}</b></span>
+        <span class="count-chip chip-average">
+          Promedio <b>{{ formatNum(report.counts.averageScore) }} / 100</b>
+        </span>
+      </div>
+
+      <!-- Tabla -->
+      <div class="table-scroll">
+        <table class="eval-table">
+          <thead>
+            <tr>
+              <th class="sticky-col">Escuela</th>
+              <th>Coordinador</th>
+              <th>Estado</th>
+              <th class="center">Estatus</th>
+              <th class="num" [title]="report.instrument.questions[0]?.question">P1: Recepción</th>
+              <th class="num" [title]="report.instrument.questions[1]?.question">P2: Planif.</th>
+              <th class="num" [title]="report.instrument.questions[2]?.question">P3: Familias</th>
+              <th class="num" [title]="report.instrument.questions[3]?.question">P4: Acceso</th>
+              <th class="num">Puntaje / 100</th>
+              <th class="center">Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of report.records">
+              <td class="sticky-col name">{{ row.schoolName }}</td>
+              <td>{{ row.coordinator?.name || '—' }}</td>
+              <td>{{ row.state?.name || '—' }}</td>
+              <td class="center">
+                <span
+                  class="status-badge"
+                  [ngClass]="row.status === 'completed' ? 'status-completed' : 'status-pending'"
+                >
+                  {{ row.statusLabel }}
+                </span>
+              </td>
+              <td class="num" *ngFor="let ans of row.answers">
+                <ng-container *ngIf="ans.optionLabel; else emptyCell">
+                  <span class="ans-label">{{ ans.optionLabel }}</span>
+                  <span class="ans-score">({{ formatNum(ans.score) }})</span>
+                </ng-container>
+                <ng-template #emptyCell>—</ng-template>
+              </td>
+              <td class="num final">{{ formatNum(row.totalScore) }}</td>
+              <td class="center">
+                {{ row.submittedAt ? (row.submittedAt | date: 'dd/MM/yyyy') : '—' }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-note" *ngIf="report.instrument?.questions?.length">
+        <div *ngFor="let q of report.instrument.questions">
+          <strong>P{{ q.number }} ({{ q.dimension }}):</strong> {{ q.question }}
+        </div>
+        <div class="scale-note">
+          {{ scaleNote }}
+        </div>
+      </div>
+    </ng-container>
+  </nb-card-body>
+</nb-card>

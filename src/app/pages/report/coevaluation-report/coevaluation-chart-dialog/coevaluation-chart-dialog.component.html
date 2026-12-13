@@ -1,0 +1,73 @@
+<nb-card class="chart-dialog-card">
+  <nb-card-header class="dialog-header">
+    <span>Distribución de docentes por nivel</span>
+    <button
+      type="button"
+      class="close-btn"
+      aria-label="Cerrar"
+      (click)="close()"
+    >
+      <nb-icon icon="close-outline"></nb-icon>
+    </button>
+  </nb-card-header>
+
+  <nb-card-body>
+    <div class="chart-meta" *ngIf="report">
+      <div class="meta-year">{{ report.schoolYear.name }}</div>
+      <div class="meta-filters">{{ filtersLabel }}</div>
+      <div class="meta-totals">
+        <b>{{ totalCompleted }}</b> de <b>{{ totalTeachers }}</b> docente(s) con coevaluación completada
+      </div>
+    </div>
+
+    <div class="chart-content" *ngIf="totalCompleted > 0; else emptyState">
+      <div class="chart-wrapper">
+        <canvas
+          #chartCanvas
+          baseChart
+          [data]="pieChartData"
+          [labels]="pieChartLabels"
+          [chartType]="pieChartType"
+          [options]="pieChartOptions"
+          [colors]="pieChartColors"
+          [legend]="pieChartLegend"
+        ></canvas>
+      </div>
+
+      <ul class="legend-list">
+        <li class="legend-item" *ngFor="let slice of slices">
+          <span class="legend-dot" [style.backgroundColor]="slice.color" aria-hidden="true"></span>
+          <span class="legend-label">{{ slice.label }}</span>
+          <span class="legend-count"><b>{{ slice.count }}</b></span>
+          <span class="legend-pct">{{ slice.percentage | number: '1.0-1' }} %</span>
+        </li>
+      </ul>
+    </div>
+
+    <ng-template #emptyState>
+      <p class="empty-message">
+        No hay coevaluaciones completadas para graficar con los filtros seleccionados.
+      </p>
+    </ng-template>
+  </nb-card-body>
+
+  <nb-card-footer class="dialog-footer">
+    <button
+      nbButton
+      size="small"
+      *ngIf="totalCompleted > 0"
+      (click)="downloadPng()"
+    >
+      <span>Descargar imagen</span>
+      <nb-icon icon="download-outline"></nb-icon>
+    </button>
+    <button
+      nbButton
+      size="small"
+      status="basic"
+      (click)="close()"
+    >
+      Cerrar
+    </button>
+  </nb-card-footer>
+</nb-card>

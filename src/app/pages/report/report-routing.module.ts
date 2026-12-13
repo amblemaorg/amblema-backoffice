@@ -52,6 +52,13 @@ const routes: Routes = [
       ),
   },
   {
+    path: "coordinator-evaluation-report",
+    loadChildren: () =>
+      import(
+        "./coordinator-evaluation-report/coordinator-evaluation-report.module"
+      ).then((m) => m.CoordinatorEvaluationReportModule),
+  },
+  {
     path: "hqs-award-report",
     loadChildren: () =>
       import("./hqs-award-report/hqs-award-report.module").then(

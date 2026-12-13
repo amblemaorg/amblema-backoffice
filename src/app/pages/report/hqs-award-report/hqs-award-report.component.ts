@@ -38,7 +38,7 @@ export class HqsAwardReportComponent implements OnInit, OnDestroy {
 
   selectedSchoolYear: SchoolYearEnrolled | null = null;
   selectedSchool: SchoolUser | null = null;
-  selectedState: State | null = null;
+  selectedStates: State[] = [];
   states: State[] = [];
 
   report: HqsAwardReport | null = null;
@@ -92,7 +92,7 @@ export class HqsAwardReportComponent implements OnInit, OnDestroy {
       .getReport(
         this.selectedSchoolYear.id,
         this.selectedSchool ? this.selectedSchool.id : null,
-        this.selectedState ? this.selectedState.id : null
+        this.selectedStateIds()
       )
       .subscribe(
         (report) => {
@@ -113,9 +113,21 @@ export class HqsAwardReportComponent implements OnInit, OnDestroy {
     return !!report && report.schools.length > 0;
   }
 
+  private selectedStateIds(): string | null {
+    return this.selectedStates && this.selectedStates.length
+      ? this.selectedStates.map((s) => s.id).join(',')
+      : null;
+  }
+
   filtersLabel(): string {
+    let stateLabel = 'Todos los estados';
+    if (this.selectedStates && this.selectedStates.length === 1) {
+      stateLabel = `Estado: ${this.selectedStates[0].name}`;
+    } else if (this.selectedStates && this.selectedStates.length > 1) {
+      stateLabel = `Estados: ${this.selectedStates.map((s) => s.name).join(', ')}`;
+    }
     const parts = [
-      this.selectedState ? `Estado: ${this.selectedState.name}` : 'Todos los estados',
+      stateLabel,
       this.selectedSchool ? `Escuela: ${this.selectedSchool.name}` : 'Todas las escuelas',
     ];
     return parts.join(' · ');

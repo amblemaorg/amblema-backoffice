@@ -1,0 +1,151 @@
+$blue: #00809a;
+$blue-soft: #eef6f8;
+$text: #1a2138;
+$muted: #8f9bb3;
+$border: #e4e9f2;
+
+.chart-dialog-card {
+  width: min(640px, 92vw);
+  max-height: 90vh;
+  margin: 0;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent !important;
+  border: 1px solid $border !important;
+  color: $blue !important;
+  cursor: pointer;
+
+  nb-icon {
+    color: $blue !important;
+  }
+
+  &:hover {
+    background: $blue-soft !important;
+    border-color: $blue !important;
+  }
+}
+
+.chart-meta {
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 1.25rem;
+  background: $blue-soft;
+  border-left: 4px solid $blue;
+  border-radius: 0.25rem;
+
+  .meta-year {
+    font-weight: 700;
+    color: $blue;
+    font-size: 0.95rem;
+  }
+
+  .meta-filters {
+    font-size: 0.82rem;
+    color: $text;
+    margin-top: 0.15rem;
+  }
+
+  .meta-totals {
+    font-size: 0.82rem;
+    color: $muted;
+    margin-top: 0.25rem;
+
+    b {
+      color: $text;
+    }
+  }
+}
+
+.chart-content {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(200px, 240px);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 280px;
+  width: 100%;
+}
+
+.legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.legend-item {
+  display: grid;
+  grid-template-columns: 12px 1fr auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid $border;
+  border-radius: 0.35rem;
+  font-size: 0.85rem;
+  color: $text;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-label {
+  font-weight: 600;
+}
+
+.legend-count {
+  min-width: 1.75rem;
+  text-align: right;
+}
+
+.legend-pct {
+  min-width: 3.5rem;
+  text-align: right;
+  color: $muted;
+  font-size: 0.8rem;
+}
+
+.empty-message {
+  margin: 2rem 0;
+  text-align: center;
+  color: $muted;
+  font-size: 0.92rem;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+@media (max-width: 575px) {
+  .chart-content {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-wrapper {
+    height: 240px;
+  }
+}

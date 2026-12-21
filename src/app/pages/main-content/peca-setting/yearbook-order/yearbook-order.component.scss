@@ -41,6 +41,44 @@
     text-align: center;
   }
 
+  .col-description {
+    width: 130px;
+    text-align: center;
+  }
+
+  button.btn-description-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    color: #8f9bb3 !important;
+    transition: color 0.15s ease;
+
+    nb-icon {
+      color: inherit !important;
+    }
+
+    &:hover,
+    &:focus,
+    &:active {
+      outline: none;
+      background: transparent !important;
+      background-color: transparent !important;
+      border-color: transparent !important;
+      color: #00809a !important;
+    }
+
+    &.has-description {
+      color: #00809a !important;
+    }
+  }
+
   .order-input {
     width: 76px;
     max-width: 100%;

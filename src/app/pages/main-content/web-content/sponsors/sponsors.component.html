@@ -6,13 +6,15 @@
                 <div class="row">
                 
 
-                    <!-- Image background -->
+                    <!-- Hero: imagen, título y descripción -->
                     <div class="col-12 form-group">
                         <p class="font-weight-bold">Sección principal</p>
-                        <app-input-img 
-                            [id]="'background-image'"
-                            [align]="'left'" 
-                            [control]="formSponsor.get('backgroundImage')"></app-input-img>
+                        <app-web-hero-form
+                            [control]="formSponsor"
+                            [imageId]="'sponsor-background-image'"
+                            [titleMax]="200"
+                            [descriptionMax]="500"
+                            [submitted]="submitted"></app-web-hero-form>
                     </div>
 
                     <!-- Testimonial form -->

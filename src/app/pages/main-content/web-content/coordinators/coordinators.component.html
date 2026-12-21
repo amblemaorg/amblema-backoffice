@@ -4,13 +4,16 @@
       <nb-card-header>Coordinadores</nb-card-header>
       <nb-card-body>
         <div class="row">
-          <!-- Image background -->
+          <!-- Hero: imagen, título y descripción -->
           <div class="col-12 form-group">
             <p class="font-weight-bold">Sección principal</p>
-            <app-input-img
-              [control]="form.get('backgroundImage')"
-              [align]="'left'"
-            ></app-input-img>
+            <app-web-hero-form
+              [control]="form"
+              [imageId]="'coordinator-background-image'"
+              [titleMax]="200"
+              [descriptionMax]="500"
+              [submitted]="submitted"
+            ></app-web-hero-form>
           </div>
 
           <!-- Testimonial form -->

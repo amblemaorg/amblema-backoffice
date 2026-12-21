@@ -11,6 +11,7 @@ import { ReactiveInputFileModule } from 'src/app/pages/_components/form-componen
 import { AwardFormComponent } from './award-form/award-form.component';
 import { NbButtonModule, NbIconModule, NbAlertModule } from '@nebular/theme';
 import { SponsorListComponent } from './sponsor-list/sponsor-list.component';
+import { HeroFormComponent } from './hero-form/hero-form.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 
 @NgModule({
@@ -19,6 +20,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
         TestimonialFormComponent,
         AwardFormComponent,
         SponsorListComponent,
+        HeroFormComponent,
     ],
     imports: [
         CommonModule,
@@ -40,7 +42,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
         ContentTextComponent,
         AwardFormComponent,
         TestimonialFormComponent,
-        SponsorListComponent
+        SponsorListComponent,
+        HeroFormComponent
     ]
 })
 export class HelperModule { }

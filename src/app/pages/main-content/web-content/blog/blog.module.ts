@@ -15,6 +15,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SearchPostPipe } from 'src/app/_pipes/search-post.pipe';
 import { PaginatorModule } from 'src/app/pages/_components/shared/paginator/paginator.module';
 import { ProgressModule } from 'src/app/pages/_components/shared/progress/progress.module';
+import { HelperModule } from '../_helpers/helper.module';
 import { QuillModule } from 'ngx-quill';
 
 @NgModule({
@@ -38,6 +39,7 @@ import { QuillModule } from 'ngx-quill';
     QuillModule.forRoot(),
 
     // Add custom module
+    HelperModule,
     ProgressModule,
     NbSpinnerModule,
     PaginatorModule,

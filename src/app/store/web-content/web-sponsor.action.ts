@@ -64,6 +64,8 @@ export class DeleteSponsor {
   defaults: {
     sponsorPage: {
       backgroundImage: '',
+      title: '',
+      description: '',
       testimonials: [],
       steps: [],
       sponsors: [],
@@ -157,6 +159,8 @@ export class WebSponsorState {
       sponsorPage: {
         ...ctx.getState().sponsorPage,
         backgroundImage: action.payload.sponsorPage.backgroundImage,
+        title: action.payload.sponsorPage.title,
+        description: action.payload.sponsorPage.description,
         steps: action.payload.sponsorPage.steps,
       },
     });

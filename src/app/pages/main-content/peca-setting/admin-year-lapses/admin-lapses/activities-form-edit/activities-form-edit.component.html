@@ -6,7 +6,7 @@
   extra="true"
 >
   <form content [formGroup]="form" class="row">
-    <div class="col-12 col-md-6">
+    <div class="col-12">
     
       <!-- Name activity -->
       <app-input-custom
@@ -15,17 +15,6 @@
         [id]="'name-activity' + lapse"
         [placeholder]="'Nombre de la actividad'"
         [label]="'Nombre de la actividad'"
-      ></app-input-custom>
-    </div>
-    <div class="col-12 col-md-6">
-    
-      <!-- Name activity -->
-      <app-input-custom
-        [submitted]="submitted"
-        [control]="form.get('order')"
-        [id]="'order-activity' + lapse"
-        [placeholder]="'Orden de la actividad'"
-        [label]="'Orden de la actividad'"
       ></app-input-custom>
     </div>
   

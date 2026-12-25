@@ -9,6 +9,7 @@ export interface YearbookOrderItem {
   type: 'graphic' | 'activity';
   order: number;
   isCustom?: boolean;
+  description?: string;
 }
 
 export interface YearbookOrder {
@@ -33,5 +34,12 @@ export class YearbookOrderService {
   /** items vacío restablece el orden por defecto del lapso */
   saveYearbookOrder(lapse: string, items: { key: string; order: number }[]): Observable<Partial<YearbookOrder>> {
     return this.httpClient.put<Partial<YearbookOrder>>(`${environment.api}${this.YEARBOOK_ORDER}/${lapse}`, { items });
+  }
+
+  saveYearbookDescription(lapse: string, key: string, description: string): Observable<Partial<YearbookOrder>> {
+    return this.httpClient.put<Partial<YearbookOrder>>(
+      `${environment.api}${this.YEARBOOK_ORDER}/${lapse}/description`,
+      { key, description }
+    );
   }
 }

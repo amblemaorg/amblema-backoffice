@@ -177,7 +177,7 @@ export const MENU_ITEMS: NbMenuItem[] = [
             link: "/pages/content/peca-setting/work-position",
           },
           {
-            title: "Amblemario",
+            title: "AmbLeMario",
             link: "/pages/content/peca-setting/yearbook-order",
           },
         ],

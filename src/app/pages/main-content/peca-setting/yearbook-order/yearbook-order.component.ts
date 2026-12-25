@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { NbDialogService } from '@nebular/theme';
 import { YearbookOrderService, YearbookOrderItem } from 'src/app/services/yearbook-order.service';
 import { CustomToastrService } from 'src/app/services/helper/custom-toastr.service';
 import { AuthService } from 'src/app/services/user/auth.service';
 import { ALL_ACTIONS } from 'src/app/store/_shader/all-actions';
+import { YearbookDescriptionModalComponent } from './yearbook-description-modal/yearbook-description-modal.component';
 
 @Component({
   selector: 'app-yearbook-order',
@@ -21,7 +23,8 @@ export class YearbookOrderComponent implements OnInit {
 
   constructor(
     private yearbookOrderService: YearbookOrderService,
-    private toastr: CustomToastrService
+    private toastr: CustomToastrService,
+    private dialogService: NbDialogService
   ) { }
 
   ngOnInit() {
@@ -56,6 +59,28 @@ export class YearbookOrderComponent implements OnInit {
 
   reset(lapse: string) {
     this.persist(lapse, [], 'Se restableció el orden por defecto');
+  }
+
+  hasDescription(item: YearbookOrderItem): boolean {
+    if (!item || !item.description) {
+      return false;
+    }
+    return item.description.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim().length > 0;
+  }
+
+  openDescriptionModal(lapse: string, item: YearbookOrderItem) {
+    this.dialogService.open(YearbookDescriptionModalComponent, {
+      context: {
+        lapse,
+        item: { ...item },
+        canEdit: this.canEdit
+      },
+      closeOnBackdropClick: false
+    }).onClose.subscribe(res => {
+      if (res && res[`lapse${lapse}`]) {
+        this.items[lapse] = this.copyItems(res[`lapse${lapse}`]);
+      }
+    });
   }
 
   private persist(lapse: string, items: { key: string; order: number }[], successMsg: string) {

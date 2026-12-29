@@ -69,7 +69,7 @@ export class ActivitiesFormEditComponent
       formData.append("id", this.oldActivity.id);
       formData.append("devName", this.oldActivity.devName);
       formData.append('name', this.form.controls.name.value);
-      formData.append('order', this.form.controls.order.value);
+      formData.append('order', String(this.oldActivity.order != null ? this.oldActivity.order : 0));
       formData.append('status', this.oldActivity.status);
         if(!this.oldActivity.isStandard){
         formData.append('approvalType', this.form.controls.approvalType.value);

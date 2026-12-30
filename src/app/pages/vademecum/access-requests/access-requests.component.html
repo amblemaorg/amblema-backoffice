@@ -1,0 +1,141 @@
+<nb-card>
+  <nb-card-header>Solicitudes de acceso a Vademécum</nb-card-header>
+  <nb-card-body>
+    <div class="row">
+      <div class="col-12 form-group">
+        <label class="label">Estado:</label>
+        <nb-radio-group [(ngModel)]="status" class="d-flex" (valueChange)="onStatusChange($event)">
+          <nb-radio value="pending">Pendientes</nb-radio>
+          <nb-radio value="approved">Aprobadas</nb-radio>
+          <nb-radio value="rejected">Rechazadas</nb-radio>
+        </nb-radio-group>
+      </div>
+      <div class="col-12 col-md-6 form-group">
+        <label class="label">Buscar:</label>
+        <input nbInput fullWidth placeholder="Nombre, correo o cédula" [(ngModel)]="query" (ngModelChange)="onSearch()" />
+      </div>
+      <div class="col-12 col-md-6 form-group">
+        <label class="label">Año escolar:</label>
+        <select class="form-control" [(ngModel)]="requestsYearId" (change)="onFilterChange()">
+          <option [ngValue]="null">Todos</option>
+          <option *ngFor="let year of schoolYears" [ngValue]="year.id">{{ year.name }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <ng2-smart-table *ngIf="requestsSource" [source]="requestsSource" [settings]="requestsSettings"
+        (custom)="onRequestAction($event)"></ng2-smart-table>
+    </div>
+  </nb-card-body>
+</nb-card>
+
+<nb-card>
+  <nb-card-header>Autorizaciones del año</nb-card-header>
+  <nb-card-body>
+    <div class="row">
+      <div class="col-12 col-md-6 form-group">
+        <label class="label">Año escolar:</label>
+        <select class="form-control" [(ngModel)]="authYearId" (change)="onAuthYearChange()">
+          <option [ngValue]="null">Año vigente</option>
+          <option *ngFor="let year of schoolYears" [ngValue]="year.id">{{ year.name }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <ng2-smart-table [source]="authSource" [settings]="authSettings" (custom)="onAuthAction($event)"></ng2-smart-table>
+    </div>
+  </nb-card-body>
+</nb-card>
+
+<!-- Rechazo con motivo -->
+<app-modal [ID]="rejectFormId" [size]="'normal'"
+  [title]="rejecting ? 'Rechazar a ' + fullName(rejecting) : 'Rechazar solicitud'" extra="true">
+  <form *ngIf="rejecting" content (ngSubmit)="confirmReject()">
+    <label class="label">Motivo del rechazo (obligatorio, se enviará por correo)</label>
+    <textarea nbInput fullWidth rows="4" name="rejectReason" [maxlength]="maxReasonLength" [(ngModel)]="rejectReason"
+      [disabled]="submitting"></textarea>
+    <small class="counter">{{ rejectReason.length }} / {{ maxReasonLength }}</small>
+  </form>
+
+  <button nbButton button type="button" status="danger" class="col-6 col-md-auto"
+    [disabled]="submitting || !reasonValid" (click)="confirmReject()">
+    {{ submitting ? 'Rechazando...' : 'Rechazar' }}
+  </button>
+</app-modal>
+
+<!-- Detalle completo de solicitud -->
+<app-modal [ID]="detailModalId" [size]="'normal'"
+  [title]="viewing ? 'Solicitud de ' + fullName(viewing) : 'Detalle de solicitud'">
+  <div *ngIf="viewing" content class="detail-grid">
+    <div class="row">
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Nombre completo</span>
+        <span class="detail-value">{{ fullName(viewing) }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Cédula / Pasaporte</span>
+        <span class="detail-value">{{ viewing.cardId || '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Género</span>
+        <span class="detail-value">{{ viewing.gender || '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Teléfono</span>
+        <span class="detail-value">{{ viewing.phone || '—' }}</span>
+      </div>
+      <div class="col-12 detail-item">
+        <span class="detail-label">Correo electrónico</span>
+        <span class="detail-value">{{ viewing.email }}</span>
+      </div>
+      <div class="col-12 detail-item">
+        <span class="detail-label">Institución educativa</span>
+        <span class="detail-value">{{ viewing.institution }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Cargo / Rol</span>
+        <span class="detail-value">{{ viewing.role || '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Estudiantes atendidos</span>
+        <span class="detail-value">{{ viewing.studentCount !== null && viewing.studentCount !== undefined ? viewing.studentCount : '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Estado</span>
+        <span class="detail-value">{{ viewing.state || '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Municipio</span>
+        <span class="detail-value">{{ viewing.municipality || '—' }}</span>
+      </div>
+      <div class="col-12 detail-item">
+        <span class="detail-label">Notas sobre el aula</span>
+        <span class="detail-value detail-notes">{{ viewing.classroomNotes || '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Año escolar</span>
+        <span class="detail-value">{{ (viewing.schoolYear && viewing.schoolYear.name) || '—' }}</span>
+      </div>
+      <div class="col-12 col-md-6 detail-item">
+        <span class="detail-label">Fecha de solicitud</span>
+        <span class="detail-value">{{ formatDateValue(viewing.createdAt) }}</span>
+      </div>
+      <ng-container *ngIf="viewing.status !== 'pending'">
+        <div class="col-12 col-md-6 detail-item">
+          <span class="detail-label">Revisó</span>
+          <span class="detail-value">{{ (viewing.reviewedBy && viewing.reviewedBy.name) || '—' }}</span>
+        </div>
+        <div class="col-12 col-md-6 detail-item">
+          <span class="detail-label">Fecha de revisión</span>
+          <span class="detail-value">{{ formatDateValue(viewing.reviewedAt) }}</span>
+        </div>
+      </ng-container>
+      <div *ngIf="viewing.status === 'rejected' && viewing.rejectionReason" class="col-12 detail-item">
+        <span class="detail-label">Motivo del rechazo</span>
+        <span class="detail-value detail-notes">{{ viewing.rejectionReason }}</span>
+      </div>
+    </div>
+  </div>
+</app-modal>

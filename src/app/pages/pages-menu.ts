@@ -250,4 +250,39 @@ export const MENU_ITEMS: NbMenuItem[] = [
       },
     ],
   },
+  {
+    // Vademécum (BO-01); se oculta sin la acción VADEMECUM_ADMIN (pages-menu-service)
+    title: "Vademécum",
+    icon: "book-open-outline",
+    children: [
+      {
+        title: "Cargar fichas",
+        link: "/pages/vademecum/load",
+      },
+      {
+        title: "Fichas",
+        link: "/pages/vademecum/sheets",
+      },
+      {
+        title: "Tipos, áreas y textos",
+        link: "/pages/vademecum/catalog-settings",
+      },
+      {
+        title: "Solicitudes de acceso",
+        link: "/pages/vademecum/access-requests",
+      },
+      {
+        title: "Docentes con acceso",
+        link: "/pages/vademecum/teachers",
+      },
+      {
+        title: "Moderación de comentarios",
+        link: "/pages/vademecum/moderation",
+      },
+      {
+        title: "Indicadores",
+        link: "/pages/vademecum/indicators",
+      },
+    ],
+  },
 ];

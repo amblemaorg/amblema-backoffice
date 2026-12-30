@@ -1,0 +1,519 @@
+.intro {
+  margin-bottom: 1rem;
+}
+
+.source {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem 1rem;
+  align-items: end;
+  margin-bottom: 0.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  &.small {
+    max-width: 6rem;
+  }
+
+  &.wide {
+    grid-column: span 2;
+  }
+
+  &.full {
+    grid-column: 1 / -1;
+  }
+}
+
+// Listas con casillas (ng-multiselect-dropdown): heredan la letra del contenedor y `.field` tiene
+// letra de etiqueta (0.75rem, 600). Se fija la de Reportes PECA (texto de nb-card: 0.9375rem, 400)
+.checks {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+
+  // Misma altura con o sin opciones elegidas: las etiquetas van en una sola línea,
+  // sin el margen inferior de la librería, y se recortan con "…" si no caben.
+  // !important: los estilos encapsulados de la librería son más específicos.
+  ::ng-deep .multiselect-dropdown .dropdown-btn {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+    padding-right: 2.25rem !important;
+    white-space: nowrap !important;
+
+    > span:first-child:not(.selected-item-container) {
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+
+    .selected-item-container {
+      flex: 0 1 auto !important;
+      min-width: 0 !important;
+      float: none !important;
+      max-width: none !important;
+
+      // Solo la primera se recorta; las demás (1.º, 2.º…) se ven enteras
+      & + .selected-item-container {
+        flex-shrink: 0 !important;
+      }
+    }
+
+    .selected-item {
+      display: flex !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 4px 0 0 !important;
+      float: none !important;
+      border-width: 0 !important;
+      line-height: inherit !important;
+
+      &[hidden] {
+        display: none !important;
+      }
+
+      span {
+        min-width: 0 !important;
+        white-space: nowrap !important;
+      }
+    }
+
+    // "+N" y la flecha, siempre a la derecha
+    > span:last-child {
+      flex: 0 0 auto !important;
+      margin-left: auto !important;
+    }
+  }
+}
+
+// En las filas de cada ficha, al tamaño de sus campos pequeños (form-control-sm)
+.checks.small {
+  font-size: 0.875rem;
+
+  ::ng-deep .multiselect-dropdown .dropdown-btn {
+    padding: 4px 8px;
+  }
+}
+
+select.form-control {
+  font-weight: 400;
+}
+
+.type-dot {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+// --- Zona para elegir o soltar el compendio ---
+$brand: #00809a;
+$brand-soft: rgba(0, 128, 154, 0.06);
+
+.dropzone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.25rem 0 0.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px dashed #b9c5d6;
+  border-radius: 0.75rem;
+  background: #f7f9fc;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+
+  &:hover,
+  &:focus-within,
+  &.dragging {
+    border-color: $brand;
+    background: $brand-soft;
+  }
+
+  &.dragging {
+    box-shadow: 0 0 0 0.2rem rgba(0, 128, 154, 0.2);
+  }
+
+  &.loaded {
+    border-style: solid;
+    border-color: #8fc31f;
+    background: #fbfdf7;
+  }
+
+  &.invalid {
+    border-color: #ff3d71;
+    background: #fff7f9;
+  }
+
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+
+    &:hover {
+      border-color: #b9c5d6;
+      background: #f7f9fc;
+    }
+  }
+}
+
+// El input queda oculto pero accesible: lo abre el clic en la etiqueta y el teclado
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dz-icon {
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.6rem;
+  border-radius: 50%;
+  background: #ffffff;
+  color: $brand;
+  font-size: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  .loaded & {
+    color: #6f9a1a;
+  }
+}
+
+.dz-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+
+  strong {
+    color: #222b45;
+    font-size: 0.95rem;
+  }
+
+  small {
+    color: #8f9bb3;
+  }
+}
+
+.dz-file {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reading {
+  margin: 1rem 0;
+
+  small {
+    display: block;
+    margin-top: 0.35rem;
+  }
+}
+
+.summary {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #e4e9f2;
+  border-radius: 0.5rem;
+  background: #f7f9fc;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: -0.5rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.6875rem;
+
+  kbd {
+    display: inline-block;
+    min-width: 1rem;
+    margin-right: 0.15rem;
+    padding: 0 0.2rem;
+    // Mismo color que los botones del backoffice (regla global de styles.scss).
+    border: 1px solid #00809a;
+    border-radius: 0.2rem;
+    background: #00809a;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.6875rem;
+    text-align: center;
+    box-shadow: none;
+  }
+}
+
+.numbering {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  flex-basis: 100%;
+  font-size: 0.8125rem;
+
+  input {
+    max-width: 6rem;
+  }
+}
+
+.batch,
+.draft-head,
+.draft-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.draft {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border: 2px solid #8fc31f;
+  border-radius: 0.5rem;
+
+  &.done {
+    border-color: #c5ccd8;
+    background: #f7f9fc;
+  }
+
+  &.failed {
+    border-color: #ff3d71;
+  }
+}
+
+.code {
+  font-size: 1rem;
+}
+
+.all-done {
+  color: #5b8a12;
+  font-weight: 600;
+}
+
+// --- Ficha ya subida: una línea ---
+.uploaded {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e4e9f2;
+  border-left: 4px solid #8fc31f;
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
+
+.uploaded.is-draft {
+  border-left-color: #c5ccd8;
+}
+
+.uploaded-thumb {
+  flex: 0 0 auto;
+  width: 2.75rem;
+  border: 1px solid #e4e9f2;
+}
+
+.uploaded-info {
+  flex: 1;
+  min-width: 0;
+
+  small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.uploaded-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.uploaded-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.state {
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  &.pending {
+    background: #edf1f7;
+  }
+
+  &.uploading {
+    background: #c7e2ff;
+  }
+
+  &.done {
+    background: #d6f5c9;
+  }
+
+  &.error {
+    background: #ffd6d9;
+  }
+
+  &.draft-state {
+    background: #edf1f7;
+    color: #536380;
+  }
+}
+
+.draft-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1rem;
+  margin: 0.5rem 0;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.data {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.5rem 0.75rem;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.pages {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.sheet-page {
+  flex: 0 0 8.5rem;
+  width: 8.5rem;
+  margin: 0;
+}
+
+.thumb {
+  aspect-ratio: 663 / 809;
+  background: #edf1f7;
+  border: 1px solid #e4e9f2;
+
+  img,
+  .placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+  }
+}
+
+figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+}
+
+.page-number {
+  font-weight: 600;
+}
+
+.header-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page-actions {
+  display: flex;
+  gap: 0.15rem;
+
+  button {
+    flex: 1;
+    padding: 0.05rem 0;
+    border: 1px solid #c5ccd8;
+    border-radius: 0.2rem;
+    background: #fff;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      border-color: #0b7a99;
+      color: #0b7a99;
+    }
+
+    &.remove:hover:not(:disabled) {
+      border-color: #ff3d71;
+      color: #ff3d71;
+    }
+  }
+}
+
+.split {
+  align-self: center;
+  flex: 0 0 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid #c5ccd8;
+  border-radius: 0.25rem;
+  background: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.discarded {
+  padding: 0.75rem;
+  border: 2px dashed #c5ccd8;
+  border-radius: 0.5rem;
+
+  .sheet-page {
+    opacity: 0.8;
+  }
+
+  .restore {
+    font-size: 0.72rem;
+  }
+}

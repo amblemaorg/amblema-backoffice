@@ -1,6 +1,33 @@
 <div class="row">
     <div class="col-12">
         <nb-card class="card-auto-height mb-3">
+            <nb-card-header>Banner del Blog</nb-card-header>
+            <nb-card-body>
+                <app-web-hero-form
+                    [control]="formBlogPage"
+                    [imageId]="'blog-background-image'"
+                    [titleMax]="200"
+                    [descriptionMax]="500"
+                    [submitted]="heroSubmitted"></app-web-hero-form>
+                <div class="text-right">
+                    <app-progress *ngIf="showProgress" class="form-group text-left"></app-progress>
+                    <button
+                        [ngClass]="{'mt-3': showProgress}"
+                        [attr.disabled]="showProgress ? true : null"
+                        [nbSpinner]="showProgress ? true : null"
+                        nbSpinnerStatus="success"
+                        nbButton
+                        class="btn btn-primary col-12 col-lg-auto"
+                        (click)="onSaveHero()">Guardar cambios</button>
+                </div>
+            </nb-card-body>
+        </nb-card>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <nb-card class="card-auto-height mb-3">
             <nb-card-header>Blog</nb-card-header>
             <nb-card-body>
                 <div class="row align-items-center">

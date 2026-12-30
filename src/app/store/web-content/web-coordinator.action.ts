@@ -39,6 +39,8 @@ export class DeleteTestimonialWebCoordinator {
     defaults: {
         coordinatorPage: {
             backgroundImage: '',
+            title: '',
+            description: '',
             testimonials: [],
             steps: []
         }
@@ -78,6 +80,8 @@ export class WebCoordinatorState {
             coordinatorPage: {
                 ...ctx.getState().coordinatorPage,
                 backgroundImage: action.payload.coordinatorPage.backgroundImage,
+                title: action.payload.coordinatorPage.title,
+                description: action.payload.coordinatorPage.description,
                 steps: action.payload.coordinatorPage.steps
             }
         });
